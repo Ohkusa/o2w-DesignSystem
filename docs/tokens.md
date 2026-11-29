@@ -168,7 +168,7 @@ Style Dictionaryで解決したトークン値を使い、次の組み合わせ�
 生成物の内容・形式・スナップショットは[build.test.mjs](../build/tests/build.test.mjs)が
 別に検証します。これらのテストだけでは、完成ページの実際の重なり・フォーカス・操作・読み上げや
 WCAG/JISへの適合を評価できません。ページの確認項目は[アクセシビリティ方針](accessibility.md)と
-[WebパターンのQA](web-patterns.md#7-採用基準とqa)を参照してください。
+[WebパターンのQA](web-patterns.md#6-採用基準とqa)を参照してください。
 
 ## 3. トークンの追加・変更手順
 
