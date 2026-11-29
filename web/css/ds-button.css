@@ -1,0 +1,175 @@
+/**
+ * ds-button.css
+ * -----------------------------------------------------------------------
+ * Button コンポーネント。
+ * 使用方法: <button class="ds-button" data-variant="solid-fill|outline|text" data-size="md">
+ * data-size は現時点では "md" のみサポート。
+ * 取り消せない操作(削除など)は data-tone="danger" を足すと危険の色になる(3 つの data-variant すべて)。
+ *   <button class="ds-button" data-variant="outline" data-tone="danger">削除する</button>
+ * 色だけに頼らず、ボタンの文字で操作の内容(「削除する」など)を伝える。
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-button {
+  /* レイアウト */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-dimension-space-2);
+  box-sizing: border-box;
+  height: var(--ds-dimension-control-height-md); /* 3rem(48px) */
+  min-width: var(--ds-dimension-target-size-min, 2.75rem); /* 「＋」など 1 文字のボタンでも 44px の幅を取る */
+  padding: 0 var(--ds-dimension-control-padding-x); /* 左右 1rem(16px) */
+  border-radius: var(--ds-dimension-control-radius); /* 0.5rem(8px) */
+  border: var(--ds-dimension-border-width-1) solid transparent;
+
+  /* タイポグラフィ */
+  font-family: inherit;
+  font-size: var(--ds-font-size-16);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+  white-space: nowrap;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+/* フォーカスリング(黄色。デジタル庁デザインシステム準拠) */
+.ds-button:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* ---------------------------------------------------------------------
+ * solid-fill: 塗りつぶしの主要アクション
+ * ------------------------------------------------------------------- */
+.ds-button[data-variant="solid-fill"] {
+  background-color: var(--ds-color-action-primary);
+  color: var(--ds-color-action-on-primary);
+  border-color: transparent;
+}
+
+@media (hover: hover) {
+  /* タッチ環境では :hover が押下後も残留する(stuck hover)ため hover:hover に限定する */
+  .ds-button[data-variant="solid-fill"]:not(:disabled):hover {
+    background-color: var(--ds-color-action-primary-hover);
+  }
+}
+
+.ds-button[data-variant="solid-fill"]:not(:disabled):active {
+  background-color: var(--ds-color-action-primary-active);
+}
+
+.ds-button[data-variant="solid-fill"]:disabled {
+  background-color: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-disabled);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------
+ * outline: 枠線のみの副次アクション
+ * ------------------------------------------------------------------- */
+.ds-button[data-variant="outline"] {
+  background-color: transparent;
+  color: var(--ds-color-action-primary);
+  border-color: var(--ds-color-action-primary);
+}
+
+@media (hover: hover) {
+  .ds-button[data-variant="outline"]:not(:disabled):hover {
+    /* 背景は控えめな淡色(subtle-hover)。ラベル色も primary-hover に切り替えることで、
+       ダークテーマでも WCAG AA(4.5:1)のコントラストを確保する */
+    background-color: var(--ds-color-action-subtle-hover);
+    color: var(--ds-color-action-primary-hover);
+    border-color: var(--ds-color-action-primary-hover);
+  }
+}
+
+.ds-button[data-variant="outline"]:not(:disabled):active {
+  background-color: var(--ds-color-action-subtle-hover);
+  color: var(--ds-color-action-primary-active);
+  border-color: var(--ds-color-action-primary-active);
+}
+
+.ds-button[data-variant="outline"]:disabled {
+  background-color: transparent;
+  color: var(--ds-color-text-disabled);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------
+ * text: テキストのみの低優先度アクション
+ * ------------------------------------------------------------------- */
+.ds-button[data-variant="text"] {
+  background-color: transparent;
+  color: var(--ds-color-action-primary);
+  border-color: transparent;
+}
+
+@media (hover: hover) {
+  .ds-button[data-variant="text"]:not(:disabled):hover {
+    background-color: var(--ds-color-action-subtle-hover);
+    color: var(--ds-color-action-primary-hover);
+  }
+}
+
+.ds-button[data-variant="text"]:not(:disabled):active {
+  background-color: var(--ds-color-action-subtle-hover);
+  color: var(--ds-color-action-primary-active);
+}
+
+.ds-button[data-variant="text"]:disabled {
+  background-color: transparent;
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------
+ * data-tone="danger": 取り消せない操作の色(solid-fill / outline / text)
+ * :not(:disabled) を付けて、disabled のときは通常の disabled の見た目のままにする。
+ * ------------------------------------------------------------------- */
+.ds-button[data-variant="solid-fill"][data-tone="danger"]:not(:disabled) {
+  background-color: var(--ds-color-status-error);
+  color: var(--ds-color-text-on-fill);
+}
+
+.ds-button[data-variant="outline"][data-tone="danger"]:not(:disabled) {
+  color: var(--ds-color-status-error);
+  border-color: var(--ds-color-status-error);
+}
+
+.ds-button[data-variant="text"][data-tone="danger"]:not(:disabled) {
+  color: var(--ds-color-status-error);
+}
+
+@media (hover: hover) {
+  .ds-button[data-variant="solid-fill"][data-tone="danger"]:not(:disabled):hover {
+    background-color: var(--ds-color-status-error-hover);
+    color: var(--ds-color-text-on-fill);
+  }
+
+  .ds-button:is([data-variant="outline"], [data-variant="text"])[data-tone="danger"]:not(:disabled):hover {
+    background-color: var(--ds-color-status-error-bg);
+    color: var(--ds-color-status-error-hover);
+  }
+
+  .ds-button[data-variant="outline"][data-tone="danger"]:not(:disabled):hover {
+    border-color: var(--ds-color-status-error-hover);
+  }
+}
+
+.ds-button[data-variant="solid-fill"][data-tone="danger"]:not(:disabled):active {
+  background-color: var(--ds-color-status-error-hover);
+}
+
+.ds-button:is([data-variant="outline"], [data-variant="text"])[data-tone="danger"]:not(:disabled):active {
+  background-color: var(--ds-color-status-error-bg);
+  color: var(--ds-color-status-error-hover);
+}
+
+.ds-button[data-variant="outline"][data-tone="danger"]:not(:disabled):active {
+  border-color: var(--ds-color-status-error-hover);
+}

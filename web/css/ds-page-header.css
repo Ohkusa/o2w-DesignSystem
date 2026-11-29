@@ -1,0 +1,117 @@
+/**
+ * ds-page-header.css
+ * -----------------------------------------------------------------------
+ * 各ページ本文最上部のページ見出し領域と、その下のコンテンツ領域。
+ *
+ * 設計方針(行政・公共系の誠実さ):
+ * - 背景は通常のページ背景のままにし、色面で主張しない。
+ *   セクション識別のアクセント色は「見出し左の縦棒」という細い面積でのみ使う。
+ *   これにより、どのセクションにいるかは伝わりつつ、本文の可読性と
+ *   コントラストが色に左右されない。
+ * - 情報の区切りは罫線と余白で行う。装飾的な重なりや影は使わない。
+ * - 本文の行長は読みやすい範囲に制限する(1行あたり全角40〜45文字程度)。
+ *
+ * アクセント色は data-accent で決まるページの色 --ds-accent を使う(未指定時は accent-1)。
+ * semantic トークンのみ参照し、primitive トークンは直接参照しない。
+ */
+
+/* ---------------------------------------------------------------------
+ * ページ見出し領域
+ * ------------------------------------------------------------------- */
+/* コンテンツの最大幅。見出し領域と本文領域で同じ値を使い、左端を揃える。
+ * 広い画面で1行が長くなりすぎると読み進めにくくなるため制限する。
+ * サイドバーが左にあるので中央寄せにはせず左寄せにする。 */
+.ds-page-header,
+.ds-page-panel {
+  --page-max-width: 64rem; /* 1024px */
+}
+
+.ds-page-header {
+  padding-block: var(--ds-dimension-space-10); /* 上下 2.5rem */
+  padding-inline: var(--ds-dimension-space-4); /* 本文と左右を揃える(モバイル) */
+  border-block-end: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+  background: var(--ds-color-background-primary);
+}
+
+.ds-page-header > *,
+.ds-page-panel > * {
+  max-width: var(--page-max-width);
+}
+
+/* パネル直下の要素どうしの間隔。パンくずと本文が詰まるのを防ぐ。
+ * .ds-section など、より大きな上下マージンを持つ要素とはマージン相殺により
+ * 大きい方が採用されるため、二重に空きすぎることはない。 */
+.ds-page-panel > * + * {
+  margin-block-start: var(--ds-dimension-space-6); /* 1.5rem */
+}
+
+@media (min-width: 48rem) {
+  .ds-page-header {
+    padding-block: var(--ds-dimension-space-12); /* 上下 3rem */
+    padding-inline: var(--ds-dimension-space-8); /* 本文の左右余白と揃える */
+  }
+}
+
+/* ページタイトル。
+ * 左の縦棒だけがセクションのアクセント色を帯びる。文字色は本文色のままなので、
+ * どのアクセント色でも 4.5:1 以上のコントラストが保たれる。 */
+.ds-page-header__title {
+  margin: 0;
+  padding-inline-start: var(--ds-dimension-space-4); /* 縦棒と文字の間隔 1rem */
+  border-inline-start: var(--ds-dimension-space-1) solid var(--ds-accent, var(--ds-color-accent-1)); /* 4px */
+  color: var(--ds-color-text-body);
+  /* 1.75rem(28px)〜2.5rem(40px)。見出しとして十分大きく、かつ本文と地続きの太さ */
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+}
+
+/* 見出しに続く説明文。行長を制限して読みやすさを優先する */
+.ds-page-header__lead {
+  max-width: 45rem;
+  margin: var(--ds-dimension-space-4) 0 0;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-16);
+  line-height: var(--ds-font-line-height-relaxed);
+}
+
+/* 見出し直下に置く補助情報(公開日・カテゴリ等)の横並び */
+.ds-page-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-dimension-space-3);
+  margin-block-start: var(--ds-dimension-space-4);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-typography-helper-size);
+}
+
+/* 見出しの下に置くアクション(ボタン等)。左端は見出しの文字位置に揃える */
+.ds-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-dimension-space-4);
+  margin-block-start: var(--ds-dimension-space-6);
+}
+
+/* ---------------------------------------------------------------------
+ * コンテンツ領域: ページ見出しの下に続く本文。
+ * 背景色や影で浮かせず、余白と罫線だけで見出し領域と区別する。
+ * ------------------------------------------------------------------- */
+.ds-page-panel {
+  padding-block: var(--ds-dimension-space-8); /* 上下 2rem */
+  padding-inline: var(--ds-dimension-space-4);
+  background: var(--ds-color-background-primary);
+}
+
+@media (min-width: 48rem) {
+  .ds-page-panel {
+    padding-block: var(--ds-dimension-space-12); /* 上下 3rem */
+    padding-inline: var(--ds-dimension-space-8);
+  }
+}
+
+/* 読み物ページ(記事本文など)で行長を制限したい場合に付ける */
+.ds-page-panel[data-width="narrow"] > * {
+  max-width: 45rem;
+}

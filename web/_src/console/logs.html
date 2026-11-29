@@ -1,0 +1,19 @@
+<!-- @include console-head title="ログ" -->
+<body class="ds-console" data-accent="3">
+  <!-- @include console-topbar -->
+
+  <!-- @include console-sidebar current="logs.html" -->
+
+    <main class="ds-console__main" id="main" tabindex="-1">
+      <nav class="ds-breadcrumb ds-console__breadcrumb" aria-label="現在位置"><ol><li><a href="overview.html">ホームラボ</a></li><li><span>アプリケーション</span></li><li><span aria-current="page">ログ</span></li></ol></nav>
+      <div class="ds-console__page-heading">
+        <div><p class="ds-console__eyebrow">APPLICATIONS / LOGS</p><h1 id="page-title">ログ</h1><p class="ds-console__lead">サービスが出力したイベントを確認します。</p></div>
+      </div>
+      <section class="ds-console__panel" id="logs" aria-labelledby="logs-title">
+        <div class="ds-console__section-head"><div><h2 id="logs-title">ログ</h2><p class="ds-console__muted">直近のイベント / サンプルデータ</p></div><span class="ds-console__snapshot-label">スナップショット</span></div>
+        <div class="ds-table-scroll" tabindex="0" role="region" aria-label="サンプルログ。横にスクロールできます"><table class="ds-table ds-console__table ds-console__log-table"><caption class="ds-console__sr-only">2026年10月27日のサンプルログ</caption><thead><tr><th scope="col">時刻（UTC）</th><th scope="col">重要度</th><th scope="col">サービス</th><th scope="col">メッセージ</th></tr></thead><tbody><tr><td>10:41:12</td><td><span class="ds-console__log-level">INFO</span></td><td><code>image-worker</code></td><td>新しいリビジョンの起動を開始しました。</td></tr><tr><td>10:38:04</td><td><span class="ds-console__log-level">INFO</span></td><td><code>web-frontend</code></td><td>トラフィックの切り替えが完了しました。</td></tr><tr><td>10:36:28</td><td><span class="ds-console__log-level" data-status="warning">WARNING</span></td><td><code>notification-api</code></td><td>外部接続がタイムアウトしました。再試行を待っています。</td></tr></tbody></table></div>
+      </section>
+  <!-- @include console-footer -->
+
+</body>
+</html>

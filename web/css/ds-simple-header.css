@@ -1,0 +1,69 @@
+/**
+ * ds-simple-header.css — 簡易ヘッダー(ページの骨組み C)。web/index.html と同じ形。
+ *
+ * メニューを持たない、1 ページで完結する入口・資料のページ用。ロゴ(名前)と、別の場所へのリンクを 1〜2 個だけ置く。
+ * ページの間を行き来するメニューが必要なら、この形は使わない:
+ *   読み物のWebサイト → ds-site.css(A: 左の縦メニュー)、操作する管理画面 → ds-console.css(B: 左メニュー)。
+ *
+ *   <header class="ds-simple-header">
+ *     <div class="ds-simple-header__inner">
+ *       <a class="ds-simple-header__brand" href="index.html" aria-current="page"><span class="ds-simple-header__mark" aria-hidden="true">D/S</span>Design System</a>
+ *       <div class="ds-simple-header__links"><a href="demo/index.html">コンポーネントを見る</a></div>
+ *     </div>
+ *   </header>
+ *
+ * 色は semantic トークンだけを使う。リンクは 44px の高さを取り、下線で示す。
+ */
+.ds-simple-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ds-color-background-primary);
+}
+:root:has(.ds-simple-header) { scroll-padding-top: 8rem; }
+.ds-simple-header__inner {
+  width: min(100% - 4rem, 76rem);
+  min-height: 6rem;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem 1.5rem;
+  border-bottom: 1px solid var(--ds-color-border-divider);
+}
+.ds-simple-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  min-height: var(--ds-dimension-target-size-min, 2.75rem);
+  color: var(--ds-color-text-body);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ds-simple-header__mark {
+  padding: .2rem .6rem;
+  background: var(--ds-color-action-primary);
+  color: var(--ds-color-action-on-primary);
+  font-weight: 800;
+  letter-spacing: -.08em;
+}
+.ds-simple-header__links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+.ds-simple-header__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-dimension-target-size-min, 2.75rem);
+  color: var(--ds-color-text-link);
+  text-underline-offset: .22em;
+}
+.ds-simple-header__links a:hover { color: var(--ds-color-text-link-hover); }
+.ds-simple-header :focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+@media (max-width: 52rem) {
+  .ds-simple-header__inner { width: calc(100% - 2rem); min-height: 0; flex-direction: column; align-items: flex-start; gap: 0; padding-block: .75rem; }
+}
+@media (forced-colors: active) {
+  .ds-simple-header__mark { border: 1px solid CanvasText; }
+}

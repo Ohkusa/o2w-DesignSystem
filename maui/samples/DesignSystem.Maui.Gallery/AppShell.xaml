@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  AppShell.xaml
+  ギャラリーは単一ページのみで構成されるため、ShellContent 1 個だけを持つ
+  最小構成の Shell とする。
+-->
+<Shell
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:DesignSystem.Maui.Gallery"
+    x:Class="DesignSystem.Maui.Gallery.AppShell">
+
+    <ShellContent
+        Title="ギャラリー"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+</Shell>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Typography.xaml
+  文字表示の基本スタイル。フォントは論理名 "NotoSansJP"(DsFontFamilySans)を参照する。
+  フォントファイル未同梱・未登録の環境では MAUI が自動的にシステム既定フォントへ
+  フォールバックする(実行時に警告が出るのみでクラッシュはしない)。
+  NotoSansJP を実際に使う場合は、消費側アプリの MauiProgram.cs で
+  ConfigureFonts に .ttf を登録する(Hosting/AppBuilderExtensions.cs のコメント参照)。
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- 本文テキスト: 16px / regular -->
+  <Style x:Key="Ds.Text.Body" TargetType="Label">
+    <Setter Property="FontFamily" Value="{StaticResource DsFontFamilySans}" />
+    <Setter Property="FontSize" Value="{StaticResource DsTypographyBodySize}" />
+    <Setter Property="TextColor"
+            Value="{AppThemeBinding Light={StaticResource DsColorTextBodyLight}, Dark={StaticResource DsColorTextBodyDark}}" />
+  </Style>
+
+  <!-- 見出し(サンプル用途)。24px / bold -->
+  <Style x:Key="Ds.Text.Heading" TargetType="Label">
+    <Setter Property="FontFamily" Value="{StaticResource DsFontFamilySans}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSize24}" />
+    <Setter Property="FontAttributes" Value="Bold" />
+    <Setter Property="TextColor"
+            Value="{AppThemeBinding Light={StaticResource DsColorTextBodyLight}, Dark={StaticResource DsColorTextBodyDark}}" />
+  </Style>
+
+</ResourceDictionary>

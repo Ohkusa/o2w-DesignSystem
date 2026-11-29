@@ -1,0 +1,55 @@
+{
+  "typography": {
+    "body": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.16}",
+        "$description": "本文テキストのフォントサイズ"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}",
+        "$description": "本文テキストの太さ"
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{font.line-height.normal}",
+        "$description": "本文テキストの行間"
+      }
+    },
+    "label": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.14}",
+        "$description": "ラベル(フォーム項目名等)のフォントサイズ"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.medium}",
+        "$description": "ラベルの太さ"
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{font.line-height.tight}",
+        "$description": "ラベルの行間(1行表示を想定し詰め気味)"
+      }
+    },
+    "helper": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{font.size.12}",
+        "$description": "ヘルパーテキスト(補足・エラーメッセージ等)のフォントサイズ"
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.regular}",
+        "$description": "ヘルパーテキストの太さ"
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": "{font.line-height.normal}",
+        "$description": "ヘルパーテキストの行間"
+      }
+    }
+  }
+}

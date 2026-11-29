@@ -1,0 +1,191 @@
+/**
+ * ds-media-list.css
+ * -----------------------------------------------------------------------
+ * サムネイル付きの記事一覧。
+ * 白いパネル内に、サムネイル+日付+タイトル+抜粋+矢印 の1件を縦に並べ、
+ * 各件を区切り線で分割する。48rem以上は「サムネイル/本文/矢印」の
+ * 3カラム、48rem未満はサムネイルを上・本文を下に積む1カラムになる。
+ *
+ * 既存の .ds-article-list(ds-article.css)とは用途・クラス名を分離した
+ * 別コンポーネントとして新設する(あちらはサムネイルなしの一覧)。
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+/* ---------------------------------------------------------------------
+ * .ds-media-list: 一覧のル—ト(ul)。項目間は区切り線で分割する
+ * ------------------------------------------------------------------- */
+.ds-media-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-media-list .ds-media-item {
+  border-block-end: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+}
+
+.ds-media-list .ds-media-item:last-child {
+  border-block-end: none;
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-media-item: 一覧内の1件。
+ * モバイル(既定)はサムネイル→本文の縦積み(flex)。
+ * 48rem以上はサムネイル/本文/矢印の3カラム(grid)へ切り替える。
+ * position: relative は本文タイトルのカード全体クリック領域(::after)の基準。
+ * ------------------------------------------------------------------- */
+.ds-media-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-4); /* 1rem */
+  padding-block: var(--ds-dimension-space-6); /* 上下 1.5rem */
+}
+
+@media (min-width: 48rem) {
+  .ds-media-item {
+    display: grid;
+    grid-template-columns: 10rem 1fr auto; /* サムネイル / 本文 / 矢印 */
+    align-items: start;
+    gap: var(--ds-dimension-space-6); /* 1.5rem */
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-media-item__thumb: サムネイル画像そのものに枠のスタイルを与える。
+ * aspect-ratio で正方形に近い比率を保ち、object-fit: cover ではみ出しを防ぐ。
+ * background はプレースホルダ色(secondary)。画像が読み込めない場合でも
+ * 代替テキストの背景として同系色が表示され、レイアウト崩れを防ぐ。
+ * ------------------------------------------------------------------- */
+.ds-media-item__thumb {
+  display: block;
+  width: 100%;
+  max-width: 12rem; /* モバイルで幅いっぱいに広がりすぎないようにする */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--ds-color-background-secondary);
+  border-radius: var(--ds-dimension-control-radius);
+}
+
+@media (min-width: 48rem) {
+  .ds-media-item__thumb {
+    max-width: none; /* grid の列幅(10rem)がそのまま横幅になる */
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-media-item__body: 日付・タイトル・抜粋を縦積みにする本文カラム
+ * ------------------------------------------------------------------- */
+.ds-media-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-2); /* 0.5rem */
+  min-width: 0; /* grid 内でのテキスト折り返し崩れを防ぐ */
+}
+
+/* 日付・カテゴリバッジの行 */
+.ds-media-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-dimension-space-2);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-media-item__date: 小さめ・彩度低めの日付表記
+ * ------------------------------------------------------------------- */
+.ds-media-item__date {
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-typography-helper-size);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-media-item__title: タイトル(リンク)。
+ *
+ * カード全体クリックの採否について:
+ * このコンポーネントの抜粋(__excerpt)は常にプレーンテキストであり、
+ * 一覧内に競合するリンクを含まない設計にしているため、タイトルリンクの
+ * ::after を .ds-media-item いっぱいに広げる「stretched link」パターンを
+ * 採用する。リンクテキスト自体は記事名そのものなので、達成基準2.4.4
+ * (リンクの目的(コンテキスト内))も満たす。
+ * ------------------------------------------------------------------- */
+.ds-media-item__title {
+  margin: 0;
+  font-size: var(--ds-font-size-18);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+}
+
+.ds-media-item__title a {
+  color: var(--ds-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* クリック領域を項目全体に拡張する装飾用の疑似要素。
+   position: relative は親の .ds-media-item 側で設定済み */
+.ds-media-item__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) {
+  .ds-media-item__title a:hover {
+    color: var(--ds-color-text-link-hover);
+  }
+}
+
+.ds-media-item__title a:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-media-item__excerpt: 抜粋(2〜3行)。彩度低め・通常行間
+ * ------------------------------------------------------------------- */
+.ds-media-item__excerpt {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-font-line-height-normal);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-media-item__arrow: 遷移を示す矢印(装飾・CSS描画のみ)。
+ * HTML側で aria-hidden="true" を付与する前提のため、ここでは装飾のみ扱う。
+ * 「≫」を模した二重山形を border + rotate で描く。48rem未満では非表示。
+ * ------------------------------------------------------------------- */
+.ds-media-item__arrow {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .ds-media-item__arrow {
+    display: block;
+    position: relative;
+    align-self: center;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .ds-media-item__arrow::before,
+  .ds-media-item__arrow::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-block-start: var(--ds-dimension-border-width-2) solid var(--ds-color-text-secondary);
+    border-inline-end: var(--ds-dimension-border-width-2) solid var(--ds-color-text-secondary);
+    transform: translateY(-50%) rotate(45deg);
+  }
+
+  .ds-media-item__arrow::before {
+    inset-inline-start: 0;
+  }
+
+  .ds-media-item__arrow::after {
+    inset-inline-start: 0.35rem;
+  }
+}

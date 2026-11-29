@@ -1,0 +1,148 @@
+/**
+ * ds-pagination.css
+ * -----------------------------------------------------------------------
+ * Pagination(ページ送り)コンポーネント。
+ * 使用方法:
+ *   <nav class="ds-pagination" aria-label="ページ送り">
+ *     <ul>
+ *       <li><a class="ds-pagination__link ds-pagination__link--prev" href="#">
+ *             <span aria-hidden="true">←</span> 前へ</a></li>
+ *       <li><a class="ds-pagination__link" href="#" aria-label="1ページ目">1</a></li>
+ *       <li><a class="ds-pagination__link" href="#" aria-current="page" aria-label="2ページ目(現在のページ)">2</a></li>
+ *       <li><a class="ds-pagination__link ds-pagination__link--next" href="#">
+ *             次へ <span aria-hidden="true">→</span></a></li>
+ *     </ul>
+ *   </nav>
+ *
+ * 前へ・次へのボタンで送る形(件数の多い一覧を JavaScript で読み込む画面など)は、
+ * a の代わりに button.ds-pagination__link を使い、位置は .ds-pagination__status の文字で示す。
+ *   <nav class="ds-pagination" aria-label="ページ送り">
+ *     <ul>
+ *       <li><button type="button" class="ds-pagination__link ds-pagination__link--prev" disabled>
+ *             <span aria-hidden="true">←</span> 前へ</button></li>
+ *       <li><span class="ds-pagination__status">1 / 5 ページ</span></li>
+ *       <li><button type="button" class="ds-pagination__link ds-pagination__link--next">
+ *             次へ <span aria-hidden="true">→</span></button></li>
+ *     </ul>
+ *   </nav>
+ * 先頭・末尾で押せないときは、button は disabled、a は aria-disabled="true" を付けて href を外す。
+ *
+ * アクセシビリティ上の要点:
+ * - nav に aria-label="ページ送り" を付け、他のナビゲーションと区別する
+ * - 前へ/次へは矢印記号(装飾。aria-hidden="true")だけに頼らず「前へ」「次へ」の
+ *   テキストを必ず併記する(達成基準1.4.1 色の使用 に準じ、記号だけに意味を持たせない)
+ * - 現在ページには aria-current="page" を付与し、視覚的にも背景色で強調する
+ * - ページ番号のリンクは 44×44px 以上のタップ領域を確保する
+ *   (WCAG 2.2 達成基準2.5.8 ターゲットサイズ(最低限)相当。
+ *   JIS X 8341-3:2016 は WCAG 2.0 準拠のため本基準番号への対応関係はなく、
+ *   ここでは将来のJIS改定を見据えた先取り対応として44×44pxを採用している)
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-dimension-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-pagination__link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-dimension-space-1);
+  min-width: 2.75rem; /* 44px タップ領域 */
+  min-height: 2.75rem; /* 44px タップ領域 */
+  padding: 0 var(--ds-dimension-space-2);
+  border-radius: var(--ds-dimension-control-radius);
+  color: var(--ds-color-text-link);
+  font-size: var(--ds-font-size-14);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .ds-pagination__link:hover {
+    background: var(--ds-color-action-subtle-hover);
+    color: var(--ds-color-text-link-hover);
+  }
+}
+
+.ds-pagination__link:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* 現在のページ: 色だけでなく背景の塗りつぶし・太字でも強調する */
+.ds-pagination__link[aria-current="page"] {
+  background: var(--ds-color-action-primary);
+  color: var(--ds-color-action-on-primary);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+@media (hover: hover) {
+  .ds-pagination__link[aria-current="page"]:hover {
+    background: var(--ds-color-action-primary-hover);
+    color: var(--ds-color-action-on-primary);
+  }
+}
+
+.ds-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--ds-color-text-secondary);
+}
+
+/* 前へ・次へ: 文字があるので左右の余白を広げ、枠線で押せる範囲を示す */
+.ds-pagination__link--prev,
+.ds-pagination__link--next {
+  padding: 0 var(--ds-dimension-space-3);
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-default);
+}
+
+/* button で書いたページ送り: ボタンの既定の見た目を消して a と同じにする */
+button.ds-pagination__link {
+  appearance: none;
+  margin: 0;
+  background: transparent;
+  font-family: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+button.ds-pagination__link:not(.ds-pagination__link--prev, .ds-pagination__link--next) {
+  border: 0;
+}
+
+/* 押せない前へ・次へ(先頭・末尾) */
+.ds-pagination__link:is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--ds-color-border-disabled);
+  background: transparent;
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .ds-pagination__link:is(:disabled, [aria-disabled="true"]):hover {
+    background: transparent;
+    color: var(--ds-color-text-disabled);
+  }
+}
+
+/* いまの位置(「1 / 5 ページ」など) */
+.ds-pagination__status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--ds-dimension-space-2);
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-14);
+  font-variant-numeric: tabular-nums;
+}

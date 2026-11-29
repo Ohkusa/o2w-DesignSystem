@@ -1,0 +1,46 @@
+<!-- @include site-head title="シェル参照実装" description="新しいページを作るときの骨組み(ヘッダー・本文・フッター)の見本です。" css="base typography link layout page-header site" -->
+<body class="ds-site" data-accent="1">
+<!-- メニューは左の縦メニューだけ(48rem 未満は左上の三本線)。ページの色は data-accent="1"〜"10" で選ぶ(docs/usage-web.md)。 -->
+<!-- @include site-header -->
+<main class="ds-site__main" id="main" tabindex="-1">
+<div class="ds-page-header">
+        <h1 class="ds-page-header__title">シェル参照実装</h1>
+        <p class="ds-page-header__lead">
+          左の縦メニューと読みやすい本文領域を備えた、通常Webサイトの参照実装です。
+          新しいページはこのファイルを雛形にして作成します。
+        </p>
+      </div>
+
+      <div class="ds-page-panel">
+        <div class="ds-prose">
+        <h2>スクロールしても使えるナビゲーション</h2>
+        <p>
+          幅768px以上では、ブランドと主要メニューを画面の高さの左列に置き、本文だけがスクロールします。
+          現在地はページの色の塗り・太字・左の線で示します。見出しの上の色の帯は、スクロールしても本文の上端に留まります。
+        </p>
+        <h2>小さい画面でのメニュー</h2>
+        <p>
+          幅768px未満では左上の三本線のボタンでメニューを開閉します。開いている間も本文を操作でき、
+          フォーカスをメニュー内に閉じ込めません。メニュー内でEscapeキーを押すと閉じて、
+          ボタンへフォーカスを戻します。
+        </p>
+        <p>
+          ヘッダーは画面高の75%を上限に内部をスクロールできるため、低い画面でもすべてのリンクへ
+          到達できます。JavaScriptが無効の場合はメニューを折りたたまず表示します。
+        </p>
+        <h2>配色と本文の構成</h2>
+        <p>
+          配色は初回にOS設定へ追従します。「ダーク表示」ボタンでライト／ダークを
+          切り替えると選択を保存します。JavaScriptが無効の場合、このボタンは表示されません。
+        </p>
+        <p>
+          本文は見出し・余白・罫線で整理し、標準の最大幅を72rem、記事やフォームを45remとします。
+          色・書体・ボタンは共通部品を使います。複製手順と読み込み順は
+          <a class="ds-link" href="README.md">テンプレートの利用方法</a>を参照してください。
+        </p>
+        </div>
+      </div>
+</main>
+<!-- @include site-footer -->
+</body>
+</html>

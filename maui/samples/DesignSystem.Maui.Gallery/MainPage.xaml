@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  MainPage.xaml
+  デザインシステムの 3 コンポーネント(ボタン / テキスト入力 / チェックボックス)について、
+  全バリアント・状態の組み合わせを一覧できるギャラリーページ。
+-->
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="clr-namespace:DesignSystem.Maui.Controls;assembly=DesignSystem.Maui"
+    x:Class="DesignSystem.Maui.Gallery.MainPage"
+    Title="ギャラリー"
+    BackgroundColor="{AppThemeBinding Light={StaticResource DsColorBackgroundPrimaryLight}, Dark={StaticResource DsColorBackgroundPrimaryDark}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="32">
+
+            <!-- ==================================================================
+                 ヘッダ + テーマ切替
+                 ================================================================== -->
+            <VerticalStackLayout Spacing="16">
+                <Label Text="デザインシステム ギャラリー" Style="{StaticResource Ds.Text.Heading}" />
+
+                <HorizontalStackLayout Spacing="12">
+                    <Label
+                        Text="ダークテーマ"
+                        Style="{StaticResource Ds.Text.Body}"
+                        VerticalOptions="Center" />
+                    <!-- Toggled でコードビハインドから Application.Current.UserAppTheme を切り替える -->
+                    <Switch x:Name="ThemeSwitch" Toggled="OnThemeSwitchToggled" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- ==================================================================
+                 セクション1: ボタン(solid-fill / outline / text × 通常・無効)
+                 hover / pressed の見た目は実機またはポインタ操作可能な環境で確認する。
+                 ================================================================== -->
+            <VerticalStackLayout Spacing="16">
+                <Label Text="ボタン" Style="{StaticResource Ds.Text.Heading}" />
+
+                <!-- solid-fill -->
+                <Label Text="Solid Fill" Style="{StaticResource Ds.Text.Body}" />
+                <HorizontalStackLayout Spacing="12">
+                    <Button Text="送信する" Style="{StaticResource Ds.Button.SolidFill}" />
+                    <Button Text="送信する" Style="{StaticResource Ds.Button.SolidFill}" IsEnabled="False" />
+                </HorizontalStackLayout>
+
+                <!-- outline -->
+                <Label Text="Outline" Style="{StaticResource Ds.Text.Body}" />
+                <HorizontalStackLayout Spacing="12">
+                    <Button Text="送信する" Style="{StaticResource Ds.Button.Outline}" />
+                    <Button Text="送信する" Style="{StaticResource Ds.Button.Outline}" IsEnabled="False" />
+                </HorizontalStackLayout>
+
+                <!-- text -->
+                <Label Text="Text" Style="{StaticResource Ds.Text.Body}" />
+                <HorizontalStackLayout Spacing="12">
+                    <Button Text="送信する" Style="{StaticResource Ds.Button.Text}" />
+                    <Button Text="送信する" Style="{StaticResource Ds.Button.Text}" IsEnabled="False" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- ==================================================================
+                 セクション2: テキスト入力(通常 / エラー / 無効)
+                 ================================================================== -->
+            <VerticalStackLayout Spacing="16">
+                <Label Text="テキスト入力" Style="{StaticResource Ds.Text.Heading}" />
+
+                <!-- (a) 通常 -->
+                <controls:DsTextField
+                    Label="お名前"
+                    Placeholder="山田太郎"
+                    HelperText="フルネームを入力してください" />
+
+                <!-- (b) エラー -->
+                <controls:DsTextField
+                    Label="メールアドレス"
+                    Placeholder="example@example.com"
+                    IsInvalid="True"
+                    ErrorText="必須項目です" />
+
+                <!-- (c) 無効 -->
+                <controls:DsTextField
+                    Label="無効な項目"
+                    Placeholder="入力できません"
+                    IsEnabled="False" />
+            </VerticalStackLayout>
+
+            <!-- ==================================================================
+                 セクション3: チェックボックス(未選択 / 選択済み × 有効・無効)
+                 ================================================================== -->
+            <VerticalStackLayout Spacing="16">
+                <Label Text="チェックボックス" Style="{StaticResource Ds.Text.Heading}" />
+
+                <!-- (a) 未選択 -->
+                <controls:DsCheckBox Text="利用規約に同意する" />
+
+                <!-- (b) 選択済み -->
+                <controls:DsCheckBox Text="メール通知を受け取る" IsChecked="True" />
+
+                <!-- (c) 無効・未選択 -->
+                <controls:DsCheckBox Text="無効な選択肢" IsEnabled="False" />
+
+                <!-- (d) 無効・選択済み -->
+                <controls:DsCheckBox Text="無効(選択済み)" IsEnabled="False" IsChecked="True" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

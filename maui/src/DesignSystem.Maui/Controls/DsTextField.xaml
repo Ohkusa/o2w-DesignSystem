@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  DsTextField.xaml
+  MAUI の Entry は枠線制御が限定的なため、Border でラップしたカスタムコントロールとして実装する。
+  構造:
+    [ラベル Label]
+    [フォーカスリング Border] > [入力枠 Border 高さ48/角丸8/padding-x16] > [Entry]
+    [補足テキスト Label]（IsInvalid 時は非表示）
+    [エラーテキスト Label]（IsInvalid 時のみ表示）
+  色・枠線・リングは DsTextField.xaml.cs の UpdateVisualState() で制御する。
+  スタイル参照は UseDesignSystem 未適用でも例外にならないよう DynamicResource を使用。
+-->
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shapes="clr-namespace:Microsoft.Maui.Controls.Shapes;assembly=Microsoft.Maui.Controls"
+    x:Class="DesignSystem.Maui.Controls.DsTextField">
+
+  <VerticalStackLayout Spacing="0">
+
+    <!-- ラベル -->
+    <Label x:Name="LabelView"
+           Style="{DynamicResource Ds.Label}"
+           IsVisible="False" />
+
+    <!-- 外側フォーカスリング。常に 4px 分(gap 2 + ring 2)を確保し Stroke を切替 -->
+    <Border x:Name="RingBorder"
+            Padding="2"
+            StrokeThickness="2"
+            BackgroundColor="Transparent">
+      <Border.StrokeShape>
+        <shapes:RoundRectangle CornerRadius="10" />
+      </Border.StrokeShape>
+
+      <!-- 入力枠本体(高さ48、角丸8、左右パディング16) -->
+      <Border x:Name="FieldBorder"
+              HeightRequest="48"
+              Padding="16,0"
+              StrokeThickness="1">
+        <Border.StrokeShape>
+          <shapes:RoundRectangle CornerRadius="8" />
+        </Border.StrokeShape>
+
+        <Entry x:Name="EntryView"
+               Style="{DynamicResource Ds.TextInput}"
+               VerticalOptions="Center"
+               TextChanged="OnEntryTextChanged"
+               Focused="OnEntryFocused"
+               Unfocused="OnEntryUnfocused" />
+      </Border>
+    </Border>
+
+    <!-- 補足テキスト -->
+    <Label x:Name="HelperView"
+           Style="{DynamicResource Ds.HelperText}"
+           IsVisible="False" />
+
+    <!-- エラーテキスト -->
+    <Label x:Name="ErrorView"
+           Style="{DynamicResource Ds.ErrorText}"
+           IsVisible="False" />
+
+  </VerticalStackLayout>
+</ContentView>

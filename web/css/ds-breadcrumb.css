@@ -1,0 +1,94 @@
+/**
+ * ds-breadcrumb.css
+ * -----------------------------------------------------------------------
+ * Breadcrumb(パンくずリスト)コンポーネント。
+ * 使用方法:
+ *   <nav class="ds-breadcrumb" aria-label="現在位置">
+ *     <ol>
+ *       <li><a class="ds-link" href="/">ホーム</a></li>
+ *       <li><a class="ds-link" href="/category">カテゴリ</a></li>
+ *       <li><span aria-current="page">現在のページ</span></li>
+ *     </ol>
+ *   </nav>
+ *
+ * URL を持たない階層(画面の中で表示を切り替えるだけの階層など)は button にできる。
+ *   <li><button type="button">フォルダ</button></li>
+ * 見た目はリンクと同じ(下線つき・44px)。押したときの処理は製品側で書く。
+ *
+ * アクセシビリティ上の要点:
+ * - nav に aria-label="現在位置" を付け、他の nav(グローバルナビ等)と区別する
+ *   (達成基準2.4.1 ブロックスキップ / 複数nav landmarkの識別)
+ * - 区切り文字(「/」等)は CSS の ::before 疑似要素で描画する。疑似要素の content は
+ *   スクリーンリーダーに読み上げられない(実装依存で読み上げる場合もあるが仕様上保証されない)
+ *   ため、区切りの「意味」はリスト構造(ol > li)そのものが担う。区切り文字は
+ *   あくまで視覚的な補助であり、読み上げの有無に関わらずナビゲーションの意味は成立する。
+ * - 最終項目(現在のページ)はリンクにせず、aria-current="page" を付けたテキストとする
+ *   (達成基準2.4.8 現在位置)。
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--ds-font-size-14);
+}
+
+.ds-breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+/* 区切り: 最初の項目以外の前に付ける(装飾目的。読み上げに依存しない) */
+.ds-breadcrumb li + li::before {
+  content: "/";
+  margin-inline: var(--ds-dimension-space-2);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-breadcrumb a,
+.ds-breadcrumb button {
+  /* スマホでも押しやすいよう、44px の高さを当たり判定として取る */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-dimension-target-size-min, 2.75rem);
+  min-width: var(--ds-dimension-target-size-min, 2.75rem);
+  color: var(--ds-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) {
+  .ds-breadcrumb a:hover,
+  .ds-breadcrumb button:hover {
+    color: var(--ds-color-text-link-hover);
+  }
+}
+
+.ds-breadcrumb a:focus-visible,
+.ds-breadcrumb button:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* URL を持たない階層のボタン: ボタンの既定の見た目を消して、リンクと同じにする */
+.ds-breadcrumb button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+/* 現在のページ: リンクにせず、色だけでなく太字でも「現在地」であることを示す */
+.ds-breadcrumb [aria-current="page"] {
+  color: var(--ds-color-text-body);
+  font-weight: var(--ds-font-weight-bold);
+}

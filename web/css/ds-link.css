@@ -1,0 +1,61 @@
+/**
+ * ds-link.css
+ * -----------------------------------------------------------------------
+ * Link コンポーネント。
+ * 使用方法: <a class="ds-link" href="...">リンク文言</a>
+ * 外部リンク・別ウィンドウ等の事前明示には data-external を付与し、
+ * 視覚的なアイコン(::after 疑似要素)と .ds-visually-hidden の
+ * スクリーンリーダー向けテキストを併用する。
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-link {
+  color: var(--ds-color-text-link);
+  /* 色だけに頼らず下線でも「リンクである」ことを示す(達成基準1.4.1 色の使用) */
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) {
+  .ds-link:hover {
+    color: var(--ds-color-text-link-hover);
+  }
+}
+
+/* 文中ではなく単独で置くリンク(「一覧を見る →」や、<ul class="ds-link-list"> のリンクだけの箇条書き)。
+   文中のリンクには付けない(行の高さが変わるため)。
+   スマホで押しやすいよう、44px の高さを当たり判定として取る(見た目の文字の大きさは変えない) */
+.ds-link[data-standalone],
+.ds-link-list > li > .ds-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-dimension-target-size-min, 2.75rem);
+  min-width: var(--ds-dimension-target-size-min, 2.75rem);
+}
+
+.ds-link:visited {
+  color: var(--ds-color-text-link-visited);
+}
+
+.ds-link:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* 外部リンク・別ウィンドウで開くリンク等、事前に遷移先の性質を明示したいリンク。
+   矢印アイコンは CSS で描画(border 2辺を回転させた簡易矢印)し、
+   視覚的にわかるユーザーにもアイコン+テキスト双方で伝える */
+.ds-link[data-external]::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline-start: 0.35em;
+  margin-block-end: 0.15em;
+  border-block-start: var(--ds-dimension-border-width-2) solid currentColor;
+  border-inline-end: var(--ds-dimension-border-width-2) solid currentColor;
+  transform: rotate(45deg);
+  vertical-align: middle;
+}
+
+/* 読み上げ専用テキスト .ds-visually-hidden は ds-base.css で定義する(部品共通) */

@@ -1,0 +1,9 @@
+/* mobile.html だけで使う見本ページの配置(デザインシステムの部品ではない) */
+.mobile-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; margin-bottom: 1rem; }
+.mobile-filters .ds-field { margin: 0; }
+.mobile-filters__search { flex: 1 1 16rem; }
+.mobile-qty { font-variant-numeric: tabular-nums; font-weight: 700; }
+.mobile-low { color: var(--ds-color-status-error); }
+@media (max-width: 40rem) {
+  .mobile-filters .ds-field:not(.mobile-filters__search) { flex: 1 1 100%; }
+}

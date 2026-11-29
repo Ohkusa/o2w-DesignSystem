@@ -1,0 +1,3 @@
+このディレクトリ(および配下のディレクトリ)に置いたファイルは MauiAsset として
+アプリに同梱され、FileSystem.OpenAppPackageFileAsync から参照できる。
+本ギャラリーでは現時点で未使用。

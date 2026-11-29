@@ -1,0 +1,19 @@
+<!-- ライトテーマ集約辞書(手書き)。
+     primitive色 + ライトのセマンティック色 + 寸法 + タイポグラフィ + 各コンポーネントスタイルを束ねる。
+     ダークテーマ(Dark.xaml)との差分はセマンティック色辞書のみ。 -->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <!-- トークン(色) -->
+    <ResourceDictionary Source="pack://application:,,,/DesignSystem.Wpf;component/Themes/Tokens.Colors.Primitive.xaml"/>
+    <ResourceDictionary Source="pack://application:,,,/DesignSystem.Wpf;component/Themes/Tokens.Colors.Light.xaml"/>
+    <!-- トークン(寸法・タイポグラフィ) -->
+    <ResourceDictionary Source="pack://application:,,,/DesignSystem.Wpf;component/Themes/Tokens.Dimensions.xaml"/>
+    <ResourceDictionary Source="pack://application:,,,/DesignSystem.Wpf;component/Themes/Tokens.Typography.xaml"/>
+    <!-- コンポーネントスタイル -->
+    <ResourceDictionary Source="pack://application:,,,/DesignSystem.Wpf;component/Styles/Button.xaml"/>
+    <ResourceDictionary Source="pack://application:,,,/DesignSystem.Wpf;component/Styles/TextInput.xaml"/>
+    <ResourceDictionary Source="pack://application:,,,/DesignSystem.Wpf;component/Styles/Checkbox.xaml"/>
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

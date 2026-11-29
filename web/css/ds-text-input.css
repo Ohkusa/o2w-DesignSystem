@@ -1,0 +1,90 @@
+/**
+ * ds-text-input.css
+ * -----------------------------------------------------------------------
+ * Text Input コンポーネント。
+ * 使用方法:
+ *   <label class="ds-label" for="id">ラベル</label>
+ *   <input class="ds-text-input" data-size="md" id="id" />
+ *   <p class="ds-helper-text">補足テキスト</p>
+ *   <p class="ds-error-text">エラーテキスト</p>(aria-invalid="true" の場合に表示)
+ * data-size は現時点では "md" のみサポート。
+ */
+
+.ds-text-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--ds-dimension-control-height-md); /* 3rem(48px) */
+  padding: 0 var(--ds-dimension-control-padding-x); /* 左右 1rem(16px) */
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-dimension-control-radius); /* 0.5rem(8px) */
+  background-color: var(--ds-color-background-primary);
+  color: var(--ds-color-text-body);
+  font-family: inherit;
+  font-size: var(--ds-font-size-16);
+  line-height: var(--ds-font-line-height-normal);
+  transition: border-color 0.15s ease;
+}
+
+.ds-text-input::placeholder {
+  color: var(--ds-color-text-secondary);
+}
+
+@media (hover: hover) {
+  .ds-text-input:not(:disabled):hover {
+    border-color: var(--ds-color-border-focused);
+  }
+}
+
+.ds-text-input:focus-visible {
+  border-color: var(--ds-color-border-focused);
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-text-input:disabled {
+  background-color: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-disabled);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+}
+
+/* 入力エラー状態。border 幅を 2px に太くして視覚的な強調を強める
+   (box-sizing: border-box により高さ 3rem は維持される) */
+.ds-text-input[aria-invalid="true"] {
+  border-width: var(--ds-dimension-border-width-2);
+  border-color: var(--ds-color-status-error);
+}
+
+.ds-text-input[aria-invalid="true"]:focus-visible {
+  border-color: var(--ds-color-status-error);
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* ラベル */
+.ds-label {
+  display: block;
+  margin-bottom: var(--ds-dimension-space-1); /* 0.25rem */
+  font-size: var(--ds-typography-label-size);
+  font-weight: var(--ds-typography-label-weight);
+  line-height: var(--ds-typography-label-line-height);
+  color: var(--ds-color-text-body);
+}
+
+/* 補足テキスト */
+.ds-helper-text {
+  margin: var(--ds-dimension-space-1) 0 0; /* 0.25rem */
+  font-size: var(--ds-typography-helper-size);
+  font-weight: var(--ds-typography-helper-weight);
+  line-height: var(--ds-typography-helper-line-height);
+  color: var(--ds-color-text-secondary);
+}
+
+/* エラーテキスト(補足テキストと同じタイポグラフィで、色のみエラー色に) */
+.ds-error-text {
+  margin: var(--ds-dimension-space-1) 0 0; /* 0.25rem */
+  font-size: var(--ds-typography-helper-size);
+  font-weight: var(--ds-typography-helper-weight);
+  line-height: var(--ds-typography-helper-line-height);
+  color: var(--ds-color-status-error);
+}

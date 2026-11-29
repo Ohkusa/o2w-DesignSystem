@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Platforms/Windows/App.xaml
+  Windows(WinUI)専用のアプリケーションクラス。共有コードの App クラスと名前が衝突するため、
+  標準 MAUI テンプレートに倣い "{RootNamespace}.WinUI" 名前空間に配置する。
+-->
+<maui:MauiWinUIApplication
+    x:Class="DesignSystem.Maui.Gallery.WinUI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:maui="using:Microsoft.Maui"
+    xmlns:local="using:DesignSystem.Maui.Gallery.WinUI">
+
+</maui:MauiWinUIApplication>

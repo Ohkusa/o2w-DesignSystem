@@ -1,0 +1,88 @@
+/**
+ * ds-badge.css
+ * -----------------------------------------------------------------------
+ * Badge(小型ラベル)コンポーネント。
+ * 使用方法: <span class="ds-badge" data-variant="info|success|warning|error|neutral">受付中</span>
+ * アイコンを付けるときは、文字の前に svg(または .ds-badge__icon)を置く。アイコンは装飾(aria-hidden="true")。
+ *   <span class="ds-badge" data-variant="success"><svg aria-hidden="true" …></svg>稼働中</span>
+ * バッジを並べるとき(ラベルの一覧など)は ul.ds-badge-list に入れる。
+ *   <ul class="ds-badge-list" aria-label="ラベル"><li><span class="ds-badge">env=prod</span></li>…</ul>
+ *
+ * コントラストについて: status-success / status-warning 等は文字色として使うと
+ * WCAG AA(4.5:1)を満たせない組み合わせがあるため、文字色は常に
+ * --ds-color-text-body を使い、status色は「背景(-bg)」と「枠線」にのみ用いる
+ * (ds-notification.css と同じ配色方針)。バッジ内のテキスト自体が種別を
+ * 説明する言葉(例: 「受付中」「エラー」)であることを前提とし、色のみに
+ * 意味を持たせない(達成基準1.4.1 色の使用)。
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem var(--ds-dimension-space-2);
+  border-radius: var(--ds-dimension-radius-full);
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-default);
+  background: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-typography-helper-size);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+  white-space: nowrap;
+}
+
+.ds-badge[data-variant="info"] {
+  background: var(--ds-color-status-info-bg);
+  border-color: var(--ds-color-status-info);
+}
+
+.ds-badge[data-variant="success"] {
+  background: var(--ds-color-status-success-bg);
+  border-color: var(--ds-color-status-success);
+}
+
+.ds-badge[data-variant="warning"] {
+  background: var(--ds-color-status-warning-bg);
+  border-color: var(--ds-color-status-warning);
+}
+
+.ds-badge[data-variant="error"] {
+  background: var(--ds-color-status-error-bg);
+  border-color: var(--ds-color-status-error);
+}
+
+.ds-badge[data-variant="neutral"] {
+  background: var(--ds-color-background-secondary);
+  border-color: var(--ds-color-border-default);
+}
+
+/* アイコン: 文字の大きさに合わせ、文字との間を空ける */
+.ds-badge > :is(svg, .ds-badge__icon) {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: var(--ds-dimension-space-1);
+}
+
+/* バッジの並び(ラベルの一覧など)。折り返して並べる */
+.ds-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-dimension-space-1) var(--ds-dimension-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-badge-list > li {
+  display: flex;
+  min-width: 0;
+}
+
+/* 長いラベル(key=value など)は折り返す */
+.ds-badge-list .ds-badge {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

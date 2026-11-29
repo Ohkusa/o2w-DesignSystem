@@ -1,0 +1,102 @@
+{
+  "font": {
+    "family": {
+      "sans": {
+        "$type": "fontFamily",
+        "$value": ["Noto Sans JP", "Yu Gothic UI", "Meiryo", "sans-serif"],
+        "$description": "基本のサンセリフ書体"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": ["Cascadia Mono", "Consolas", "ui-monospace", "monospace"],
+        "$description": "等幅書体(識別子・コード・ログ用)。OS標準の書体のみで、外部から取得しない"
+      }
+    },
+    "size": {
+      "12": {
+        "$type": "dimension",
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "フォントサイズ 12px"
+      },
+      "14": {
+        "$type": "dimension",
+        "$value": { "value": 14, "unit": "px" },
+        "$description": "フォントサイズ 14px"
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "フォントサイズ 16px(基準サイズ)"
+      },
+      "18": {
+        "$type": "dimension",
+        "$value": { "value": 18, "unit": "px" },
+        "$description": "フォントサイズ 18px"
+      },
+      "20": {
+        "$type": "dimension",
+        "$value": { "value": 20, "unit": "px" },
+        "$description": "フォントサイズ 20px"
+      },
+      "24": {
+        "$type": "dimension",
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "フォントサイズ 24px"
+      },
+      "28": {
+        "$type": "dimension",
+        "$value": { "value": 28, "unit": "px" },
+        "$description": "フォントサイズ 28px"
+      },
+      "32": {
+        "$type": "dimension",
+        "$value": { "value": 32, "unit": "px" },
+        "$description": "フォントサイズ 32px"
+      },
+      "36": {
+        "$type": "dimension",
+        "$value": { "value": 36, "unit": "px" },
+        "$description": "フォントサイズ 36px"
+      },
+      "45": {
+        "$type": "dimension",
+        "$value": { "value": 45, "unit": "px" },
+        "$description": "フォントサイズ 45px"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "標準の太さ"
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$description": "やや太い"
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$description": "太字"
+      }
+    },
+    "line-height": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.2,
+        "$description": "行間 詰まり気味(見出し向け)"
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "行間 標準(本文向け)"
+      },
+      "relaxed": {
+        "$type": "number",
+        "$value": 1.7,
+        "$description": "行間 ゆったり(長文向け)"
+      }
+    }
+  }
+}

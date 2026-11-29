@@ -1,0 +1,748 @@
+{
+  "color": {
+    "primitive": {
+      "blue": {
+        "50": {
+          "$type": "color",
+          "$value": "#e8f1fe",
+          "$description": "dads blue-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#d9e6ff",
+          "$description": "dads blue-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#c5d7fb",
+          "$description": "dads blue-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#9db7f9",
+          "$description": "dads blue-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#7096f8",
+          "$description": "dads blue-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#4979f5",
+          "$description": "dads blue-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#3460fb",
+          "$description": "dads blue-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#264af4",
+          "$description": "dads blue-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#0031d8",
+          "$description": "dads blue-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#0017c1",
+          "$description": "dads blue-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#00118f",
+          "$description": "dads blue-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#000071",
+          "$description": "dads blue-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#000060",
+          "$description": "dads blue-1200"
+        }
+      },
+      "red": {
+        "50": {
+          "$type": "color",
+          "$value": "#fdeeee",
+          "$description": "dads red-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#ffdada",
+          "$description": "dads red-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#ffbbbb",
+          "$description": "dads red-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#ff9696",
+          "$description": "dads red-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#ff7171",
+          "$description": "dads red-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#ff5454",
+          "$description": "dads red-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#fe3939",
+          "$description": "dads red-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#fa0000",
+          "$description": "dads red-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#ec0000",
+          "$description": "dads red-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#ce0000",
+          "$description": "dads red-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#a90000",
+          "$description": "dads red-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#850000",
+          "$description": "dads red-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#620000",
+          "$description": "dads red-1200"
+        }
+      },
+      "yellow": {
+        "50": {
+          "$type": "color",
+          "$value": "#fbf5e0",
+          "$description": "dads yellow-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#fff0b3",
+          "$description": "dads yellow-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#ffe380",
+          "$description": "dads yellow-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#ffd43d",
+          "$description": "dads yellow-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#ffc700",
+          "$description": "dads yellow-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#ebb700",
+          "$description": "dads yellow-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#d2a400",
+          "$description": "dads yellow-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#b78f00",
+          "$description": "dads yellow-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#a58000",
+          "$description": "dads yellow-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#927200",
+          "$description": "dads yellow-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#806300",
+          "$description": "dads yellow-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#6e5600",
+          "$description": "dads yellow-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#604b00",
+          "$description": "dads yellow-1200"
+        }
+      },
+      "green": {
+        "50": {
+          "$type": "color",
+          "$value": "#e6f5ec",
+          "$description": "dads green-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#c2e5d1",
+          "$description": "dads green-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#9bd4b5",
+          "$description": "dads green-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#71c598",
+          "$description": "dads green-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#51b883",
+          "$description": "dads green-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#2cac6e",
+          "$description": "dads green-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#259d63",
+          "$description": "dads green-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#1d8b56",
+          "$description": "dads green-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#197a4b",
+          "$description": "dads green-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#115a36",
+          "$description": "dads green-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#0c472a",
+          "$description": "dads green-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#08351f",
+          "$description": "dads green-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#032213",
+          "$description": "dads green-1200"
+        }
+      },
+      "purple": {
+        "50": {
+          "$type": "color",
+          "$value": "#f1eafa",
+          "$description": "dads purple-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#ecddff",
+          "$description": "dads purple-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#ddc2ff",
+          "$description": "dads purple-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#cda6ff",
+          "$description": "dads purple-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#bb87ff",
+          "$description": "dads purple-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#a565f8",
+          "$description": "dads purple-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#8843e1",
+          "$description": "dads purple-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#6f23d0",
+          "$description": "dads purple-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#5c10be",
+          "$description": "dads purple-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#5109ad",
+          "$description": "dads purple-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#41048e",
+          "$description": "dads purple-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#30016c",
+          "$description": "dads purple-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#21004b",
+          "$description": "dads purple-1200"
+        }
+      },
+      "light-blue": {
+        "50": {
+          "$type": "color",
+          "$value": "#f0f9ff",
+          "$description": "dads light-blue-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#dcf0ff",
+          "$description": "dads light-blue-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#c0e4ff",
+          "$description": "dads light-blue-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#97d3ff",
+          "$description": "dads light-blue-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#57b8ff",
+          "$description": "dads light-blue-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#39abff",
+          "$description": "dads light-blue-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#008bf2",
+          "$description": "dads light-blue-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#0877d7",
+          "$description": "dads light-blue-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#0066be",
+          "$description": "dads light-blue-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#0055ad",
+          "$description": "dads light-blue-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#00428c",
+          "$description": "dads light-blue-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#00316a",
+          "$description": "dads light-blue-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#00234b",
+          "$description": "dads light-blue-1200"
+        }
+      },
+      "cyan": {
+        "50": {
+          "$type": "color",
+          "$value": "#e9f7f9",
+          "$description": "dads cyan-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#c8f8ff",
+          "$description": "dads cyan-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#99f2ff",
+          "$description": "dads cyan-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#79e2f2",
+          "$description": "dads cyan-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#2bc8e4",
+          "$description": "dads cyan-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#01b7d6",
+          "$description": "dads cyan-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#00a3bf",
+          "$description": "dads cyan-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#008da6",
+          "$description": "dads cyan-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#008299",
+          "$description": "dads cyan-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#006f83",
+          "$description": "dads cyan-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#006173",
+          "$description": "dads cyan-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#004c59",
+          "$description": "dads cyan-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#003741",
+          "$description": "dads cyan-1200"
+        }
+      },
+      "lime": {
+        "50": {
+          "$type": "color",
+          "$value": "#ebfad9",
+          "$description": "dads lime-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#d0f5a2",
+          "$description": "dads lime-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#c0f354",
+          "$description": "dads lime-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#ade830",
+          "$description": "dads lime-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#9ddd15",
+          "$description": "dads lime-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#8cc80c",
+          "$description": "dads lime-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#7eb40d",
+          "$description": "dads lime-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#6fa104",
+          "$description": "dads lime-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#618e00",
+          "$description": "dads lime-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#507500",
+          "$description": "dads lime-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#3e5a00",
+          "$description": "dads lime-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#2c4100",
+          "$description": "dads lime-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#1e2d00",
+          "$description": "dads lime-1200"
+        }
+      },
+      "orange": {
+        "50": {
+          "$type": "color",
+          "$value": "#ffeee2",
+          "$description": "dads orange-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#ffdfca",
+          "$description": "dads orange-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#ffc199",
+          "$description": "dads orange-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#ffa66d",
+          "$description": "dads orange-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#ff8d44",
+          "$description": "dads orange-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#ff7628",
+          "$description": "dads orange-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#fb5b01",
+          "$description": "dads orange-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#e25100",
+          "$description": "dads orange-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#c74700",
+          "$description": "dads orange-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#ac3e00",
+          "$description": "dads orange-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#8b3200",
+          "$description": "dads orange-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#6d2700",
+          "$description": "dads orange-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#541e00",
+          "$description": "dads orange-1200"
+        }
+      },
+      "magenta": {
+        "50": {
+          "$type": "color",
+          "$value": "#f3e5f4",
+          "$description": "dads magenta-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#ffd0ff",
+          "$description": "dads magenta-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#ffaeff",
+          "$description": "dads magenta-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#ff8eff",
+          "$description": "dads magenta-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#f661f6",
+          "$description": "dads magenta-400"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#f137f1",
+          "$description": "dads magenta-500"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#db00db",
+          "$description": "dads magenta-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#c000c0",
+          "$description": "dads magenta-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#aa00aa",
+          "$description": "dads magenta-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#8b008b",
+          "$description": "dads magenta-900"
+        },
+        "1000": {
+          "$type": "color",
+          "$value": "#6c006c",
+          "$description": "dads magenta-1000"
+        },
+        "1100": {
+          "$type": "color",
+          "$value": "#500050",
+          "$description": "dads magenta-1100"
+        },
+        "1200": {
+          "$type": "color",
+          "$value": "#3b003b",
+          "$description": "dads magenta-1200"
+        }
+      },
+      "solid-gray": {
+        "50": {
+          "$type": "color",
+          "$value": "#f2f2f2",
+          "$description": "dads solid-gray-50"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#e6e6e6",
+          "$description": "dads solid-gray-100"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#cccccc",
+          "$description": "dads solid-gray-200"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#b3b3b3",
+          "$description": "dads solid-gray-300"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#999999",
+          "$description": "dads solid-gray-400"
+        },
+        "420": {
+          "$type": "color",
+          "$value": "#949494",
+          "$description": "dads solid-gray-420"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#7f7f7f",
+          "$description": "dads solid-gray-500"
+        },
+        "536": {
+          "$type": "color",
+          "$value": "#767676",
+          "$description": "dads solid-gray-536"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#666666",
+          "$description": "dads solid-gray-600"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#4d4d4d",
+          "$description": "dads solid-gray-700"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#333333",
+          "$description": "dads solid-gray-800"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#1a1a1a",
+          "$description": "dads solid-gray-900"
+        }
+      },
+      "white": {
+        "$type": "color",
+        "$value": "#ffffff",
+        "$description": "dads white"
+      },
+      "black": {
+        "$type": "color",
+        "$value": "#000000",
+        "$description": "dads black"
+      }
+    }
+  }
+}

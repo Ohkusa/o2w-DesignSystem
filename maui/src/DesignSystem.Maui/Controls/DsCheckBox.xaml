@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  DsCheckBox.xaml
+  標準 CheckBox はテンプレート差し替え不可で見た目を再現できないため、
+  ContentView 派生のカスタムコントロールとして自前描画する。
+  構造: [フォーカスリング Border] > [ボックス Border 24x24] > [チェックマーク Path]  +  [ラベル]
+  色・状態は DsCheckBox.xaml.cs の UpdateVisualState() で制御する。
+-->
+<ContentView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:shapes="clr-namespace:Microsoft.Maui.Controls.Shapes;assembly=Microsoft.Maui.Controls"
+    x:Class="DesignSystem.Maui.Controls.DsCheckBox">
+
+  <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+
+    <!-- 外側フォーカスリング。常に 4px 分(gap 2 + ring 2)の領域を確保し、
+         Stroke を透明↔黄色で切り替えることでフォーカス時のレイアウトずれを防ぐ。 -->
+    <Border x:Name="RingBorder"
+            Padding="2"
+            StrokeThickness="2"
+            BackgroundColor="Transparent"
+            VerticalOptions="Center"
+            HorizontalOptions="Center">
+      <Border.StrokeShape>
+        <shapes:RoundRectangle CornerRadius="8" />
+      </Border.StrokeShape>
+
+      <!-- チェックボックス本体(24x24、角丸4、枠線2px) -->
+      <Border x:Name="BoxBorder"
+              WidthRequest="24"
+              HeightRequest="24"
+              StrokeThickness="2"
+              Padding="0">
+        <Border.StrokeShape>
+          <shapes:RoundRectangle CornerRadius="4" />
+        </Border.StrokeShape>
+
+        <!-- チェックマーク(「レ」字)。IsVisible で表示切替 -->
+        <shapes:Path x:Name="CheckPath"
+                     Data="M6,12 L10,16.5 L18,7.5"
+                     StrokeThickness="2"
+                     StrokeLineCap="Round"
+                     StrokeLineJoin="Round"
+                     IsVisible="False"
+                     HorizontalOptions="Center"
+                     VerticalOptions="Center" />
+      </Border>
+    </Border>
+
+    <!-- ラベル(間隔 8px は HorizontalStackLayout の Spacing で確保) -->
+    <Label x:Name="LabelView"
+           VerticalOptions="Center"
+           FontSize="16"
+           IsVisible="False" />
+
+  </HorizontalStackLayout>
+</ContentView>

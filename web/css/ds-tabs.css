@@ -1,0 +1,72 @@
+/**
+ * ds-tabs.css
+ * -----------------------------------------------------------------------
+ * Tabs コンポーネントの見た目。挙動(キーボード操作・状態切替)は
+ * web/js/ds-tabs.js の <ds-tabs> カスタム要素が担当する(Shadow DOM不使用)。
+ *
+ * 使用方法(JS適用前後で崩れないマークアップ。role等は静的HTMLに直接書く):
+ *   <ds-tabs class="ds-tabs">
+ *     <div role="tablist" aria-label="○○の切替タブ">
+ *       <a role="tab" id="tab-1" href="#panel-1" aria-controls="panel-1" aria-selected="true">タブ1</a>
+ *       <a role="tab" id="tab-2" href="#panel-2" aria-controls="panel-2" aria-selected="false">タブ2</a>
+ *     </div>
+ *     <div role="tabpanel" id="panel-1" aria-labelledby="tab-1">内容1</div>
+ *     <div role="tabpanel" id="panel-2" aria-labelledby="tab-2">内容2</div>
+ *   </ds-tabs>
+ *
+ * JS無効時: タブは通常のページ内リンク(href="#panel-id")として機能し、
+ * すべてのパネルが縦に並んだ状態で読める(hidden属性はJSが実行時に付与する)。
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-tabs [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-dimension-space-2);
+  border-block-end: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+}
+
+.ds-tabs [role="tab"] {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--ds-dimension-space-3) var(--ds-dimension-space-4);
+  margin-block-end: calc(-1 * var(--ds-dimension-border-width-1));
+  border: none;
+  border-block-end: var(--ds-dimension-border-width-2) solid transparent;
+  background: transparent;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-16);
+  font-weight: var(--ds-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .ds-tabs [role="tab"]:hover {
+    color: var(--ds-color-action-primary-hover);
+  }
+}
+
+.ds-tabs [role="tab"][aria-selected="true"] {
+  color: var(--ds-color-text-body);
+  font-weight: var(--ds-font-weight-bold);
+  border-block-end-color: var(--ds-color-action-primary);
+}
+
+.ds-tabs [role="tab"]:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-tabs [role="tabpanel"] {
+  padding: var(--ds-dimension-space-4) 0;
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-font-line-height-normal);
+}
+
+.ds-tabs [role="tabpanel"]:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}

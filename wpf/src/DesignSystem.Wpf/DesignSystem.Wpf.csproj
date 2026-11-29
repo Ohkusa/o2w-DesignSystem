@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- WPF デザインシステム クラスライブラリ。
+       トークンXAML・スタイル・テーマ辞書・ThemeManager を提供する。 -->
+  <PropertyGroup>
+    <!-- net8.0-windows を第一候補とする。targeting pack 解決に失敗した場合は net10.0-windows に切替える。 -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <RootNamespace>DesignSystem.Wpf</RootNamespace>
+    <AssemblyName>DesignSystem.Wpf</AssemblyName>
+  </PropertyGroup>
+
+</Project>

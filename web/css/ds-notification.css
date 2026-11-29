@@ -1,0 +1,239 @@
+/**
+ * ds-notification.css
+ * -----------------------------------------------------------------------
+ * Notification(通知バナー)コンポーネント。
+ * 使用方法:
+ *   <div class="ds-notification" data-variant="info|success|warning|error" role="status">
+ *     <span class="ds-notification__icon" aria-hidden="true"></span>
+ *     <div class="ds-notification__body">
+ *       <p class="ds-notification__label">情報</p>
+ *       <p class="ds-notification__title">タイトル</p>
+ *       <p class="ds-notification__text">本文</p>
+ *     </div>
+ *     <button type="button" class="ds-notification__close" aria-label="通知を閉じる">…</button>
+ *   </div>
+ *
+ * アクセシビリティ上の要点(達成基準1.4.1 色の使用):
+ * 背景色・枠線色・アイコンの「色」だけで種別(情報/成功/警告/エラー)を伝えず、
+ * .ds-notification__label に必ず日本語のテキストラベルを表示すること。
+ * アイコンは装飾(aria-hidden="true")とし、意味はテキストラベルが担う。
+ *
+ * 用法(role の使い分け。マークアップ自体はページ側で選択する):
+ * - 静的にページに存在する通知(例: フォーム全体のエラー要約)には role="status"(丁寧な通知)
+ * - 緊急度が高く即座に伝える必要がある動的挿入(送信失敗等)には role="alert"
+ * - どちらの role でも、ユーザーがフォーカスして読んでいる間に自動で閉じてはならない
+ *   (達成基準2.2.1 相当の配慮。本CSSに自動非表示のアニメーションは含めない)
+ *
+ * 操作の結果を知らせる欄(保存しました・失敗しました など):
+ *   <div class="ds-notification-region" role="status">   ← ページを開いたときから置いておく(空でよい)
+ *     <div class="ds-notification" data-variant="success">…</div>   ← 結果が出たら中身を入れる
+ *   </div>
+ * 読み上げは role="status" の欄の中身が変わったときに起きるため、欄そのものを後から足したり
+ * display: none にしたりしない。中身が空のときは高さを取らない。
+ *
+ * 本文に段落・箇条書き・ボタンを並べるときは、.ds-notification__body の中に
+ * p.ds-notification__text・ul / ol・.ds-notification__actions を置く(間隔はこのファイルで決める)。
+ *
+ * 色のコントラストについて: status-success / status-warning は本文サイズの文字色として
+ * 使うとWCAG AA(4.5:1)を満たせない組み合わせがあるため、本文・タイトルの文字色は
+ * 常に --ds-color-text-body を使用し、status色は「背景(-bg)」「左枠線」「アイコン背景」
+ * にのみ用いる。
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-notification {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-dimension-space-3);
+  padding: var(--ds-dimension-space-4);
+  border-radius: var(--ds-dimension-control-radius);
+  /* 4pxの枠線幅トークンが存在しないため、余白スケールの space-1(0.25rem=4px)を
+     枠線幅として転用している(注記: このファイル固有の意図的な代用) */
+  border-inline-start: var(--ds-dimension-space-1) solid var(--ds-color-border-default);
+  background: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-body);
+}
+
+.ds-notification[data-variant="info"] {
+  background: var(--ds-color-status-info-bg);
+  border-inline-start-color: var(--ds-color-status-info);
+}
+
+.ds-notification[data-variant="success"] {
+  background: var(--ds-color-status-success-bg);
+  border-inline-start-color: var(--ds-color-status-success);
+}
+
+.ds-notification[data-variant="warning"] {
+  background: var(--ds-color-status-warning-bg);
+  border-inline-start-color: var(--ds-color-status-warning);
+}
+
+.ds-notification[data-variant="error"] {
+  background: var(--ds-color-status-error-bg);
+  border-inline-start-color: var(--ds-color-status-error);
+}
+
+/* アイコン: 装飾用の丸(意味はテキストラベルが担うため aria-hidden="true" を付与) */
+.ds-notification__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  color: var(--ds-color-text-on-fill);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: 1;
+}
+
+.ds-notification[data-variant="info"] .ds-notification__icon {
+  background: var(--ds-color-status-info);
+}
+.ds-notification[data-variant="info"] .ds-notification__icon::before {
+  content: "i";
+}
+
+.ds-notification[data-variant="success"] .ds-notification__icon {
+  background: var(--ds-color-status-success);
+}
+.ds-notification[data-variant="success"] .ds-notification__icon::before {
+  content: "✓";
+}
+
+.ds-notification[data-variant="warning"] .ds-notification__icon {
+  background: var(--ds-color-status-warning);
+  color: var(--ds-color-text-on-fill);
+}
+.ds-notification[data-variant="warning"] .ds-notification__icon::before {
+  content: "!";
+}
+
+.ds-notification[data-variant="error"] .ds-notification__icon {
+  background: var(--ds-color-status-error);
+}
+.ds-notification[data-variant="error"] .ds-notification__icon::before {
+  content: "×";
+}
+
+.ds-notification__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 種別を色に頼らず伝えるための必須テキストラベル(1.4.1) */
+.ds-notification__label {
+  margin: 0 0 var(--ds-dimension-space-1);
+  font-size: var(--ds-typography-helper-size);
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-color-text-body);
+}
+
+.ds-notification__title {
+  margin: 0 0 var(--ds-dimension-space-1);
+  font-size: var(--ds-font-size-16);
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-color-text-body);
+}
+
+.ds-notification__title:last-child {
+  margin-block-end: 0;
+}
+
+.ds-notification__text {
+  margin: 0;
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-font-line-height-normal);
+  color: var(--ds-color-text-body);
+}
+
+/* 閉じるボタン(任意)。タップ領域を最低限確保しつつ視覚サイズは控えめに */
+.ds-notification__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem; /* 44px */
+  height: 2.75rem; /* 44px */
+  margin: -0.625rem -0.625rem -0.625rem 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-dimension-radius-4);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-18);
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .ds-notification__close:hover {
+    background: var(--ds-color-action-subtle-hover);
+    color: var(--ds-color-text-body);
+  }
+}
+
+.ds-notification__close:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* 本文の中の段落・箇条書き・操作の列の間隔 */
+.ds-notification__text + .ds-notification__text,
+.ds-notification__body > :is(ul, ol) + .ds-notification__text {
+  margin-block-start: var(--ds-dimension-space-2);
+}
+
+.ds-notification__body > :is(ul, ol) {
+  margin: var(--ds-dimension-space-2) 0 0;
+  padding-inline-start: 1.5em;
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-font-line-height-normal);
+}
+
+.ds-notification__body > :is(ul, ol) > li + li {
+  margin-block-start: var(--ds-dimension-space-1);
+}
+
+.ds-notification__body > :is(ul, ol):first-child {
+  margin-block-start: 0;
+}
+
+.ds-notification__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-dimension-space-2);
+  margin-block-start: var(--ds-dimension-space-3);
+}
+
+/* 操作の結果を知らせる欄。中身があるときだけ下に余白を取る。
+ * 空のあいだは並びから外す(flex・grid の gap の中に置いても隙間を作らない)。
+ * display: none と違い、読み上げの欄としては残る。 */
+.ds-notification-region:empty {
+  position: absolute;
+}
+
+.ds-notification-region:not(:empty) {
+  margin-block-end: var(--ds-dimension-space-4);
+}
+
+/* サーバーが描いた通知(画面の再読み込みのあとに出す保存の結果など)を並べる入れ物。
+ * 通知ごとに role="status" / "alert" を持つので、この入れ物には role を付けない(読み上げが入れ子にならない)。
+ * 後から JavaScript で中身を入れる場合は ds-notification-region を使う。
+ * <div class="ds-notification-stack"><div class="ds-notification" data-variant="success" role="status">…</div></div> */
+.ds-notification-stack {
+  display: grid;
+  gap: var(--ds-dimension-space-2);
+  margin-block-end: var(--ds-dimension-space-4);
+}
+
+.ds-notification-stack:empty {
+  display: none;
+}
+
+.ds-notification-region > .ds-notification + .ds-notification {
+  margin-block-start: var(--ds-dimension-space-2);
+}

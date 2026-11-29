@@ -1,0 +1,90 @@
+/* デモサイト共通スタイル(デモページの骨格専用。コンポーネント自体のスタイルは web/css/ 配下) */
+
+.demo-skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ds-color-background-primary);
+  color: var(--ds-color-text-link);
+  border-radius: var(--ds-dimension-control-radius);
+}
+
+.demo-skip-link:focus-visible {
+  inset-block-start: 0.5rem;
+}
+
+/* ヘッダーは ds-simple-header.css(ページの骨組み C)。デモの間の移動は本文のページ一覧とパンくずで行う。 */
+
+.demo-theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-theme-toggle select {
+  min-height: var(--ds-dimension-target-size-min, 2.75rem);
+  padding-inline: 0.5rem;
+  border: 1px solid var(--ds-color-border-default);
+  border-radius: var(--ds-dimension-control-radius);
+  background: var(--ds-color-background-primary);
+  color: var(--ds-color-text-body);
+  font-size: 1rem;
+}
+
+.demo-main {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.demo-section {
+  margin-block-start: 3rem;
+}
+
+.demo-section:first-child {
+  margin-block-start: 0;
+}
+
+/* サンプル1件分の枠: 見本表示領域とポイント解説をセットにする */
+.demo-example {
+  margin-block-start: 1.5rem;
+  border: 1px solid var(--ds-color-border-divider);
+  border-radius: var(--ds-dimension-control-radius);
+  overflow: hidden;
+}
+
+.demo-example__canvas {
+  padding: 1.5rem;
+  background: var(--ds-color-background-primary);
+}
+
+.demo-example__note {
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  background: var(--ds-color-background-secondary);
+  border-block-start: 1px solid var(--ds-color-border-divider);
+  font-size: 0.875rem;
+  color: var(--ds-color-text-secondary);
+}
+
+.demo-example__note strong {
+  color: var(--ds-color-text-body);
+}
+
+/* 横並びの見本(ボタン等の状態一覧) */
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.demo-footer {
+  padding: 1.5rem;
+  border-block-start: 1px solid var(--ds-color-border-divider);
+  font-size: 0.875rem;
+  color: var(--ds-color-text-secondary);
+  text-align: center;
+}

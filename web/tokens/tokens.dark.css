@@ -1,0 +1,121 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+@media screen {
+  [data-theme="dark"] {
+    --ds-color-background-primary: #1a1a1a; /** 背景色 基本(ダークテーマ) */
+    --ds-color-background-secondary: #333333; /** 背景色 セカンダリ(ダークテーマ、基本背景よりわずかに明るく段差をつける) */
+    --ds-color-text-body: #e6e6e6; /** 本文テキスト色(ダークテーマ、背景とのコントラスト比 約14:1) */
+    --ds-color-text-secondary: #b3b3b3; /** 補足テキスト色(ダークテーマ、コントラスト比 約8.3:1) */
+    --ds-color-text-disabled: #666666; /** 非活性テキスト色(ダークテーマ、非活性のため意図的に低コントラスト) */
+    --ds-color-text-link: #9db7f9; /** リンクテキスト色(ダークテーマ、コントラスト比 約8.8:1) */
+    --ds-color-text-link-hover: #c5d7fb; /** リンクテキスト ホバー時(ダークテーマ、linkよりさらに明るく) */
+    --ds-color-text-link-visited: #cda6ff; /** 訪問済みリンクテキスト色(ダークテーマ、暗い背景上で読める明るい紫) */
+    --ds-color-text-on-fill: #1a1a1a; /** 塗りつぶし背景(明るいアクション色等)上のテキスト色(ダークテーマ) */
+    --ds-color-action-primary: #7096f8; /** プライマリアクションの背景色(ダークテーマ、暗い背景上で目立つ明るい階調。on-primaryとの WCAG AA コントラスト比(4.5:1)確保のため blue.500 から変更、実測比 約6.1:1) */
+    --ds-color-action-primary-hover: #9db7f9; /** プライマリアクション ホバー時(ダークテーマ、primaryよりさらに明るくする) */
+    --ds-color-action-primary-active: #c5d7fb; /** プライマリアクション 押下時(ダークテーマ、hoverより明るくし、塗り上の文字とsubtle-hover上の文字の両方で4.5:1以上を確保する) */
+    --ds-color-action-on-primary: #1a1a1a; /** プライマリアクション上のテキスト・アイコン色(ダークテーマ、明るい塗りに対して濃色テキストでAA相当のコントラストを確保) */
+    --ds-color-action-subtle-hover: #333333; /** 枠線・テキストのみのボタン等における控えめなホバー背景色(ダークテーマ、solid-gray系の暗色。同時にラベル色を action.primary-hover に切り替えることでAAコントラストを確保する) */
+    --ds-color-border-default: #7f7f7f; /** 枠線 基本(ダークテーマ、コントラスト比 約4.3:1) */
+    --ds-color-border-focused: #7096f8; /** 枠線 フォーカス時(ダークテーマ) */
+    --ds-color-border-disabled: #4d4d4d; /** 枠線 非活性(ダークテーマ) */
+    --ds-color-border-divider: #333333; /** 区切り線(ダークテーマ、背景に近い控えめな明度差) */
+    --ds-color-status-error: #ff5454; /** エラー状態(ダークテーマ、暗い背景上で視認できる明るい赤) */
+    --ds-color-status-error-hover: #ff7171; /** エラー状態 ホバー時(ダークテーマ) */
+    --ds-color-status-success: #51b883; /** 成功状態(ダークテーマ) */
+    --ds-color-status-warning: #ebb700; /** 警告状態(ダークテーマ) */
+    --ds-color-status-info: #9db7f9; /** 情報通知(ダークテーマ) */
+    --ds-color-status-error-bg: #620000; /** エラー通知の背景色(ダークテーマ、暗い赤で本文が読める明度差を確保) */
+    --ds-color-status-success-bg: #032213; /** 成功通知の背景色(ダークテーマ) */
+    --ds-color-status-warning-bg: #604b00; /** 警告通知の背景色(ダークテーマ) */
+    --ds-color-status-info-bg: #000060; /** 情報通知の背景色(ダークテーマ) */
+    --ds-color-highlight-mark: #6e5600; /** mark要素等のハイライト背景色(ダークテーマ、暗い黄で本文色が読める) */
+    --ds-color-accent-1: #7096f8; /** セクション識別用アクセント1(ホーム等)。濃色文字とのコントラスト比 約6.1:1(ダークテーマ) */
+    --ds-color-accent-2: #51b883; /** セクション識別用アクセント2(お知らせ等)。濃色文字とのコントラスト比 約7.1:1(ダークテーマ) */
+    --ds-color-accent-3: #bb87ff; /** セクション識別用アクセント3(研究成果等)。濃色文字とのコントラスト比 約6.7:1(ダークテーマ) */
+    --ds-color-accent-4: #ff7171; /** セクション識別用アクセント4(採用情報等)。濃色文字とのコントラスト比 約6.5:1(ダークテーマ) */
+    --ds-color-accent-5: #ffc700; /** セクション識別用アクセント5(リンク集等)。濃色文字とのコントラスト比 約11.1:1(ダークテーマ) */
+    --ds-color-accent-6: #57b8ff; /** セクション識別用アクセント6(ライトブルー)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-7: #2bc8e4; /** セクション識別用アクセント7(シアン)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-8: #ff8d44; /** セクション識別用アクセント8(オレンジ)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-9: #f661f6; /** セクション識別用アクセント9(マゼンタ)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-10: #9ddd15; /** セクション識別用アクセント10(ライム)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-on-accent: #1a1a1a; /** アクセント背景上の文字・アイコン色。明るいアクセント色に対し濃色文字でAAを確保(ダークテーマ) */
+    --ds-color-chart-1: #7096f8; /** グラフの系列1(青。accent.1 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-2: #ff7171; /** グラフの系列2(赤。accent.4 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-3: #57b8ff; /** グラフの系列3(ライトブルー。accent.6 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-4: #ffc700; /** グラフの系列4(黄土。accent.5 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-5: #2bc8e4; /** グラフの系列5(シアン。accent.7 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-6: #ff8d44; /** グラフの系列6(オレンジ。accent.8 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-7: #bb87ff; /** グラフの系列7(紫。accent.3 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-8: #51b883; /** グラフの系列8(緑。accent.2 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-sidebar-background: #000000; /** サイドバーナビの背景色。ダークテーマでは本文背景よりさらに暗くして境界を作る(ダークテーマ) */
+    --ds-color-sidebar-text: #e6e6e6; /** サイドバーナビの文字色(ダークテーマ) */
+    --ds-color-sidebar-text-hover: #ffffff; /** サイドバーナビ ホバー時の文字色(ダークテーマ) */
+    --ds-color-sidebar-border: #333333; /** サイドバーナビの項目の区切り線(ダークテーマ) */
+    --ds-color-sidebar-hover-background: #1a1a1a; /** サイドバーナビ ホバー時の背景色。sidebar.text と 4.5:1 以上(ダークテーマ) */
+    --ds-color-overlay-scrim: rgba(0, 0, 0, 0.5); /** ダイアログ・ドロワーの背後を覆う半透明の黒(50%)(ダークテーマ) */
+    --ds-color-focus-ring: #ebb700; /** フォーカスリング色(ダークテーマ、コントラスト比 約9.4:1) */
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ds-color-background-primary: #1a1a1a; /** 背景色 基本(ダークテーマ) */
+    --ds-color-background-secondary: #333333; /** 背景色 セカンダリ(ダークテーマ、基本背景よりわずかに明るく段差をつける) */
+    --ds-color-text-body: #e6e6e6; /** 本文テキスト色(ダークテーマ、背景とのコントラスト比 約14:1) */
+    --ds-color-text-secondary: #b3b3b3; /** 補足テキスト色(ダークテーマ、コントラスト比 約8.3:1) */
+    --ds-color-text-disabled: #666666; /** 非活性テキスト色(ダークテーマ、非活性のため意図的に低コントラスト) */
+    --ds-color-text-link: #9db7f9; /** リンクテキスト色(ダークテーマ、コントラスト比 約8.8:1) */
+    --ds-color-text-link-hover: #c5d7fb; /** リンクテキスト ホバー時(ダークテーマ、linkよりさらに明るく) */
+    --ds-color-text-link-visited: #cda6ff; /** 訪問済みリンクテキスト色(ダークテーマ、暗い背景上で読める明るい紫) */
+    --ds-color-text-on-fill: #1a1a1a; /** 塗りつぶし背景(明るいアクション色等)上のテキスト色(ダークテーマ) */
+    --ds-color-action-primary: #7096f8; /** プライマリアクションの背景色(ダークテーマ、暗い背景上で目立つ明るい階調。on-primaryとの WCAG AA コントラスト比(4.5:1)確保のため blue.500 から変更、実測比 約6.1:1) */
+    --ds-color-action-primary-hover: #9db7f9; /** プライマリアクション ホバー時(ダークテーマ、primaryよりさらに明るくする) */
+    --ds-color-action-primary-active: #c5d7fb; /** プライマリアクション 押下時(ダークテーマ、hoverより明るくし、塗り上の文字とsubtle-hover上の文字の両方で4.5:1以上を確保する) */
+    --ds-color-action-on-primary: #1a1a1a; /** プライマリアクション上のテキスト・アイコン色(ダークテーマ、明るい塗りに対して濃色テキストでAA相当のコントラストを確保) */
+    --ds-color-action-subtle-hover: #333333; /** 枠線・テキストのみのボタン等における控えめなホバー背景色(ダークテーマ、solid-gray系の暗色。同時にラベル色を action.primary-hover に切り替えることでAAコントラストを確保する) */
+    --ds-color-border-default: #7f7f7f; /** 枠線 基本(ダークテーマ、コントラスト比 約4.3:1) */
+    --ds-color-border-focused: #7096f8; /** 枠線 フォーカス時(ダークテーマ) */
+    --ds-color-border-disabled: #4d4d4d; /** 枠線 非活性(ダークテーマ) */
+    --ds-color-border-divider: #333333; /** 区切り線(ダークテーマ、背景に近い控えめな明度差) */
+    --ds-color-status-error: #ff5454; /** エラー状態(ダークテーマ、暗い背景上で視認できる明るい赤) */
+    --ds-color-status-error-hover: #ff7171; /** エラー状態 ホバー時(ダークテーマ) */
+    --ds-color-status-success: #51b883; /** 成功状態(ダークテーマ) */
+    --ds-color-status-warning: #ebb700; /** 警告状態(ダークテーマ) */
+    --ds-color-status-info: #9db7f9; /** 情報通知(ダークテーマ) */
+    --ds-color-status-error-bg: #620000; /** エラー通知の背景色(ダークテーマ、暗い赤で本文が読める明度差を確保) */
+    --ds-color-status-success-bg: #032213; /** 成功通知の背景色(ダークテーマ) */
+    --ds-color-status-warning-bg: #604b00; /** 警告通知の背景色(ダークテーマ) */
+    --ds-color-status-info-bg: #000060; /** 情報通知の背景色(ダークテーマ) */
+    --ds-color-highlight-mark: #6e5600; /** mark要素等のハイライト背景色(ダークテーマ、暗い黄で本文色が読める) */
+    --ds-color-accent-1: #7096f8; /** セクション識別用アクセント1(ホーム等)。濃色文字とのコントラスト比 約6.1:1(ダークテーマ) */
+    --ds-color-accent-2: #51b883; /** セクション識別用アクセント2(お知らせ等)。濃色文字とのコントラスト比 約7.1:1(ダークテーマ) */
+    --ds-color-accent-3: #bb87ff; /** セクション識別用アクセント3(研究成果等)。濃色文字とのコントラスト比 約6.7:1(ダークテーマ) */
+    --ds-color-accent-4: #ff7171; /** セクション識別用アクセント4(採用情報等)。濃色文字とのコントラスト比 約6.5:1(ダークテーマ) */
+    --ds-color-accent-5: #ffc700; /** セクション識別用アクセント5(リンク集等)。濃色文字とのコントラスト比 約11.1:1(ダークテーマ) */
+    --ds-color-accent-6: #57b8ff; /** セクション識別用アクセント6(ライトブルー)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-7: #2bc8e4; /** セクション識別用アクセント7(シアン)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-8: #ff8d44; /** セクション識別用アクセント8(オレンジ)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-9: #f661f6; /** セクション識別用アクセント9(マゼンタ)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-10: #9ddd15; /** セクション識別用アクセント10(ライム)。濃色文字(on-accent)と4.5:1以上(ダークテーマ) */
+    --ds-color-accent-on-accent: #1a1a1a; /** アクセント背景上の文字・アイコン色。明るいアクセント色に対し濃色文字でAAを確保(ダークテーマ) */
+    --ds-color-chart-1: #7096f8; /** グラフの系列1(青。accent.1 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-2: #ff7171; /** グラフの系列2(赤。accent.4 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-3: #57b8ff; /** グラフの系列3(ライトブルー。accent.6 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-4: #ffc700; /** グラフの系列4(黄土。accent.5 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-5: #2bc8e4; /** グラフの系列5(シアン。accent.7 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-6: #ff8d44; /** グラフの系列6(オレンジ。accent.8 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-7: #bb87ff; /** グラフの系列7(紫。accent.3 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-chart-8: #51b883; /** グラフの系列8(緑。accent.2 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ) */
+    --ds-color-sidebar-background: #000000; /** サイドバーナビの背景色。ダークテーマでは本文背景よりさらに暗くして境界を作る(ダークテーマ) */
+    --ds-color-sidebar-text: #e6e6e6; /** サイドバーナビの文字色(ダークテーマ) */
+    --ds-color-sidebar-text-hover: #ffffff; /** サイドバーナビ ホバー時の文字色(ダークテーマ) */
+    --ds-color-sidebar-border: #333333; /** サイドバーナビの項目の区切り線(ダークテーマ) */
+    --ds-color-sidebar-hover-background: #1a1a1a; /** サイドバーナビ ホバー時の背景色。sidebar.text と 4.5:1 以上(ダークテーマ) */
+    --ds-color-overlay-scrim: rgba(0, 0, 0, 0.5); /** ダイアログ・ドロワーの背後を覆う半透明の黒(50%)(ダークテーマ) */
+    --ds-color-focus-ring: #ebb700; /** フォーカスリング色(ダークテーマ、コントラスト比 約9.4:1) */
+  }
+}

@@ -1,0 +1,121 @@
+/**
+ * ds-dialog.css
+ * -----------------------------------------------------------------------
+ * Dialog(モーダルダイアログ)コンポーネント。
+ * ネイティブの <dialog> 要素 + showModal() を前提とする。フォーカストラップ・
+ * ESCキーでの閉じる操作・背景操作の無効化はブラウザが自動的に処理するため、
+ * 独自にトラップを実装する必要はない(達成基準2.1.2 キーボードトラップなし の
+ * 回避策としても、まずネイティブ機構に任せるのが安全)。
+ *
+ * 使用方法:
+ *   <button class="ds-button" data-variant="solid-fill" id="open-dialog">開く</button>
+ *   <dialog class="ds-dialog" id="my-dialog" aria-labelledby="my-dialog-title">
+ *     <form method="dialog" class="ds-dialog__body">
+ *       <h2 id="my-dialog-title" class="ds-dialog__title">見出し</h2>
+ *       <p>本文</p>
+ *       <div class="ds-dialog__actions">
+ *         <button class="ds-button" data-variant="outline" value="cancel">キャンセル</button>
+ *         <button class="ds-button" data-variant="solid-fill" value="ok">OK</button>
+ *       </div>
+ *     </form>
+ *   </dialog>
+ *   <script>
+ *     document.getElementById('open-dialog').addEventListener('click', () => {
+ *       document.getElementById('my-dialog').showModal();
+ *     });
+ *   </script>
+ *
+ * 用法解説:
+ * - フォーカスは showModal() 実行時に自動でダイアログ内(autofocus指定要素、
+ *   なければ最初のフォーカス可能要素)へ移動し、close() 時には呼び出し元の
+ *   ボタンへ自動的に戻る(ネイティブ挙動。JSで明示的に戻す実装は不要)。
+ * - <form method="dialog"> を使うと、ボタンの value がそのまま
+ *   dialog.returnValue に入り、送信と同時にダイアログが閉じる(JS不要)。
+ * - ESCキーでの close は既定で有効(2.1.2 キーボードトラップなしを満たす)。
+ * - 開くたびに history 等を汚さない非干渉な実装(2.2.2 一時停止・停止・非表示 は
+ *   自動で消える要素ではないため対象外)。
+ *
+ * display の指定は必ず [open] 属性のスコープ内で行うこと。dialog は
+ * 既定で `:not([open]) { display: none; }` が適用されるため、無条件に
+ * display を上書きすると閉じた状態でも表示されてしまう。
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない
+ * (::backdrop の半透明黒は color.overlay.scrim トークンを使う)。
+ */
+
+.ds-dialog {
+  padding: 0;
+  margin: auto;
+  border: none;
+  border-radius: var(--ds-dimension-radius-12);
+  box-shadow: var(--ds-elevation-8);
+  background: var(--ds-color-background-primary);
+  color: var(--ds-color-text-body);
+  max-width: 28rem;
+  width: calc(100% - 2rem);
+}
+
+/* 開いている状態のみレイアウトを適用する([open] スコープ外では
+   ブラウザ既定の非表示スタイルを尊重し、上書きしない) */
+.ds-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-dialog::backdrop {
+  background: var(--ds-color-overlay-scrim);
+}
+
+.ds-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-4);
+  padding: var(--ds-dimension-space-6);
+}
+
+.ds-dialog__title {
+  margin: 0;
+  font-size: var(--ds-font-size-20);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+}
+
+.ds-dialog__body p {
+  margin: 0;
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-font-line-height-normal);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--ds-dimension-space-2);
+  margin-block-start: var(--ds-dimension-space-2);
+}
+
+/* close ボタン等、ダイアログ右上の簡易クローズ(任意) */
+.ds-dialog__close {
+  align-self: flex-end;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-dimension-radius-4);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-18);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .ds-dialog__close:hover {
+    background: var(--ds-color-action-subtle-hover);
+    color: var(--ds-color-text-body);
+  }
+}
+
+.ds-dialog__close:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}

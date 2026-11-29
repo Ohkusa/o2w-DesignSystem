@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>フォーム要素 | Design System デモ</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.dark.css">
+  <link rel="stylesheet" href="../css/ds-base.css">
+  <link rel="stylesheet" href="../css/ds-text-input.css">
+  <link rel="stylesheet" href="../css/ds-checkbox.css">
+  <link rel="stylesheet" href="../css/ds-button.css">
+  <link rel="stylesheet" href="../css/ds-form.css">
+  <link rel="stylesheet" href="../css/ds-breadcrumb.css">
+  <link rel="stylesheet" href="../css/ds-simple-header.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="demo-skip-link" href="#main">本文へスキップ</a>
+
+  <header class="ds-simple-header">
+    <div class="ds-simple-header__inner">
+      <a class="ds-simple-header__brand" href="index.html"><span class="ds-simple-header__mark" aria-hidden="true">D/S</span>Design System デモ</a>
+      <div class="ds-simple-header__links">
+        <a href="../index.html">デザインシステムへ</a>
+        <div class="demo-theme-toggle">
+          <label for="theme-select">テーマ</label>
+          <select id="theme-select" data-demo-theme-select>
+            <option value="auto">自動</option>
+            <option value="light">ライト</option>
+            <option value="dark">ダーク</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="demo-main">
+    <nav class="ds-breadcrumb" aria-label="現在位置"><ol><li><a href="index.html">デモ</a></li><li><span aria-current="page">フォーム</span></li></ol></nav>
+    <h1>フォーム要素</h1>
+    <p>
+      入力欄・選択肢・エラー表示など、フォームに関するコンポーネントの見本です。
+      各サンプルの解説には JIS X 8341-3:2016(WCAG 2.0 相当)の達成基準番号を付記しています。
+      JIS X 8341-3:2016 に含まれない項目(達成基準 1.3.5 等、WCAG 2.1 で追加)については
+      デジタル庁デザインシステムの推奨に合わせ参考として番号を示しています。
+    </p>
+
+    <!-- =================================================================
+         1. ラベルの関連付け
+         ================================================================= -->
+    <section class="demo-section" id="labels" aria-labelledby="labels-heading">
+      <h2 id="labels-heading">1. ラベルの関連付け</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s1-name">お名前</label>
+            <input class="ds-text-input" type="text" id="s1-name" name="s1-name" autocomplete="name">
+          </div>
+          <p style="margin:0; color:var(--ds-color-text-secondary); font-size:0.875rem;">
+            良い例: <code>&lt;label for="s1-name"&gt;</code> と <code>&lt;input id="s1-name"&gt;</code> を
+            紐付けている。ラベルをクリック・タップしても入力欄にフォーカスが移動する。
+          </p>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)/ 3.3.2(ラベル又は説明)。</strong>
+          プレースホルダーはフォーカス時や入力開始後に消えてしまい、スクリーンリーダーでも
+          読み上げの扱いが不安定なため、ラベル代わりに使わない。<code>label</code> 要素の
+          <code>for</code> 属性と入力欄の <code>id</code> 属性を必ず対応させる。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. テキスト入力全種
+         ================================================================= -->
+    <section class="demo-section" id="text-types" aria-labelledby="text-types-heading">
+      <h2 id="text-types-heading">2. テキスト入力全種(type・inputmode・autocomplete)</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s2-text">お名前(text)</label>
+            <input class="ds-text-input" type="text" id="s2-text" name="s2-text" autocomplete="name">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s2-email">メールアドレス(email)</label>
+            <input class="ds-text-input" type="email" id="s2-email" name="s2-email"
+                   inputmode="email" autocomplete="email">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s2-tel">電話番号(tel)</label>
+            <input class="ds-text-input" type="tel" id="s2-tel" name="s2-tel"
+                   inputmode="tel" autocomplete="tel">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s2-url">ウェブサイト(url)</label>
+            <input class="ds-text-input" type="url" id="s2-url" name="s2-url"
+                   inputmode="url" autocomplete="url">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s2-password">パスワード(password)</label>
+            <input class="ds-text-input" type="password" id="s2-password" name="s2-password"
+                   autocomplete="current-password">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s2-search">サイト内検索(search)</label>
+            <input class="ds-text-input" type="search" id="s2-search" name="s2-search"
+                   inputmode="search">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s2-number">数量(number)</label>
+            <input class="ds-text-input" type="number" id="s2-number" name="s2-number"
+                   inputmode="numeric" min="1" max="99" step="1">
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.5(入力目的の特定)。</strong>
+          <code>type</code> を用途に合わせて正しく指定するとブラウザや支援技術が適切なキーボード
+          (スマートフォンでは数字キーパッドやメール用キーボード等)を自動的に表示できる。
+          <code>inputmode</code> は表示するソフトウェアキーボードの種類を、
+          <code>autocomplete</code> はブラウザの自動入力(氏名・連絡先等の再利用)を助けるための
+          入力目的の宣言であり、併用することで入力の負担を大きく減らせる。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. 入力形式の事前説明
+         ================================================================= -->
+    <section class="demo-section" id="format-hint" aria-labelledby="format-hint-heading">
+      <h2 id="format-hint-heading">3. 入力形式の事前説明</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s3-kana">フリガナ</label>
+            <p class="ds-helper-text" id="s3-kana-hint" style="margin-top:0; margin-bottom:0.25rem;">
+              全角カタカナで入力してください(例: ヤマダ タロウ)。50文字以内。
+            </p>
+            <input class="ds-text-input" type="text" id="s3-kana" name="s3-kana"
+                   maxlength="50" aria-describedby="s3-kana-hint">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s3-zip">郵便番号</label>
+            <p class="ds-helper-text" id="s3-zip-hint" style="margin-top:0; margin-bottom:0.25rem;">
+              半角数字とハイフンで入力してください(例: 100-0001)。
+            </p>
+            <input class="ds-text-input" type="text" id="s3-zip" name="s3-zip"
+                   inputmode="numeric" pattern="\d{3}-?\d{4}" aria-describedby="s3-zip-hint">
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 3.3.2(ラベル又は説明)。</strong>
+          全角/半角の別や文字数・書式の制限は、入力してエラーになってから知らせるのではなく、
+          入力前の補足テキスト(<code>.ds-helper-text</code>)として先に提示し、
+          <code>aria-describedby</code> で入力欄と関連付けてスクリーンリーダーでも読み上げられるようにする。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. 必須・任意の表現
+         ================================================================= -->
+    <section class="demo-section" id="required-optional" aria-labelledby="required-optional-heading">
+      <h2 id="required-optional-heading">4. 必須・任意の表現</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s4-name">
+              お名前<span class="ds-required-badge">必須</span>
+            </label>
+            <input class="ds-text-input" type="text" id="s4-name" name="s4-name" required>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s4-nickname">
+              ニックネーム<span class="ds-optional-badge">任意</span>
+            </label>
+            <input class="ds-text-input" type="text" id="s4-nickname" name="s4-nickname">
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.4.1(色の使用)/ 3.3.2(ラベル又は説明)。</strong>
+          必須・任意は背景色や枠線の違いだけでなく「必須」「任意」という文字そのものでも示す。
+          アスタリスク(<code>※</code>)のみ、あるいは色のみで区別する表現は、色を判別しにくい
+          利用者や、記号の意味を凡例なしに理解できない利用者に伝わらないおそれがあるため避ける。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. エラー表示とエラーサマリー
+         ================================================================= -->
+    <section class="demo-section" id="errors" aria-labelledby="errors-heading">
+      <h2 id="errors-heading">5. エラー表示とエラーサマリー</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-error-summary" role="alert">
+            <p class="ds-error-summary__title">入力内容に 2 件のエラーがあります</p>
+            <ul>
+              <li><a href="#s5-email">メールアドレス: メールアドレスの形式で入力してください(例: name@example.com)</a></li>
+              <li><a href="#s5-tel">電話番号: 半角数字とハイフンのみで入力してください</a></li>
+            </ul>
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-label" for="s5-email">
+              メールアドレス<span class="ds-required-badge">必須</span>
+            </label>
+            <input class="ds-text-input" type="email" id="s5-email" name="s5-email"
+                   value="taro-example.com" aria-invalid="true" aria-describedby="s5-email-error">
+            <p class="ds-error-text" id="s5-email-error">
+              メールアドレスの形式で入力してください(例: name@example.com)。「@」が入力されていません。
+            </p>
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-label" for="s5-tel">
+              電話番号<span class="ds-required-badge">必須</span>
+            </label>
+            <input class="ds-text-input" type="tel" id="s5-tel" name="s5-tel"
+                   value="090-abcd-1234" aria-invalid="true" aria-describedby="s5-tel-error">
+            <p class="ds-error-text" id="s5-tel-error">
+              半角数字とハイフンのみで入力してください。「abcd」の部分を数字に修正してください。
+            </p>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 3.3.1(エラーの特定)/ 3.3.3(エラー修正の提案)。</strong>
+          エラー時は <code>aria-invalid="true"</code> と <code>aria-describedby</code> で
+          エラーテキストを入力欄に関連付け、スクリーンリーダーでも「エラーがある」ことと
+          「その内容」の両方を伝える。エラー文言は「不正な値です」のような抽象的な指摘ではなく、
+          何がどう誤っているか・どう直せば良いかを具体的に示す。フォーム先頭のエラーサマリー
+          (<code>role="alert"</code>)は各エラー箇所へのページ内リンクを持ち、
+          スクリーンリーダー利用者やキーボード操作の利用者が該当欄まで素早く移動できるようにする。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. ラジオボタングループ
+         ================================================================= -->
+    <section class="demo-section" id="radio-group" aria-labelledby="radio-group-heading">
+      <h2 id="radio-group-heading">6. ラジオボタングループ</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <fieldset class="ds-fieldset">
+            <legend>配送方法を選択してください<span class="ds-required-badge">必須</span></legend>
+            <div class="ds-fieldset__options">
+              <label class="ds-radio-label">
+                <input type="radio" class="ds-radio" name="s6-shipping" value="normal" checked>
+                通常配送(3〜5営業日)
+              </label>
+              <label class="ds-radio-label">
+                <input type="radio" class="ds-radio" name="s6-shipping" value="express">
+                お急ぎ便(翌営業日)
+              </label>
+              <label class="ds-radio-label">
+                <input type="radio" class="ds-radio" name="s6-shipping" value="pickup">
+                店舗受け取り
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)。</strong>
+          関連する選択肢の集合は <code>fieldset</code> と <code>legend</code> でグループ化する。
+          スクリーンリーダーは各選択肢にフォーカスした際に <code>legend</code> の内容を
+          「グループ名」として読み上げるため、選択肢単体のラベルだけでは伝わらない文脈
+          (何についての選択か)を補うことができる。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. チェックボックス・スイッチ
+         ================================================================= -->
+    <section class="demo-section" id="checkbox-switch" aria-labelledby="checkbox-switch-heading">
+      <h2 id="checkbox-switch-heading">7. チェックボックス・スイッチ</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <label class="ds-checkbox-label">
+            <input type="checkbox" class="ds-checkbox" id="s7-agree" name="s7-agree" required>
+            <a href="#terms-sample">利用規約</a>に同意する<span class="ds-required-badge">必須</span>
+          </label>
+        </div>
+        <p class="demo-example__note">
+          <strong>単独のチェックボックス。</strong>
+          同意チェックのように単体で意味が完結する場合は <code>fieldset</code> は不要で、
+          <code>label</code> によるテキストとの関連付けのみで良い。
+        </p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <fieldset class="ds-fieldset">
+            <legend>興味のある分野を選択してください(複数選択可)<span class="ds-optional-badge">任意</span></legend>
+            <div class="ds-fieldset__options">
+              <label class="ds-checkbox-label">
+                <input type="checkbox" class="ds-checkbox" name="s7-interest" value="web">
+                ウェブデザイン
+              </label>
+              <label class="ds-checkbox-label">
+                <input type="checkbox" class="ds-checkbox" name="s7-interest" value="a11y">
+                アクセシビリティ
+              </label>
+              <label class="ds-checkbox-label">
+                <input type="checkbox" class="ds-checkbox" name="s7-interest" value="dev">
+                フロントエンド開発
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)。</strong>
+          複数選択可能なチェックボックス群も、ラジオボタングループと同様に
+          <code>fieldset</code>/<code>legend</code> でグループ化し、
+          「複数選択可」であることを凡例のテキストで明示する。
+        </p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <label class="ds-switch-label">
+            <input type="checkbox" role="switch" class="ds-switch" id="s7-notify"
+                   name="s7-notify" aria-checked="false">
+            メール通知を受け取る
+          </label>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 4.1.2(名前・役割・値)。</strong>
+          見た目はトグルスイッチだが、実体は <code>&lt;input type="checkbox"&gt;</code> に
+          <code>role="switch"</code> を付与したもの。スクリーンリーダーは「オン/オフ」の
+          スイッチとして役割(role)と状態を読み上げる。状態が変わるたびに
+          <code>aria-checked</code>(またはチェックボックスの checked 状態)を更新し、
+          見た目のノブの位置だけでなく状態を明示的にプログラム的に判別できるようにする。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         8. セレクト
+         ================================================================= -->
+    <section class="demo-section" id="select" aria-labelledby="select-heading">
+      <h2 id="select-heading">8. セレクト(単一・optgroup・複数選択)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s8-fruit">好きな果物<span class="ds-optional-badge">任意</span></label>
+            <span class="ds-select-wrapper">
+              <select class="ds-select" id="s8-fruit" name="s8-fruit">
+                <option value="">選択してください</option>
+                <optgroup label="国産">
+                  <option value="mikan">みかん</option>
+                  <option value="kaki">柿</option>
+                </optgroup>
+                <optgroup label="外国産">
+                  <option value="banana">バナナ</option>
+                  <option value="mango">マンゴー</option>
+                </optgroup>
+              </select>
+            </span>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)/ 3.3.2(ラベル又は説明)。</strong>
+          <code>optgroup</code> の <code>label</code> 属性はスクリーンリーダーで
+          グループ名として読み上げられ、選択肢が多い場合の見通しを助ける。
+          矢印アイコンは装飾であり文字情報を持たないため、選択済みの値そのものが
+          読み上げ対象になる(装飾で意味を伝えていない)。
+        </p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s8-multi">参加希望日(複数選択可)<span class="ds-optional-badge">任意</span></label>
+            <p class="ds-helper-text" id="s8-multi-hint" style="margin-top:0; margin-bottom:0.25rem;">
+              Windows は Ctrl キー、Mac は Command キーを押しながらクリックすると複数選択できます。
+            </p>
+            <span class="ds-select-wrapper">
+              <select class="ds-select" id="s8-multi" name="s8-multi" multiple size="4"
+                      aria-describedby="s8-multi-hint">
+                <option value="1">10月1日(木)</option>
+                <option value="2">10月2日(金)</option>
+                <option value="3">10月3日(土)</option>
+                <option value="4">10月4日(日)</option>
+              </select>
+            </span>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>複数選択の注意点。</strong>
+          <code>select[multiple]</code> は Ctrl/Command クリックという操作方法自体が
+          発見しにくく、タッチ操作やスクリーンリーダーでも扱いづらいことが知られている。
+          操作方法を必ず事前に文章で説明するか、可能であれば同じ選択肢をチェックボックス群
+          (<code>fieldset</code> + <code>.ds-checkbox</code>)に置き換えることを検討する。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         9. テキストエリア
+         ================================================================= -->
+    <section class="demo-section" id="textarea" aria-labelledby="textarea-heading">
+      <h2 id="textarea-heading">9. テキストエリア</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s9-message">
+              お問い合わせ内容<span class="ds-required-badge">必須</span>
+            </label>
+            <p class="ds-helper-text" id="s9-message-hint" style="margin-top:0; margin-bottom:0.25rem;">
+              200文字程度でご記入ください(最大400文字)。
+            </p>
+            <textarea class="ds-textarea" id="s9-message" name="s9-message"
+                      maxlength="400" aria-describedby="s9-message-hint"></textarea>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 3.3.2(ラベル又は説明)。</strong>
+          自由記述欄は特に、期待される分量(目安の文字数)を入力前に示しておくことで、
+          入力後に文字数超過エラーで手戻りが発生する事態を減らせる。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         10. 日付・時刻・ファイル・レンジ・色
+         ================================================================= -->
+    <section class="demo-section" id="misc-inputs" aria-labelledby="misc-inputs-heading">
+      <h2 id="misc-inputs-heading">10. 日付・時刻・ファイル・レンジ・色</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s10-date">来店希望日(date)</label>
+            <input class="ds-text-input" type="date" id="s10-date" name="s10-date">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s10-time">来店希望時刻(time)</label>
+            <input class="ds-text-input" type="time" id="s10-time" name="s10-time">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s10-month">請求対象月(month)</label>
+            <input class="ds-text-input" type="month" id="s10-month" name="s10-month">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s10-file">添付ファイル(file)</label>
+            <p class="ds-helper-text" id="s10-file-hint" style="margin-top:0; margin-bottom:0.25rem;">
+              PDF・JPEG形式、1ファイルあたり5MBまで。
+            </p>
+            <input class="ds-text-input" type="file" id="s10-file" name="s10-file"
+                   accept=".pdf,.jpg,.jpeg" aria-describedby="s10-file-hint">
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s10-range">満足度(range)</label>
+            <span style="display:flex; align-items:center;">
+              <input class="ds-text-input" type="range" id="s10-range" name="s10-range"
+                     min="0" max="10" step="1" value="7"
+                     aria-describedby="s10-range-output">
+              <output class="ds-output-value" id="s10-range-output" for="s10-range">7 / 10</output>
+            </span>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s10-color">テーマカラー(color)</label>
+            <input class="ds-text-input" type="color" id="s10-color" name="s10-color" value="#264af4">
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.4.1(色の使用)。</strong>
+          レンジスライダーはつまみの位置(色や見た目)だけでは正確な値が伝わらないため、
+          <code>output</code> 要素で現在値を文字として明示する。<code>oninput</code> 等の
+          スクリプトで <code>output</code> の内容をリアルタイム更新するのが望ましいが、
+          本デモは静的なため初期値のみを表示している。日付・時刻・月はブラウザ標準の
+          ピッカーを利用でき、キーボードのみでも操作できる。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         11. disabled と readonly の違い
+         ================================================================= -->
+    <section class="demo-section" id="disabled-readonly" aria-labelledby="disabled-readonly-heading">
+      <h2 id="disabled-readonly-heading">11. disabled と readonly の違い</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-field">
+            <label class="ds-label" for="s11-disabled">クーポンコード(disabled)</label>
+            <input class="ds-text-input" type="text" id="s11-disabled" name="s11-disabled"
+                   value="このクーポンは現在利用できません" disabled>
+          </div>
+          <div class="ds-field">
+            <label class="ds-label" for="s11-readonly">会員番号(readonly)</label>
+            <input class="ds-text-input" type="text" id="s11-readonly" name="s11-readonly"
+                   value="A-2024-00815" readonly>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 4.1.2(名前・役割・値)。</strong>
+          <code>disabled</code> はフォーカスを受け取らず、値もフォームとして送信されない
+          (支援技術からは「操作できない項目」として基本的に読み飛ばされる)。
+          一方 <code>readonly</code> はフォーカス可能でスクリーンリーダーにも通常どおり
+          読み上げられ、フォーム送信時に値も送られる。ただし値の変更のみができない。
+          「見せたいが変更させたくない」場合は <code>readonly</code>、
+          「今は操作させたくない・値も不要」な場合は <code>disabled</code> を使う。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         12. 送信前の確認
+         ================================================================= -->
+    <section class="demo-section" id="confirm-before-submit" aria-labelledby="confirm-before-submit-heading">
+      <h2 id="confirm-before-submit-heading">12. 送信前の確認</h2>
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <p style="margin-top:0;">
+            特に法的な効力を持つ手続きや金融取引(申込・決済・契約変更等)を伴うフォームでは、
+            入力内容を確認してから最終送信できる「確認画面」を用意する。
+          </p>
+          <dl style="margin:0 0 1rem; padding:1rem; border:1px solid var(--ds-color-border-divider); border-radius:var(--ds-dimension-control-radius);">
+            <dt style="font-weight:700;">お名前</dt>
+            <dd style="margin:0 0 0.75rem;">山田 太郎</dd>
+            <dt style="font-weight:700;">メールアドレス</dt>
+            <dd style="margin:0;">taro@example.com</dd>
+          </dl>
+          <div class="demo-row">
+            <button type="button" class="ds-button" data-variant="outline" data-size="md">内容を修正する</button>
+            <button type="button" class="ds-button" data-variant="solid-fill" data-size="md">この内容で送信する</button>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 3.3.4(法的コミットメント、金融取引等に対する誤り防止)。</strong>
+          最終送信の前に、入力内容を一覧で見直し「修正する」に戻れる手段を用意することで、
+          誤った内容のまま取り消せない送信をしてしまう事故を防ぐ。確認画面を設けない場合は、
+          送信を取り消せる機能や、送信前に確認・訂正できる機会を別の方法で提供する必要がある。
+        </p>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         13. アクセシブルな問い合わせフォーム(総合サンプル)
+         ================================================================= -->
+    <section class="demo-section" id="contact-sample" aria-labelledby="contact-sample-heading">
+      <h2 id="contact-sample-heading">13. アクセシブルな問い合わせフォーム(総合サンプル)</h2>
+      <div class="demo-example" id="terms-sample">
+        <div class="demo-example__canvas">
+          <form novalidate>
+            <div class="ds-error-summary" role="alert">
+              <p class="ds-error-summary__title">入力内容に 1 件のエラーがあります</p>
+              <ul>
+                <li><a href="#s13-email">メールアドレス: メールアドレスの形式で入力してください</a></li>
+              </ul>
+            </div>
+
+            <div class="ds-field">
+              <label class="ds-label" for="s13-name">
+                お名前<span class="ds-required-badge">必須</span>
+              </label>
+              <input class="ds-text-input" type="text" id="s13-name" name="s13-name"
+                     autocomplete="name" required>
+            </div>
+
+            <div class="ds-field">
+              <label class="ds-label" for="s13-kana">
+                フリガナ<span class="ds-optional-badge">任意</span>
+              </label>
+              <p class="ds-helper-text" id="s13-kana-hint" style="margin-top:0; margin-bottom:0.25rem;">
+                全角カタカナで入力してください(例: ヤマダ タロウ)。
+              </p>
+              <input class="ds-text-input" type="text" id="s13-kana" name="s13-kana"
+                     aria-describedby="s13-kana-hint">
+            </div>
+
+            <div class="ds-field">
+              <label class="ds-label" for="s13-email">
+                メールアドレス<span class="ds-required-badge">必須</span>
+              </label>
+              <input class="ds-text-input" type="email" id="s13-email" name="s13-email"
+                     inputmode="email" autocomplete="email" value="taro-example.com"
+                     required aria-invalid="true" aria-describedby="s13-email-error">
+              <p class="ds-error-text" id="s13-email-error">
+                メールアドレスの形式で入力してください(例: name@example.com)。「@」が入力されていません。
+              </p>
+            </div>
+
+            <div class="ds-field">
+              <label class="ds-label" for="s13-tel">
+                電話番号<span class="ds-optional-badge">任意</span>
+              </label>
+              <input class="ds-text-input" type="tel" id="s13-tel" name="s13-tel"
+                     inputmode="tel" autocomplete="tel">
+            </div>
+
+            <div class="ds-field">
+              <label class="ds-label" for="s13-category">
+                お問い合わせ種別<span class="ds-required-badge">必須</span>
+              </label>
+              <span class="ds-select-wrapper">
+                <select class="ds-select" id="s13-category" name="s13-category" required>
+                  <option value="">選択してください</option>
+                  <option value="product">商品について</option>
+                  <option value="order">注文・配送について</option>
+                  <option value="other">その他</option>
+                </select>
+              </span>
+            </div>
+
+            <fieldset class="ds-fieldset">
+              <legend>ご希望の連絡方法<span class="ds-required-badge">必須</span></legend>
+              <div class="ds-fieldset__options">
+                <label class="ds-radio-label">
+                  <input type="radio" class="ds-radio" name="s13-contact" value="email" checked>
+                  メール
+                </label>
+                <label class="ds-radio-label">
+                  <input type="radio" class="ds-radio" name="s13-contact" value="tel">
+                  電話
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="ds-field">
+              <label class="ds-label" for="s13-message">
+                お問い合わせ内容<span class="ds-required-badge">必須</span>
+              </label>
+              <p class="ds-helper-text" id="s13-message-hint" style="margin-top:0; margin-bottom:0.25rem;">
+                200文字程度でご記入ください(最大400文字)。
+              </p>
+              <textarea class="ds-textarea" id="s13-message" name="s13-message"
+                        maxlength="400" required aria-describedby="s13-message-hint"></textarea>
+            </div>
+
+            <div style="margin-bottom: var(--ds-dimension-space-6);">
+              <label class="ds-switch-label">
+                <input type="checkbox" role="switch" class="ds-switch" id="s13-newsletter"
+                       name="s13-newsletter" aria-checked="false">
+                お知らせメールを受け取る
+              </label>
+            </div>
+
+            <div style="margin-bottom: var(--ds-dimension-space-6);">
+              <label class="ds-checkbox-label">
+                <input type="checkbox" class="ds-checkbox" id="s13-agree" name="s13-agree" required>
+                利用規約およびプライバシーポリシーに同意する<span class="ds-required-badge">必須</span>
+              </label>
+            </div>
+
+            <div class="demo-row">
+              <button type="button" class="ds-button" data-variant="solid-fill" data-size="md">
+                入力内容を確認する
+              </button>
+            </div>
+          </form>
+        </div>
+        <p class="demo-example__note">
+          <strong>本サンプルで組み合わせている達成基準:</strong>
+          1.3.1(fieldset/legend によるグループ化)、1.3.5(inputmode/autocomplete)、
+          3.3.1・3.3.3(具体的なエラー表示とエラーサマリー)、3.3.2(ラベルと事前の入力形式説明)、
+          1.4.1・3.3.2(色に頼らない必須/任意表現)、4.1.2(スイッチの role/状態)。
+          送信ボタンは <code>type="button"</code> とし、実際の送信は行わないダミーです。
+          本来はここで送信前の確認画面(項目12)に遷移する想定です。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <p>Design System デモページ / フォーム要素</p>
+  </footer>
+</body>
+</html>

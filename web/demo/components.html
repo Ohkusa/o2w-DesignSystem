@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コンポーネント | Design System デモ</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.dark.css">
+  <link rel="stylesheet" href="../css/ds-base.css">
+  <link rel="stylesheet" href="../css/ds-button.css">
+  <link rel="stylesheet" href="../css/ds-link.css">
+  <link rel="stylesheet" href="../css/ds-notification.css">
+  <link rel="stylesheet" href="../css/ds-breadcrumb.css">
+  <link rel="stylesheet" href="../css/ds-pagination.css">
+  <link rel="stylesheet" href="../css/ds-accordion.css">
+  <link rel="stylesheet" href="../css/ds-dialog.css">
+  <link rel="stylesheet" href="../css/ds-tabs.css">
+  <link rel="stylesheet" href="../css/ds-badge.css">
+  <link rel="stylesheet" href="../css/ds-card.css">
+  <link rel="stylesheet" href="../css/ds-progress.css">
+  <link rel="stylesheet" href="../css/ds-simple-header.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+  <script src="../js/ds-tabs.js" defer></script>
+</head>
+<body>
+  <a class="demo-skip-link" href="#main">本文へスキップ</a>
+  <header class="ds-simple-header">
+    <div class="ds-simple-header__inner">
+      <a class="ds-simple-header__brand" href="index.html"><span class="ds-simple-header__mark" aria-hidden="true">D/S</span>Design System デモ</a>
+      <div class="ds-simple-header__links">
+        <a href="../index.html">デザインシステムへ</a>
+        <div class="demo-theme-toggle">
+          <label for="theme-select">テーマ</label>
+          <select id="theme-select" data-demo-theme-select>
+            <option value="auto">自動</option>
+            <option value="light">ライト</option>
+            <option value="dark">ダーク</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="demo-main">
+    <nav class="ds-breadcrumb" aria-label="現在位置"><ol><li><a href="index.html">デモ</a></li><li><span aria-current="page">コンポーネント</span></li></ol></nav>
+    <h1>複合コンポーネント</h1>
+    <p>
+      通知・パンくず・ページネーション・アコーディオン・ダイアログ・タブなど、複数の要素を組み合わせた
+      複合コンポーネントの見本です。各サンプルには JIS X 8341-3:2016 の達成基準番号を添えたアクセシビリティ解説を付けています。
+    </p>
+
+    <!-- 0. 非干渉の4基準 -->
+    <section class="demo-section" aria-labelledby="heading-noninterference">
+      <h2 id="heading-noninterference">非干渉の4基準(コンポーネント共通の前提)</h2>
+      <p>
+        以下の4つの達成基準は「非干渉」と呼ばれ、特定のコンポーネントというより、動く・光る・音を出す・
+        キーボード操作を妨げるコンテンツ全般に関わる横断的な要件です。このページの各コンポーネント(特にダイアログ・トースト・カルーセル解説)は、
+        これらを前提として設計しています。
+      </p>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <ul>
+            <li><strong>1.4.2 音声の制御</strong>: ページを開いた際に3秒を超えて自動再生される音声には、停止または音量調整の手段を用意する。本デザインシステムに音声を自動再生するコンポーネントは含まれていない。</li>
+            <li><strong>2.1.2 キーボードトラップなし</strong>: キーボード操作でフォーカスが要素の中に入った場合、通常の操作(Tabキー等)だけで確実に外へ移動できる。<code>.ds-dialog</code>(ネイティブ<code>&lt;dialog&gt;</code>)はブラウザ標準のフォーカス制御に委ね、独自のトラップ実装は行わない。</li>
+            <li><strong>2.3.1 三回のせん光、又は閾値以下</strong>: 1秒間に3回を超える閃光(明滅)を放つコンテンツを含めない。本デザインシステムのトランジションはすべて色・位置のなだらかな変化のみで、明滅は用いていない。</li>
+            <li><strong>2.2.2 一時停止、停止又は非表示</strong>: 自動的に開始し5秒以上継続する「動く」「点滅する」「自動更新する」コンテンツには、一時停止・停止・非表示の手段を利用者に提供する。カルーセル(自動切替スライダー)を本デザインシステムが意図的に未提供としている理由の一つ。</li>
+          </ul>
+        </div>
+        <p class="demo-example__note">
+          いずれもレベルA(必須水準)の達成基準です。個々のコンポーネント解説では、この4基準に関わる箇所を改めて明記します。
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. 通知バナー -->
+    <section class="demo-section" aria-labelledby="heading-notification">
+      <h2 id="heading-notification">通知バナー(Notification)</h2>
+      <p>状態を色だけでなく、必ず「情報」「成功」「警告」「エラー」の文字ラベルでも伝える通知コンポーネントです。</p>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="demo-row" style="flex-direction: column; align-items: stretch; gap: 1rem;">
+            <div class="ds-notification" data-variant="info" role="status">
+              <span class="ds-notification__icon" aria-hidden="true"></span>
+              <div class="ds-notification__body">
+                <p class="ds-notification__label">情報</p>
+                <p class="ds-notification__title">メンテナンスのお知らせ</p>
+                <p class="ds-notification__text">2026年8月1日 2:00〜5:00 の間、システムメンテナンスのためサービスを停止します。</p>
+              </div>
+            </div>
+            <div class="ds-notification" data-variant="success" role="status">
+              <span class="ds-notification__icon" aria-hidden="true"></span>
+              <div class="ds-notification__body">
+                <p class="ds-notification__label">成功</p>
+                <p class="ds-notification__title">申請を受け付けました</p>
+                <p class="ds-notification__text">受付番号は 2026-000123 です。控えを保管してください。</p>
+              </div>
+            </div>
+            <div class="ds-notification" data-variant="warning" role="status">
+              <span class="ds-notification__icon" aria-hidden="true"></span>
+              <div class="ds-notification__body">
+                <p class="ds-notification__label">警告</p>
+                <p class="ds-notification__title">入力内容をご確認ください</p>
+                <p class="ds-notification__text">未入力の必須項目があります。送信前にもう一度お確かめください。</p>
+              </div>
+            </div>
+            <div class="ds-notification" data-variant="error" role="status">
+              <span class="ds-notification__icon" aria-hidden="true"></span>
+              <div class="ds-notification__body">
+                <p class="ds-notification__label">エラー</p>
+                <p class="ds-notification__title">送信に失敗しました</p>
+                <p class="ds-notification__text">通信環境をご確認のうえ、もう一度お試しください。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.4.1(色の使用)</strong>: 背景色・枠線色・アイコンだけで種別を伝えず、「情報」「成功」「警告」「エラー」の文字ラベルを必ず併記しています。
+          本文・タイトルの文字色は常に本文色(<code>--ds-color-text-body</code>)を使い、彩度の高い状態色(status色)は背景・枠線・アイコン背景にのみ使用してコントラストを確保しています。<br>
+          <strong>role の使い分け</strong>: これらは常にページに存在する静的な例のため <code>role="status"</code>(丁寧な通知、次の操作の空き時間に読み上げられる)にしています。
+          送信失敗のようにJavaScriptで動的に挿入する緊急性の高い通知には <code>role="alert"</code>(即時に割り込んで読み上げる)を使います。
+          どちらの role でも、ユーザーが通知にフォーカスして読んでいる間は自動的に閉じてはいけません(<strong>達成基準 2.2.1 タイミング調整</strong>に関連。
+          より厳密には WCAG 2.1 の達成基準4.1.3「ステータスメッセージ」が該当しますが、これは JIS X 8341-3:2016(WCAG 2.0相当)には含まれないため、ここでは参考情報として付記するに留めます)。
+        </p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-notification" data-variant="warning" role="status">
+            <span class="ds-notification__icon" aria-hidden="true"></span>
+            <div class="ds-notification__body">
+              <p class="ds-notification__label">警告</p>
+              <p class="ds-notification__title">下書きが保存されていません</p>
+              <p class="ds-notification__text">このまま移動すると入力内容が失われます。</p>
+            </div>
+            <button type="button" class="ds-notification__close" aria-label="通知を閉じる">×</button>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 2.1.1(キーボード)/4.1.2(名前・役割・値)</strong>: 閉じるボタンはアイコンのみのため <code>aria-label="通知を閉じる"</code> でアクセシブルネームを明示し、
+          タップ領域は視覚サイズより広い44×44px相当を確保しています。キーボードのみでもTabで到達しEnter/Spaceで閉じられます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. パンくずリスト -->
+    <section class="demo-section" aria-labelledby="heading-breadcrumb">
+      <h2 id="heading-breadcrumb">パンくずリスト(Breadcrumb)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <nav class="ds-breadcrumb" aria-label="現在位置">
+            <ol>
+              <li><a class="ds-link" href="index.html">ホーム</a></li>
+              <li><a class="ds-link" href="components.html">コンポーネント</a></li>
+              <li><span aria-current="page">パンくずリスト</span></li>
+            </ol>
+          </nav>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)</strong>: <code>nav aria-label="現在位置"</code> + <code>ol</code> でマークアップし、
+          ページ内の他のナビゲーション(グローバルナビ等)と区別できるようにしています。<br>
+          区切り文字(「/」)は CSS の <code>::before</code> 疑似要素で描画しています。疑似要素の <code>content</code> はスクリーンリーダーに
+          読み上げられない(または実装によって扱いが異なる)ため、区切りの意味は疑似要素ではなく <code>ol</code>/<code>li</code> というリスト構造そのものが担っています。<br>
+          <strong>達成基準 2.4.8(現在位置、レベルAAA)</strong>: 最後の項目はリンクにせず <code>aria-current="page"</code> を付けたテキストとし、色だけでなく太字でも現在地であることを示しています
+          (レベルAAAのため JIS X 8341-3:2016 のレベルAA準拠を目標とする場合は必須ではありませんが、有効な達成基準として採用しています)。
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. ページネーション -->
+    <section class="demo-section" aria-labelledby="heading-pagination">
+      <h2 id="heading-pagination">ページネーション(Pagination)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <nav class="ds-pagination" aria-label="ページ送り">
+            <ul>
+              <li><a class="ds-pagination__link ds-pagination__link--prev" href="#"><span aria-hidden="true">←</span> 前へ</a></li>
+              <li><a class="ds-pagination__link" href="#" aria-label="1ページ目">1</a></li>
+              <li><a class="ds-pagination__link" href="#" aria-current="page" aria-label="2ページ目(現在のページ)">2</a></li>
+              <li><a class="ds-pagination__link" href="#" aria-label="3ページ目">3</a></li>
+              <li><span class="ds-pagination__ellipsis" aria-hidden="true">…</span></li>
+              <li><a class="ds-pagination__link" href="#" aria-label="10ページ目">10</a></li>
+              <li><a class="ds-pagination__link ds-pagination__link--next" href="#">次へ <span aria-hidden="true">→</span></a></li>
+            </ul>
+          </nav>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)</strong>: <code>nav aria-label="ページ送り"</code> で landmark を区別し、現在ページには <code>aria-current="page"</code> を付与しています。<br>
+          前へ/次へは矢印記号だけに頼らず「前へ」「次へ」の文字を必ず併記しています(矢印は装飾として <code>aria-hidden="true"</code>)。<br>
+          ページ番号のリンクは最小44×44pxのタップ領域を確保しています。これは WCAG 2.2 の達成基準<strong>2.5.8 ターゲットサイズ(最低限)</strong>(レベルAA)、
+          または WCAG 2.1 の達成基準2.5.5(レベルAAA)に相当する配慮ですが、<strong>JIS X 8341-3:2016(WCAG 2.0相当)には対応する達成基準がありません</strong>。
+          将来の規格改定を見据えた先取り対応として採用していることを明記します。
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. アコーディオン -->
+    <section class="demo-section" aria-labelledby="heading-accordion">
+      <h2 id="heading-accordion">アコーディオン(Accordion)</h2>
+      <p>ネイティブの <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> を使うため、JavaScriptなしで開閉・キーボード操作(Enter/Space)・スクリーンリーダー対応がすべて成立します。</p>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <details class="ds-accordion" name="demo-faq" open>
+            <summary class="ds-accordion__summary">申請から交付までどのくらいかかりますか?</summary>
+            <div class="ds-accordion__content">標準的な処理日数は3営業日です。混雑状況により前後する場合があります。</div>
+          </details>
+          <details class="ds-accordion" name="demo-faq">
+            <summary class="ds-accordion__summary">オンラインで申請できますか?</summary>
+            <div class="ds-accordion__content">一部の手続きはオンライン申請に対応しています。対象手続き一覧をご確認ください。</div>
+          </details>
+          <details class="ds-accordion" name="demo-faq">
+            <summary class="ds-accordion__summary">手数料の支払い方法は何がありますか?</summary>
+            <div class="ds-accordion__content">窓口では現金・キャッシュレス決済、オンラインではクレジットカード決済に対応しています。</div>
+          </details>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 4.1.2(名前・役割・値)</strong>: <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> はブラウザが開閉状態(<code>aria-expanded</code>相当)を自動的に管理するネイティブ要素のため、独自のARIA実装が不要です。<br>
+          同じ <code>name</code> 属性(<code>name="demo-faq"</code>)を持つ複数の <code>&lt;details&gt;</code> は、ラジオボタンのように排他的に開閉します(1つ開くと他が自動的に閉じる。JS不要のネイティブHTMLの仕様)。<br>
+          矢印アイコンは CSS の <code>::after</code> で描画し、<code>summary:focus-visible</code> に黄色のフォーカスリングを表示しています。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. ダイアログ -->
+    <section class="demo-section" aria-labelledby="heading-dialog">
+      <h2 id="heading-dialog">ダイアログ(Dialog)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <button type="button" class="ds-button" data-variant="solid-fill" id="dialog-open-btn">申請を削除する</button>
+
+          <dialog class="ds-dialog" id="demo-dialog" aria-labelledby="demo-dialog-title">
+            <form method="dialog" class="ds-dialog__body">
+              <h2 id="demo-dialog-title" class="ds-dialog__title">本当に削除しますか?</h2>
+              <p>この操作は取り消せません。下書き「介護保険申請書」が完全に削除されます。</p>
+              <div class="ds-dialog__actions">
+                <button type="submit" class="ds-button" data-variant="outline" value="cancel" autofocus>キャンセル</button>
+                <button type="submit" class="ds-button" data-variant="solid-fill" value="confirm">削除する</button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 2.1.2(キーボードトラップなし)</strong>: <code>&lt;dialog&gt;</code> を <code>showModal()</code> で開くと、フォーカスはブラウザが自動的にダイアログ内に閉じ込め、
+          Tabキーで循環してもダイアログの外(背景の要素)には出ません。同時に <strong>ESCキーで閉じられる</strong>ため、意図せず操作に行き詰まることがなく、トラップにはなりません。<br>
+          <strong>閉じた後のフォーカス</strong>: <code>close()</code> 時(この例では <code>&lt;form method="dialog"&gt;</code> のボタン送信により自動で閉じます)、
+          フォーカスは<strong>ダイアログを開いたボタンへ自動的に戻ります</strong>。これはネイティブ<code>&lt;dialog&gt;</code>の挙動であり、JSで明示的に実装する必要はありません。<br>
+          <strong>autofocus の使い方</strong>: 初期フォーカスは「キャンセル」ボタンに<code>autofocus</code>属性で設定しています。破壊的な操作(削除)をデフォルトの初期フォーカスにしないための配慮です。
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. タブ -->
+    <section class="demo-section" aria-labelledby="heading-tabs">
+      <h2 id="heading-tabs">タブ(Tabs)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <ds-tabs class="ds-tabs">
+            <div role="tablist" aria-label="申請手続きの説明タブ">
+              <a role="tab" id="tab-overview" href="#panel-overview" aria-controls="panel-overview" aria-selected="true">概要</a>
+              <a role="tab" id="tab-howto" href="#panel-howto" aria-controls="panel-howto" aria-selected="false">申請方法</a>
+              <a role="tab" id="tab-notes" href="#panel-notes" aria-controls="panel-notes" aria-selected="false">注意事項</a>
+            </div>
+            <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+              <p>この手続きは、住所変更に伴う各種証明書の切り替えをまとめて行うためのものです。</p>
+            </div>
+            <div role="tabpanel" id="panel-howto" aria-labelledby="tab-howto">
+              <p>オンライン、または窓口(本庁舎1階)でお手続きいただけます。本人確認書類が必要です。</p>
+            </div>
+            <div role="tabpanel" id="panel-notes" aria-labelledby="tab-notes">
+              <p>マイナンバーカードの記載事項変更を伴う場合は、別途カード自体の更新手続きが必要です。</p>
+            </div>
+          </ds-tabs>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 4.1.2(名前・役割・値)/2.1.1(キーボード)</strong>: <code>role="tablist"</code>/<code>role="tab"</code>/<code>role="tabpanel"</code> と
+          <code>aria-selected</code>/<code>aria-controls</code>/<code>aria-labelledby</code> をすべて静的HTMLの時点で記述しています。
+          <code>web/js/ds-tabs.js</code> の <code>&lt;ds-tabs&gt;</code> カスタム要素(Shadow DOM不使用)が、矢印キー(←→↑↓)・Home/End によるタブ移動と、
+          選択中のみ <code>tabindex="0"</code> にするロービングタブインデックスを付加しています。<br>
+          <strong>JS を使う理由</strong>: WAI-ARIA タブパターンの矢印キー操作・ロービングタブインデックスはHTML標準要素だけでは実現できないため、
+          振る舞いの拡張にのみ最小限のJSを使っています。<strong>JS無効時</strong>はタブが通常のページ内リンク(<code>href="#panel-id"</code>)として機能し、
+          <code>hidden</code>属性がJSでしか付与されないため、3つのパネルがすべて縦に並んだ状態でそのまま読めます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. バッジ -->
+    <section class="demo-section" aria-labelledby="heading-badge">
+      <h2 id="heading-badge">バッジ(Badge)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="demo-row">
+            <span class="ds-badge" data-variant="info">受付中</span>
+            <span class="ds-badge" data-variant="success">承認済み</span>
+            <span class="ds-badge" data-variant="warning">要確認</span>
+            <span class="ds-badge" data-variant="error">却下</span>
+            <span class="ds-badge" data-variant="neutral">下書き</span>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.4.1(色の使用)/1.4.3(コントラスト(最低限))</strong>: バッジ内のテキスト自体が状態を表す言葉(「受付中」「却下」等)であり、色のみに意味を持たせていません。
+          文字色は常に本文色(<code>--ds-color-text-body</code>)で、彩度の高い状態色(<code>--ds-color-status-success</code> 等)は背景(<code>-bg</code>トークン)と枠線にのみ使用しています。
+          これは、状態色を小さな文字の前景色として直接使うと組み合わせによってはAA基準(4.5:1)を満たせない場合があるための方針です。
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. カード -->
+    <section class="demo-section" aria-labelledby="heading-card">
+      <h2 id="heading-card">カード(Card)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem;">
+            <article class="ds-card">
+              <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22120%22%20viewBox%3D%220%200%20320%20120%22%3E%3Crect%20width%3D%22320%22%20height%3D%22120%22%20fill%3D%22%23e6f5ec%22%20stroke%3D%22%23197a4b%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22160%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%23197a4b%22%3E%E3%82%AB%E3%83%BC%E3%83%89%E7%94%BB%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" width="320" height="120" style="width: 100%; height: auto; border-radius: var(--ds-dimension-radius-8) var(--ds-dimension-radius-8) 0 0; margin-block-end: var(--ds-dimension-space-3);">
+              <h3 class="ds-card__title"><a class="ds-card__link" href="#">介護保険料の減免制度が2026年10月から拡充されます</a></h3>
+              <p class="ds-card__text">対象世帯・申請方法・必要書類について解説しています。</p>
+            </article>
+            <article class="ds-card">
+              <h3 class="ds-card__title"><a class="ds-card__link" href="#">住民票の写しをコンビニ交付で取得する方法</a></h3>
+              <p class="ds-card__text">マイナンバーカードがあれば、全国のコンビニ端末から取得できます。</p>
+              <p><a class="ds-card__secondary-link" href="#">対応コンビニチェーンの一覧を見る</a></p>
+            </article>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 2.4.4(リンクの目的(コンテキスト内))</strong>: カード内のリンクテキストは「詳細はこちら」のような指示語だけでなく、遷移先の内容(見出し文言)そのものにしています。<br>
+          <strong>カード全体をクリック可能にする実装</strong>: 見出し内のリンク1つに <code>::after</code> 疑似要素を重ね、クリック領域をカード全体に拡張しています(JS不要)。
+          2枚目のカードのように見出しリンクとは別の副リンク(「対応コンビニチェーンの一覧を見る」)を置く場合は、<code>position: relative</code> と <code>z-index</code> を与えて
+          その副リンクだけを個別にクリックできるようにしています。1枚目の画像は装飾目的のため <code>alt=""</code> です(達成基準1.1.1)。
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. プログレス -->
+    <section class="demo-section" aria-labelledby="heading-progress">
+      <h2 id="heading-progress">プログレス(Progress / Meter)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="demo-row" style="flex-direction: column; align-items: stretch; gap: 1.5rem;">
+            <div>
+              <p id="upload-label">申請書アップロード中</p>
+              <progress class="ds-progress" value="68" max="100" aria-labelledby="upload-label"></progress>
+              <p>68%完了</p>
+            </div>
+            <div>
+              <p id="loading-label">審査結果を確認しています</p>
+              <progress class="ds-progress" aria-labelledby="loading-label"></progress>
+              <p>進捗は不明です(完了時間の見込みが立たない処理)</p>
+            </div>
+            <div>
+              <p id="storage-label">添付ファイルの容量(上限10MB)</p>
+              <meter class="ds-meter" value="6.4" min="0" max="10" aria-labelledby="storage-label"></meter>
+              <p>10MB中 6.4MB使用</p>
+            </div>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)/4.1.2(名前・役割・値)</strong>: <code>&lt;progress&gt;</code> はネイティブ要素として <code>value</code>/<code>max</code> の関係をスクリーンリーダーへ自動的に伝えますが、
+          視覚的にも「68%完了」のようなテキストを併記し、支援技術の実装差に関わらず全ユーザーへ同じ情報を届けています。
+          <code>value</code> 属性を省略すると「進捗不明」の不確定表示になります。<br>
+          <code>&lt;meter&gt;</code> は進捗ではなく決められた範囲内の現在値(使用容量など)を表す要素で、進捗とは意味が異なるため使い分けています。
+        </p>
+      </div>
+    </section>
+
+    <!-- 10. トースト/スナックバー -->
+    <section class="demo-section" aria-labelledby="heading-toast">
+      <h2 id="heading-toast">トースト/スナックバー(解説のみ)</h2>
+      <p>本デザインシステムには、一定時間で自動的に消えるトースト/スナックバーの専用JSコンポーネントは含まれていません。以下は見た目の参考としての静的サンプルです(実際には自動的に消えません)。</p>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-notification" data-variant="success" role="status" style="max-width: 24rem;">
+            <span class="ds-notification__icon" aria-hidden="true"></span>
+            <div class="ds-notification__body">
+              <p class="ds-notification__label">成功</p>
+              <p class="ds-notification__title">変更内容を保存しました</p>
+            </div>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 2.2.1(タイミング調整)</strong>: トーストのように一定時間で自動的に消えるUIを実装する場合、利用者がまだ読んでいる間(フォーカスが当たっている間、
+          またはマウスカーソルが乗っている間)は自動的に消してはいけません。読了までの時間は利用者ごとに大きく異なるため、時間切れの延長・停止手段を用意するか、
+          手動で閉じるまで表示し続ける設計を推奨します。<br>
+          動的に挿入する際は <code>role="status"</code>(緊急度が低い)または <code>role="alert"</code>(緊急度が高い)をJSで付与し、挿入と同時に読み上げられるようにします。
+          より正確には WCAG 2.1 の達成基準4.1.3「ステータスメッセージ」が該当する技術ですが、JIS X 8341-3:2016(WCAG 2.0相当)には含まれないため参考情報として付記します。
+        </p>
+      </div>
+    </section>
+
+    <!-- 11. カルーセル(未提供) -->
+    <section class="demo-section" aria-labelledby="heading-carousel">
+      <h2 id="heading-carousel">カルーセル(未提供)</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <p>本デザインシステムには、画像やコンテンツを自動的に切り替えるカルーセル(スライダー)コンポーネントを提供していません。</p>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 2.2.2(一時停止、停止又は非表示)</strong>: 自動的に開始し、他のコンテンツと並行して5秒以上提示される動く・自動更新するコンテンツには、
+          利用者が一時停止・停止・非表示できる手段を提供しなければなりません。カルーセルの自動切替はこの典型例であり、一時停止ボタンの実装漏れや、
+          スクリーンリーダー利用者・キーボード利用者が停止操作にたどり着けない実装が非常に多いコンポーネントです。<br>
+          安全に実装するには、自動切替の一時停止ボタン(達成基準2.2.2)に加え、スライド送りボタンのキーボード操作(達成基準2.1.1)、
+          現在のスライド位置の明示(達成基準4.1.2)まで含めた設計・検証が必要になるため、本デザインシステムでは意図的に未提供とし、
+          必要な場合は個別に上記の要件を満たして実装することを推奨します。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <p>Design System デモページ</p>
+  </footer>
+
+  <script>
+    // ダイアログの開閉(数行のみ)。閉じた後のフォーカス復帰はネイティブ<dialog>の挙動に任せ、JSでは何もしない。
+    var dialogOpenBtn = document.getElementById('dialog-open-btn');
+    var demoDialog = document.getElementById('demo-dialog');
+    if (dialogOpenBtn && demoDialog) {
+      dialogOpenBtn.addEventListener('click', function () {
+        demoDialog.showModal();
+      });
+    }
+  </script>
+</body>
+</html>

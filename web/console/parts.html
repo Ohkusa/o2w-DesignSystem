@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<!-- このファイルは scripts/build-pages.mjs が web/_src/ から生成します。直接編集せず、web/_src/ を編集して npm run pages を実行してください。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="管理コンソールの追加部品(ds-console-parts.css)の見本。複数の管理コンソールで同じ形になっていた部品をまとめたものです。">
+  <title>追加部品 | サンプル Console デザイン見本</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.dark.css">
+  <link rel="stylesheet" href="../css/ds-base.css">
+  <link rel="stylesheet" href="../css/ds-button.css">
+  <link rel="stylesheet" href="../css/ds-text-input.css">
+  <link rel="stylesheet" href="../css/ds-checkbox.css">
+  <link rel="stylesheet" href="../css/ds-form.css">
+  <link rel="stylesheet" href="../css/ds-table.css">
+  <link rel="stylesheet" href="../css/ds-notification.css">
+  <link rel="stylesheet" href="../css/ds-dialog.css">
+  <link rel="stylesheet" href="../css/ds-breadcrumb.css">
+  <link rel="stylesheet" href="../css/ds-pagination.css">
+  <link rel="stylesheet" href="../css/ds-badge.css">
+  <link rel="stylesheet" href="../css/ds-link.css">
+  <link rel="stylesheet" href="../css/ds-console.css">
+  <link rel="stylesheet" href="../css/ds-console-parts.css">
+  <script src="../js/ds-theme.js" defer></script>
+  <script src="console.js" defer></script>
+</head>
+<body class="ds-console" data-accent="6">
+  <a class="ds-skip-link" href="#main">本文へスキップ</a>
+  <!-- 上部バーとメニューは console/index.html と同じ形。上部バーの中身(検索欄・アカウント)だけを足した例。 -->
+  <header class="ds-console__topbar">
+    <button class="ds-menu-button ds-console__menu-button" type="button" id="menu-button" aria-controls="console-navigation" aria-expanded="false" hidden>メニュー</button>
+    <a class="ds-console__brand" href="index.html" aria-label="サンプル Console ホーム">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 24a6 6 0 0 1-1-11.9A9 9 0 0 1 24.5 10 7 7 0 0 1 25 24H8Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m12 18 4-4 4 4m-4-4v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>サンプル <span class="ds-console__brand-sub">Console</span></span>
+    </a>
+    <div class="ds-console__workspace"><span>ホームラボ <span class="ds-console__muted">/ 管理コンソール</span></span></div>
+    <form class="ds-console__search" role="search" action="#" onsubmit="return false">
+      <label class="ds-console__search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="ds-console__sr-only">リソースと機能を検索</span>
+        <input type="search" name="q" placeholder="リソースや機能を検索" autocomplete="off">
+      </label>
+    </form>
+    <div class="ds-console__top-actions">
+      <details class="ds-console__menu-anchor">
+        <summary class="ds-console__avatar" aria-label="アカウント(山田 花子)">山</summary>
+        <div class="ds-console__menu">
+          <div class="ds-console__menu-head"><div>山田 花子<small>管理者</small></div></div>
+          <a class="ds-console__menu-item" href="#settings">アカウントの設定</a>
+          <button class="ds-console__menu-item" type="button" data-separated>ログアウト</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="ds-console__layout">
+    <aside class="ds-console__sidebar">
+      <details class="ds-console__navigation" id="console-navigation" open>
+        <summary>コンソールメニュー</summary>
+        <nav aria-label="コンソール内の移動">
+          <p class="ds-console__nav-label">ワークスペース</p>
+          <a href="overview.html" data-nav="overview"><span aria-hidden="true">◫</span>概要</a>
+          <p class="ds-console__nav-label">アプリケーション</p>
+          <a href="index.html" data-nav="services"><span aria-hidden="true">▣</span>サービス<span class="ds-console__nav-count" id="nav-count">6</span></a>
+          <a href="activity.html" data-nav="activity"><span aria-hidden="true">≡</span>更新履歴</a>
+          <a href="logs.html" data-nav="logs"><span aria-hidden="true">⌘</span>ログ</a>
+          <p class="ds-console__nav-label">この見本について</p>
+          <a href="guide.html" data-nav="guide"><span aria-hidden="true">?</span>画面の使い方</a>
+          <a href="parts.html" data-nav="parts" aria-current="page"><span aria-hidden="true">▤</span>追加部品</a>
+          <a href="mobile.html" data-nav="mobile"><span aria-hidden="true">▯</span>スマホ向け部品</a>
+        </nav>
+      </details>
+      <div class="ds-console__sidebar-foot">
+        <span class="ds-console__demo-label">DESIGN PREVIEW</span>
+        <p>サンプルデータ<br>実環境には接続しません</p>
+        <a href="../index.html">デザインシステムへ <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <main class="ds-console__main" id="main" tabindex="-1">
+      <nav class="ds-breadcrumb ds-console__breadcrumb" aria-label="現在位置"><ol><li><a href="overview.html">ホームラボ</a></li><li><span>この見本について</span></li><li><span aria-current="page">追加部品</span></li></ol></nav>
+      <section id="overview" aria-labelledby="page-title">
+        <div class="ds-console__page-heading">
+          <div><h1 id="page-title">追加部品の見本</h1><p class="ds-console__lead">複数の管理コンソールで同じ形になっていた部品をまとめたものです。</p></div>
+        </div>
+        <div class="ds-console__page-actions" data-print="hide">
+          <button class="ds-button" data-variant="text" type="button"><span aria-hidden="true">＋</span>作成</button>
+          <button class="ds-button" data-variant="text" type="button"><span aria-hidden="true">↻</span>更新</button>
+          <button class="ds-button" data-variant="text" data-tone="danger" type="button"><span aria-hidden="true">✕</span>削除</button>
+          <a class="ds-button" data-variant="text" href="#detail" data-push>ヘルプ</a>
+        </div>
+
+        <ul class="ds-console__cards" id="metrics" aria-label="稼働状況">
+          <li class="ds-console__metric">
+            <div class="ds-console__metric-head"><span class="ds-console__metric-icon" aria-hidden="true">▣</span><p class="ds-console__metric-label">サービス</p></div>
+            <p class="ds-console__metric-value">6</p>
+            <p class="ds-console__metric-note">すべて稼働中</p>
+          </li>
+          <li class="ds-console__metric">
+            <div class="ds-console__metric-head"><span class="ds-console__metric-icon" aria-hidden="true">◔</span><p class="ds-console__metric-label">ストレージ</p></div>
+            <div class="ds-console__capacity" style="--value: 62"><span class="ds-console__capacity-track" aria-hidden="true"><span class="ds-console__capacity-fill"></span></span><span>62%(310 / 500 GB)</span></div>
+          </li>
+          <li class="ds-console__metric">
+            <div class="ds-console__metric-head"><span class="ds-console__metric-icon" aria-hidden="true">!</span><p class="ds-console__metric-label">ディスク</p></div>
+            <div class="ds-console__capacity" data-level="error" style="--value: 93"><span class="ds-console__capacity-track" aria-hidden="true"><span class="ds-console__capacity-fill"></span></span><span>93%(残り 35 GB)</span></div>
+          </li>
+        </ul>
+
+        <h2 class="ds-console__metric-label">よく使う入口</h2>
+        <ul class="ds-console__tiles">
+          <li><a class="ds-console__tile" href="#detail"><span class="ds-console__tile-icon" aria-hidden="true">◎</span><span class="ds-console__tile-name">認証基盤</span><span class="ds-console__tile-status"><span class="ds-console__dot" data-status="ready" aria-hidden="true"></span>稼働中</span></a></li>
+          <li><a class="ds-console__tile" href="#detail"><span class="ds-console__tile-icon" aria-hidden="true">≡</span><span class="ds-console__tile-name">ログ</span><span class="ds-console__tile-status"><span class="ds-console__dot" data-status="warning" aria-hidden="true"></span>遅延あり</span></a></li>
+          <li><a class="ds-console__tile" href="#detail" data-status="error"><span class="ds-console__tile-icon" aria-hidden="true">▤</span><span class="ds-console__tile-name">在庫</span><span class="ds-console__tile-status"><span class="ds-console__dot" data-status="error" aria-hidden="true"></span>停止中</span><span class="ds-console__tile-note">5 分前から応答がありません</span></a></li>
+          <li><a class="ds-console__tile" href="#detail"><span class="ds-console__tile-icon" aria-hidden="true">?</span><span class="ds-console__tile-name">使い方</span><span class="ds-console__tile-note">画面の見方と操作</span></a></li>
+        </ul>
+        <h2 class="ds-console__metric-label">小さい入口(data-size="compact")</h2>
+        <ul class="ds-console__tiles" data-size="compact">
+          <li><a class="ds-console__tile" href="#detail"><span class="ds-console__tile-icon" aria-hidden="true">◎</span><span class="ds-console__tile-name">認証基盤</span></a></li>
+          <li><a class="ds-console__tile" href="#detail"><span class="ds-console__tile-icon" aria-hidden="true">▤</span><span class="ds-console__tile-name">在庫</span></a></li>
+          <li><a class="ds-console__tile" href="#detail"><span class="ds-console__tile-name">ログ</span></a></li>
+          <li><a class="ds-console__tile" href="#detail"><span class="ds-console__tile-name">使い方</span></a></li>
+        </ul>
+      </section>
+
+      <section class="ds-console__panel" id="chart" aria-labelledby="chart-title">
+        <div class="ds-console__section-head"><h2 id="chart-title">グラフの系列の色(--ds-color-chart-1〜8)</h2></div>
+        <div class="ds-console__panel-body">
+          <svg viewBox="0 0 320 120" width="100%" style="max-width: 40rem; display: block" role="img" aria-labelledby="chart-svg-title">
+            <title id="chart-svg-title">CPU の使用率。サーバー1 は 20% から 60% へ上がり、サーバー2 は 50% 前後で推移</title>
+            <path d="M0 119.5H320" stroke="var(--ds-color-border-default)" fill="none"/>
+            <polyline points="0,96 64,90 128,72 192,60 256,48 320,40" fill="none" stroke="var(--ds-color-chart-1)" stroke-width="3"/>
+            <polyline points="0,60 64,54 128,66 192,58 256,62 320,56" fill="none" stroke="var(--ds-color-chart-2)" stroke-width="3" stroke-dasharray="8 5"/>
+          </svg>
+          <ul class="ds-badge-list" aria-label="凡例" style="margin-top: .75rem">
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 24 8" aria-hidden="true" focusable="false"><path d="M0 4H24" stroke="var(--ds-color-chart-1)" stroke-width="3"/></svg>サーバー1(実線)</span></li>
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 24 8" aria-hidden="true" focusable="false"><path d="M0 4H24" stroke="var(--ds-color-chart-2)" stroke-width="3" stroke-dasharray="6 3"/></svg>サーバー2(破線)</span></li>
+          </ul>
+          <ul class="ds-badge-list" aria-label="系列の色の見本" style="margin-top: .75rem">
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" rx="2" fill="var(--ds-color-chart-1)"/></svg>系列1</span></li>
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" rx="2" fill="var(--ds-color-chart-2)"/></svg>系列2</span></li>
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" rx="2" fill="var(--ds-color-chart-3)"/></svg>系列3</span></li>
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" rx="2" fill="var(--ds-color-chart-4)"/></svg>系列4</span></li>
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" rx="2" fill="var(--ds-color-chart-5)"/></svg>系列5</span></li>
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" rx="2" fill="var(--ds-color-chart-6)"/></svg>系列6</span></li>
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" rx="2" fill="var(--ds-color-chart-7)"/></svg>系列7</span></li>
+            <li><span class="ds-badge" data-variant="neutral"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect width="12" height="12" rx="2" fill="var(--ds-color-chart-8)"/></svg>系列8</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="ds-console__panel" id="detail" aria-labelledby="detail-title">
+        <div class="ds-console__section-head"><h2 id="detail-title">サービスの詳細</h2><span class="ds-console__status" data-status="error"><span aria-hidden="true">!</span>停止中</span></div>
+        <div class="ds-console__panel-body">
+          <dl class="ds-console__meta">
+            <dt>識別子</dt><dd class="ds-console__mono">svc-7f3a91c2</dd>
+            <dt>状態</dt><dd><span class="ds-console__status" data-status="ready"><span aria-hidden="true">✓</span>稼働中</span> <span class="ds-console__status" data-status="warning"><span aria-hidden="true">△</span>遅延</span> <span class="ds-console__status"><span aria-hidden="true">i</span>確認中</span></dd>
+            <dt>最終更新</dt><dd><time datetime="2026-11-28T09:30:00+09:00">2026-11-28 09:30(日本時間)</time></dd>
+          </dl>
+          <h3 class="ds-console__metric-label" style="margin-top: 1.5rem">発行した鍵(この画面でだけ表示します)</h3>
+          <pre class="ds-console__code-block" data-select="all">sample-key-0000-xxxx-yyyy-zzzz</pre>
+          <p>文中の操作は <button class="ds-console__link-button" type="button">鍵を作り直す</button> のようにリンク風のボタンにできます。</p>
+          <div class="ds-console__danger-zone">
+            <h3>サービスを削除する</h3>
+            <p>削除すると元に戻せません。保存しているデータも消えます。</p>
+            <button class="ds-button" data-variant="outline" data-tone="danger" type="button">削除する</button>
+          </div>
+        </div>
+      </section>
+
+      <details class="ds-console__disclosure" id="settings">
+        <summary>アカウントを追加する</summary>
+        <form class="ds-console__panel-body ds-console__form" action="#" onsubmit="return false">
+          <div class="ds-console__form-grid">
+            <div class="ds-field"><label class="ds-label" for="f-name">名前</label><input class="ds-text-input" id="f-name" autocomplete="name"></div>
+            <div class="ds-field"><label class="ds-label" for="f-mail">メールアドレス</label><input class="ds-text-input" id="f-mail" type="email" autocomplete="email"></div>
+            <div class="ds-field ds-console__form-wide"><label class="ds-label" for="f-note">メモ</label><input class="ds-text-input" id="f-note"></div>
+          </div>
+          <div class="ds-console__actions"><button class="ds-button" data-variant="solid-fill" type="submit">追加する</button><button class="ds-button" data-variant="text" type="button">取り消す</button></div>
+        </form>
+      </details>
+
+      <section class="ds-console__panel" id="auth" aria-labelledby="auth-title">
+        <div class="ds-console__section-head"><h2 id="auth-title">ログイン画面(骨格の外に置く例)</h2></div>
+        <div class="ds-console__auth">
+          <div class="ds-console__auth-brand"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 24a6 6 0 0 1-1-11.9A9 9 0 0 1 24.5 10 7 7 0 0 1 25 24H8Z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Home Console</div>
+          <div class="ds-console__auth-panel">
+            <h1>ログイン</h1>
+            <p>共通の認証基盤のアカウントでログインします。</p>
+            <form action="#" onsubmit="return false">
+              <div class="ds-field"><label class="ds-label" for="a-id">ログイン名</label><input class="ds-text-input" id="a-id" autocomplete="username"></div>
+              <div class="ds-field"><label class="ds-label" for="a-pw">パスワード</label><input class="ds-text-input" id="a-pw" type="password" autocomplete="current-password"></div>
+              <button class="ds-button" data-variant="solid-fill" type="submit">ログイン</button>
+            </form>
+          </div>
+          <p class="ds-console__auth-footer">サンプル 管理コンソール</p>
+        </div>
+      </section>
+
+      <section class="ds-console__panel" id="auth-wide" aria-labelledby="auth-wide-title">
+        <div class="ds-console__section-head"><h2 id="auth-wide-title">初期設定の画面(幅の広い版 data-width="wide")</h2></div>
+        <div class="ds-console__auth" data-width="wide">
+          <div class="ds-console__auth-panel">
+            <p class="ds-console__eyebrow">手順 2 / 3</p>
+            <h1>管理者のアカウント</h1>
+            <p>最初の管理者を作ります。あとから設定の画面で変えられます。</p>
+            <form action="#" onsubmit="return false">
+              <div class="ds-console__form-grid">
+                <div class="ds-field"><label class="ds-label" for="w-name">表示名</label><input class="ds-text-input" id="w-name" autocomplete="name"></div>
+                <div class="ds-field"><label class="ds-label" for="w-mail">メールアドレス</label><input class="ds-text-input" id="w-mail" type="email" autocomplete="email"></div>
+                <div class="ds-field"><label class="ds-label" for="w-id">ログイン名</label><input class="ds-text-input" id="w-id" autocomplete="username"></div>
+                <div class="ds-field"><label class="ds-label" for="w-pw">パスワード</label><input class="ds-text-input" id="w-pw" type="password" autocomplete="new-password"></div>
+              </div>
+              <div class="ds-console__actions"><button class="ds-button" data-variant="solid-fill" type="submit">次へ</button><button class="ds-button" data-variant="text" type="button">戻る</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-console__panel" id="added" aria-labelledby="added-title">
+        <div class="ds-console__section-head"><h2 id="added-title">パンくず・ボタン・ページ送り</h2></div>
+        <div class="ds-console__panel-body">
+          <h3 class="ds-console__metric-label">URL を持たない階層をボタンにしたパンくず</h3>
+          <nav class="ds-breadcrumb" aria-label="フォルダの位置"><ol><li><a href="#added">すべて</a></li><li><button type="button">ドキュメント</button></li><li><span aria-current="page">2026年</span></li></ol></nav>
+          <h3 class="ds-console__metric-label" style="margin-top: 1.5rem">危険の色のボタン(data-tone="danger")</h3>
+          <div class="ds-console__actions">
+            <button class="ds-button" data-variant="solid-fill" data-tone="danger" type="button">削除する</button>
+            <button class="ds-button" data-variant="outline" data-tone="danger" type="button">削除する</button>
+            <button class="ds-button" data-variant="text" data-tone="danger" type="button">削除</button>
+            <button class="ds-button" data-variant="outline" data-tone="danger" type="button" disabled>削除する(使えない)</button>
+          </div>
+          <h3 class="ds-console__metric-label" style="margin-top: 1.5rem">ページ送り(前へ・次へ)</h3>
+          <nav class="ds-pagination" aria-label="ページ送り(番号つき)"><ul>
+            <li><a class="ds-pagination__link ds-pagination__link--prev" href="#added"><span aria-hidden="true">←</span> 前へ</a></li>
+            <li><a class="ds-pagination__link" href="#added" aria-label="1ページ目">1</a></li>
+            <li><a class="ds-pagination__link" href="#added" aria-current="page" aria-label="2ページ目(現在のページ)">2</a></li>
+            <li><a class="ds-pagination__link" href="#added" aria-label="3ページ目">3</a></li>
+            <li><a class="ds-pagination__link ds-pagination__link--next" href="#added">次へ <span aria-hidden="true">→</span></a></li>
+          </ul></nav>
+          <nav class="ds-pagination" aria-label="ページ送り(ボタン)" style="margin-top: 1rem"><ul>
+            <li><button type="button" class="ds-pagination__link ds-pagination__link--prev" disabled><span aria-hidden="true">←</span> 前へ</button></li>
+            <li><span class="ds-pagination__status">1 / 5 ページ</span></li>
+            <li><button type="button" class="ds-pagination__link ds-pagination__link--next">次へ <span aria-hidden="true">→</span></button></li>
+          </ul></nav>
+        </div>
+      </section>
+
+      <section class="ds-console__panel" id="result" aria-labelledby="result-title">
+        <div class="ds-console__section-head"><h2 id="result-title">操作の結果を知らせる欄</h2></div>
+        <div class="ds-console__panel-body">
+          <p>欄(<code>ds-notification-region</code>、<code>role="status"</code>)はページを開いたときから空で置き、結果が出たら中に <code>ds-notification</code> を入れます。下は中身を入れた後の見た目です。</p>
+          <div class="ds-notification-region" role="status">
+            <div class="ds-notification" data-variant="warning">
+              <span class="ds-notification__icon" aria-hidden="true"></span>
+              <div class="ds-notification__body">
+                <p class="ds-notification__label">警告</p>
+                <p class="ds-notification__title">3 件のうち 1 件を保存できませんでした</p>
+                <p class="ds-notification__text">保存できなかった品目は次のとおりです。</p>
+                <ul><li>USB-C ケーブル(在庫の数が数字ではありません)</li></ul>
+                <p class="ds-notification__text">直してから、もう一度保存してください。</p>
+                <div class="ds-notification__actions"><button class="ds-button" data-variant="outline" type="button">もう一度保存する</button><a class="ds-button" data-variant="text" href="#table-states">品目を確かめる</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-console__panel" id="table-states" aria-labelledby="table-states-title">
+        <div class="ds-console__section-head"><h2 id="table-states-title">表の行の状態・数字のセル・セルの中のフォーム</h2></div>
+        <div class="ds-table-scroll" tabindex="0" role="region" aria-label="品目の一覧。横にスクロールできます">
+          <table class="ds-table ds-console__table">
+            <caption>品目(選んだ行・淡い行・右にそろえた数字)</caption>
+            <thead><tr><th scope="col">品名</th><th scope="col" class="ds-table__num">在庫</th><th scope="col" class="ds-table__num">単価(円)</th><th scope="col">発注先</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="ds-console__service-name">単3形 乾電池</span><span class="ds-console__cell-sub">品番 BAT-AA-0040-SET・40本入りの箱で届く業務用のまとめ買い品</span></th><td class="ds-table__num">128</td><td class="ds-table__num">1,280</td><td><form class="ds-table__inline-form" action="#" onsubmit="return false"><label class="ds-console__sr-only" for="vendor-1">単3形 乾電池の発注先</label><span class="ds-select-wrapper"><select class="ds-select" id="vendor-1"><option>商店A</option><option>商店B</option></select></span><button class="ds-button" data-variant="outline" type="submit">更新</button></form></td></tr>
+              <tr aria-current="true"><th scope="row"><span class="ds-console__service-name">USB-C ケーブル</span><span class="ds-console__cell-sub">品番 CBL-C-1M<span class="ds-console__sr-only">(詳細を表示中)</span></span></th><td class="ds-table__num">6</td><td class="ds-table__num">980</td><td>商店B</td></tr>
+              <tr data-muted><th scope="row"><span class="ds-console__service-name">旧型の充電器</span><span class="ds-console__cell-sub">販売終了のため読み取り専用</span></th><td class="ds-table__num">2</td><td class="ds-table__num">—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <h2 class="ds-console__metric-label" id="layouts">並べ方: 一覧と詳細(ds-console__split)</h2>
+      <div class="ds-console__split">
+        <section class="ds-console__panel" aria-labelledby="split-list-title">
+          <div class="ds-console__section-head"><h2 id="split-list-title">イメージ</h2></div>
+          <ul class="ds-console__link-list" style="flex-direction: column; padding: .5rem 1.5rem"><li><a href="#split-detail-title" aria-current="true">web-frontend</a></li><li><a href="#split-detail-title">image-worker</a></li><li><a href="#split-detail-title">notification-api</a></li></ul>
+        </section>
+        <section class="ds-console__panel" aria-labelledby="split-detail-title">
+          <div class="ds-console__section-head"><h2 id="split-detail-title">web-frontend の詳細</h2></div>
+          <div class="ds-console__panel-body">
+            <dl class="ds-console__meta"><dt>タグ</dt><dd class="ds-console__mono">2026.11.28-1</dd><dt>ラベル</dt><dd><ul class="ds-badge-list" aria-label="ラベル"><li><span class="ds-badge" data-variant="neutral">env=prod</span></li><li><span class="ds-badge" data-variant="neutral">team=infra</span></li><li><span class="ds-badge" data-variant="neutral">org.opencontainers.image.source=https://example.com/web-frontend</span></li></ul></dd></dl>
+          </div>
+        </section>
+      </div>
+
+      <h2 class="ds-console__metric-label">並べ方: 右側のヘルプ欄(data-layout="aside")・3列のフォーム・期間の行</h2>
+      <div class="ds-console__split" data-layout="aside">
+        <section class="ds-console__panel" aria-labelledby="search-form-title">
+          <div class="ds-console__section-head"><h2 id="search-form-title">操作の記録を探す</h2></div>
+          <form class="ds-console__panel-body" action="#" onsubmit="return false">
+            <div class="ds-console__form-grid" data-columns="3">
+              <div class="ds-field"><label class="ds-label" for="l-user">利用者</label><input class="ds-text-input" id="l-user"></div>
+              <div class="ds-field"><label class="ds-label" for="l-app">アプリ</label><input class="ds-text-input" id="l-app"></div>
+              <div class="ds-field"><label class="ds-label" for="l-kind">種類</label><span class="ds-select-wrapper"><select class="ds-select" id="l-kind"><option>すべて</option><option>ログイン</option><option>設定の変更</option></select></span></div>
+            </div>
+            <fieldset class="ds-console__range">
+              <legend class="ds-label">期間</legend>
+              <div class="ds-console__range-fields">
+                <div><label class="ds-console__sr-only" for="l-from">開始日</label><input class="ds-text-input" type="date" id="l-from"></div>
+                <span aria-hidden="true">〜</span>
+                <div><label class="ds-console__sr-only" for="l-to">終了日</label><input class="ds-text-input" type="date" id="l-to"></div>
+              </div>
+            </fieldset>
+            <div class="ds-console__actions"><button class="ds-button" data-variant="solid-fill" type="submit">探す</button></div>
+          </form>
+        </section>
+        <aside class="ds-console__help" aria-labelledby="help-title">
+          <h2 id="help-title">探し方</h2>
+          <p>空欄の項目は条件に使いません。期間は開始日と終了日の両方を含みます。</p>
+          <ul><li>利用者はログイン名の一部でも探せます。</li><li>記録は 90 日分を残します。</li></ul>
+          <p><a href="guide.html">画面の見方</a></p>
+        </aside>
+      </div>
+
+      <section class="ds-console__panel" id="loading" aria-labelledby="loading-title">
+        <div class="ds-console__section-head"><h2 id="loading-title">読み込み中・項目の説明(?)</h2></div>
+        <div class="ds-console__loading" role="status">
+          <span class="ds-console__spinner" aria-hidden="true"></span>
+          <p>一覧を読み込んでいます</p>
+        </div>
+        <div class="ds-console__panel-body">
+          <div class="ds-field">
+            <div class="ds-console__label-row">
+              <label class="ds-label" for="i-path">保存先</label>
+              <details class="ds-console__infotip"><summary aria-label="保存先の説明"><span aria-hidden="true">?</span></summary><div class="ds-console__infotip-body"><p>バックアップを書き出すフォルダです。サーバーから書き込めるフォルダを選びます。</p></div></details>
+            </div>
+            <input class="ds-text-input" id="i-path" aria-describedby="i-path-help">
+            <p class="ds-helper-text" id="i-path-help">例: /srv/backup</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-console__panel" id="requested" aria-labelledby="requested-title">
+        <div class="ds-console__section-head"><h2 id="requested-title">製品から要望のあった部品(2026年11月29日)</h2></div>
+        <p class="ds-console__note">補足の帯(<code>ds-console__note</code>)です。色の意味を持たない注記に使います。中に操作できる要素は置きません。</p>
+        <div class="ds-console__panel-body">
+          <div class="ds-console__heading-row">
+            <h3 id="requested-heading">見出しと「?」の行</h3>
+            <details class="ds-console__infotip"><summary aria-label="見出しと「?」の行の説明"><span aria-hidden="true">?</span></summary><div class="ds-console__infotip-body"><p>見出しの中に details は置けないため、見出しの外に並べます(<code>ds-console__heading-row</code>)。</p></div></details>
+          </div>
+          <fieldset class="ds-fieldset">
+            <legend>通知の方法</legend>
+            <details class="ds-console__infotip"><summary aria-label="通知の方法の説明"><span aria-hidden="true">?</span></summary><div class="ds-console__infotip-body"><p>legend のすぐ後ろに置くと、legend の隣に並びます。</p></div></details>
+            <div class="ds-fieldset__options">
+              <label class="ds-checkbox-label"><input class="ds-checkbox" type="checkbox" checked> メール</label>
+              <label class="ds-checkbox-label"><input class="ds-checkbox" type="checkbox"> チャット</label>
+            </div>
+          </fieldset>
+          <p data-print="only">この段落は印刷したときだけ出ます(<code>data-print="only"</code>)。</p>
+        </div>
+        <form class="ds-console__filters" action="#" role="search" aria-label="ファイルの絞り込み" onsubmit="return false">
+          <div class="ds-console__search-field"><label class="ds-label" for="r-q">ファイルを検索</label><input class="ds-text-input" type="search" id="r-q"></div>
+          <div><label class="ds-label" for="r-kind">種類</label><span class="ds-select-wrapper"><select class="ds-select" id="r-kind"><option>すべて</option><option>フォルダー</option><option>ファイル</option></select></span></div>
+          <div class="ds-console__actions"><button class="ds-button" data-variant="outline" type="submit">検索</button><a class="ds-link" href="#requested">条件を解除</a></div>
+        </form>
+        <div class="ds-table-scroll" tabindex="0" role="region" aria-label="ファイルの一覧。横にスクロールできます">
+          <table class="ds-table ds-console__table">
+            <caption>アイコン付きの名前・太字の1行目・表の中の「?」</caption>
+            <thead><tr>
+              <th scope="col">名前</th>
+              <th scope="col">持ち主</th>
+              <th scope="col" class="ds-table__num">サイズ <button type="button" class="ds-console__infotip-button" popovertarget="tip-size" aria-label="サイズの説明"><span aria-hidden="true">?</span></button><div class="ds-console__infotip-popover" id="tip-size" popover><p>暗号化する前の大きさです。表の端でも切れずに開きます(<code>ds-console__infotip-popover</code>)。</p></div></th>
+            </tr></thead>
+            <tbody>
+              <tr><td><button type="button" class="ds-console__link-button ds-console__entry"><span class="ds-console__entry-icon" aria-hidden="true">↰</span>上のフォルダーへ</button></td><td>—</td><td class="ds-table__num">—</td></tr>
+              <tr><td><button type="button" class="ds-console__link-button ds-console__entry"><span class="ds-console__entry-icon" aria-hidden="true">▸</span>docs/</button></td><td><span class="ds-console__cell-main">管理者</span><span class="ds-console__cell-sub">admin@example.com</span></td><td class="ds-table__num">12 件</td></tr>
+              <tr><td><a class="ds-console__entry" href="#requested"><span class="ds-console__entry-icon" aria-hidden="true">▢</span>report-2026.pdf</a></td><td><span class="ds-console__cell-main">利用者 A</span><span class="ds-console__cell-sub">user-a@example.com</span></td><td class="ds-table__num">1.2 MB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-console__panel-body">
+          <p>サーバーが描いた通知は、role を持たない入れ物(<code>ds-notification-stack</code>)に並べます。</p>
+          <div class="ds-notification-stack">
+            <div class="ds-notification" data-variant="success" role="status"><span class="ds-notification__icon" aria-hidden="true"></span><div class="ds-notification__body"><p class="ds-notification__label">成功</p><p class="ds-notification__text">設定を保存しました。</p></div></div>
+            <div class="ds-notification" data-variant="info" role="status"><span class="ds-notification__icon" aria-hidden="true"></span><div class="ds-notification__body"><p class="ds-notification__label">お知らせ</p><p class="ds-notification__text">反映には数分かかります。</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-console__panel" aria-labelledby="danger-h2-title">
+        <div class="ds-console__panel-body">
+          <div class="ds-console__danger-zone" style="margin-top: 0">
+            <h2 id="danger-h2-title">データをすべて消す</h2>
+            <p>見出しは h2 でも h3 と同じ見た目です。消したデータは元に戻せません。</p>
+            <button class="ds-button" data-variant="outline" data-tone="danger" type="button">すべて消す</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="ds-console__footer"><span>デザイン見本(サンプルデータ)</span><a href="../index.html">デザインシステムへ</a></footer>
+    </main>
+  </div>
+</body>
+</html>

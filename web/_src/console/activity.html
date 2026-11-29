@@ -1,0 +1,23 @@
+<!-- @include console-head title="更新履歴" -->
+<body class="ds-console" data-accent="8">
+  <!-- @include console-topbar -->
+
+  <!-- @include console-sidebar current="activity.html" -->
+
+    <main class="ds-console__main" id="main" tabindex="-1">
+      <nav class="ds-breadcrumb ds-console__breadcrumb" aria-label="現在位置"><ol><li><a href="overview.html">ホームラボ</a></li><li><span>アプリケーション</span></li><li><span aria-current="page">更新履歴</span></li></ol></nav>
+      <div class="ds-console__page-heading">
+        <div><p class="ds-console__eyebrow">APPLICATIONS / ACTIVITY</p><h1 id="page-title">更新履歴</h1><p class="ds-console__lead">デプロイや設定変更の記録を新しい順に表示します。</p></div>
+      </div>
+      <section class="ds-console__panel" id="activity" aria-labelledby="activity-title">
+        <div class="ds-console__section-head"><h2 id="activity-title">更新履歴</h2><span class="ds-console__muted">2026年10月27日 / UTC</span></div>
+        <ol class="ds-console__timeline" id="activity-list">
+          <li><span class="ds-console__timeline-icon" data-status="deploying" aria-hidden="true">↑</span><div><h3>image-worker のデプロイを開始</h3><p>リビジョン 00005 の起動を待っています。</p><time datetime="2026-10-27T10:41:00Z">10:41 UTC</time></div></li>
+          <li><span class="ds-console__timeline-icon" data-status="ready" aria-hidden="true">✓</span><div><h3>web-frontend を更新</h3><p>リビジョン 00012 にトラフィックを切り替えました。</p><time datetime="2026-10-27T10:38:00Z">10:38 UTC</time></div></li>
+          <li><span class="ds-console__timeline-icon" data-status="warning" aria-hidden="true">!</span><div><h3>notification-api の応答に遅延</h3><p>直近のログで外部接続の状態を確認してください。</p><time datetime="2026-10-27T10:36:00Z">10:36 UTC</time></div></li>
+        </ol>
+      </section>
+  <!-- @include console-footer -->
+
+</body>
+</html>

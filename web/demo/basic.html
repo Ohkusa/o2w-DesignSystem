@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基本要素 | Design System デモ</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.dark.css">
+  <link rel="stylesheet" href="../css/ds-base.css">
+  <link rel="stylesheet" href="../css/ds-typography.css">
+  <link rel="stylesheet" href="../css/ds-link.css">
+  <link rel="stylesheet" href="../css/ds-table.css">
+  <link rel="stylesheet" href="../css/ds-breadcrumb.css">
+  <link rel="stylesheet" href="../css/ds-simple-header.css">
+  <link rel="stylesheet" href="demo.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="demo-skip-link" href="#main">本文へスキップ</a>
+  <header class="ds-simple-header">
+    <div class="ds-simple-header__inner">
+      <a class="ds-simple-header__brand" href="index.html"><span class="ds-simple-header__mark" aria-hidden="true">D/S</span>Design System デモ</a>
+      <div class="ds-simple-header__links">
+        <a href="../index.html">デザインシステムへ</a>
+        <div class="demo-theme-toggle">
+          <label for="theme-select">テーマ</label>
+          <select id="theme-select" data-demo-theme-select>
+            <option value="auto">自動</option>
+            <option value="light">ライト</option>
+            <option value="dark">ダーク</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="demo-main">
+    <nav class="ds-breadcrumb" aria-label="現在位置"><ol><li><a href="index.html">デモ</a></li><li><span aria-current="page">基本要素</span></li></ol></nav>
+    <div class="ds-prose">
+      <h1>基本HTML要素</h1>
+      <p>見出し・段落・リンク・画像・表など、素のHTML要素をベースにしたスタイルの見本です。各サンプルには JIS X 8341-3:2016 の達成基準番号を添えたアクセシビリティ解説を付けています。</p>
+    </div>
+
+    <!-- 1. 見出し階層 -->
+    <section class="demo-section" aria-labelledby="heading-heading">
+      <h2 id="heading-heading">見出し階層</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <h2>h2 見出し(大セクション)</h2>
+            <h3>h3 見出し(中セクション)</h3>
+            <h4>h4 見出し(小セクション)</h4>
+            <h5>h5 見出し</h5>
+            <h6>h6 見出し</h6>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)/2.4.6(見出し及びラベル)/2.4.10(セクション見出し)</strong>:
+          見出しは文書構造を表すために使い、<strong>h1→h2→h3…とレベルを飛ばさずに</strong>使用する。
+          <strong>h1 はページに1つだけ</strong>置き、ページタイトル(<code>title</code>要素)と対応させる。
+          この見本に h1 が含まれていないのは、このページの h1 が冒頭の「基本HTML要素」として既に使われているため。
+          文字を大きく・太くしたいだけの装飾目的で見出し要素を使わない(逆に、見た目を変えたくないという理由で本来見出しであるべき箇所を見出し要素にしない、ということも避ける)。
+          中身のない<strong>空見出しは作らない</strong>。スクリーンリーダー利用者は見出し一覧をジャンプして読むため、見出しの階層と文言がページ内容を正しく要約している必要がある。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. 段落・リスト・定義リスト -->
+    <section class="demo-section" aria-labelledby="heading-text">
+      <h2 id="heading-text">段落・リスト・定義リスト</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <p>段落は <code>p</code> 要素で囲みます。行間はゆったり(1.7)取り、長文でも読みやすくしています。段落の区切りは改行(<code>br</code>)の連打ではなく <code>p</code> 要素そのもので表現します。</p>
+
+            <h3>箇条書き(順序なし)</h3>
+            <ul>
+              <li>トップレベルの項目 1</li>
+              <li>トップレベルの項目 2
+                <ul>
+                  <li>ネストした項目 2-1</li>
+                  <li>ネストした項目 2-2</li>
+                </ul>
+              </li>
+              <li>トップレベルの項目 3</li>
+            </ul>
+
+            <h3>箇条書き(順序あり)</h3>
+            <ol>
+              <li>申請書を準備する</li>
+              <li>必要事項を入力する</li>
+              <li>内容を確認して送信する</li>
+            </ol>
+
+            <h3>定義リスト</h3>
+            <dl>
+              <dt>アクセシビリティ</dt>
+              <dd>年齢や障害の有無、利用環境にかかわらず、誰もが情報やサービスを利用できること。</dd>
+              <dt>ユーザビリティ</dt>
+              <dd>特定のユーザーが特定の目的を達成する際の、有効さ・効率・満足度の度合い。</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.2(意味のある順序)</strong>:
+          視覚的なレイアウト(CSSでの並び替えなど)にかかわらず、HTML上のマークアップ順序がそのまま読み上げ順序になる。
+          箇条書きには <code>ul</code>/<code>ol</code>、用語と説明の対には <code>dl</code>/<code>dt</code>/<code>dd</code> のように、
+          見た目のインデントだけでなく<strong>意味に対応した要素</strong>を使うことで、スクリーンリーダーが「3項目中の1項目目」のように構造を伝えられる。
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. リンク -->
+    <section class="demo-section" aria-labelledby="heading-link">
+      <h2 id="heading-link">リンク</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <p>
+              <a class="ds-link" href="https://example.com">デザインシステムの利用ガイドラインを確認する</a>
+              (通常のリンク。ホバーで色が変わり、訪問後は色が変わって残ります)
+            </p>
+            <p>
+              <a class="ds-link" href="https://example.com" data-external>デジタル庁のウェブサイト<span class="ds-visually-hidden">(外部サイトを別ウィンドウで開く)</span></a>
+            </p>
+            <p>
+              <a class="ds-link" href="https://www.digital.go.jp/policies/servicedesign/accessibility">ウェブアクセシビリティ導入ガイドブックの掲載ページ</a>
+              のようにリンク先の内容を知らせます。PDFに直接リンクするときは形式とサイズも明示します。
+            </p>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 2.4.4(リンクの目的(コンテキスト内))</strong>:
+          「<strong>こちら</strong>」「<strong>詳細はこちら</strong>」のようなリンク文言だけを並べると、
+          リンク一覧を読み上げた際に行き先がわからなくなる。リンクテキスト単体で遷移先が推測できる文言にする。<br>
+          <strong>達成基準 3.2.5(要求による変化)</strong>: 別ウィンドウで開く・PDFが開く等、通常と異なる挙動をする場合は
+          リンク文言やアイコン+視覚的に隠したテキスト(<code>.ds-visually-hidden</code>)で事前に知らせる。
+          色の違い(通常/hover/visited)だけでなく<strong>下線</strong>を常時表示し、色を判別できないユーザーにもリンクであることを伝えます(達成基準 1.4.1)。
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. 画像と代替テキスト -->
+    <section class="demo-section" aria-labelledby="heading-image">
+      <h2 id="heading-image">画像と代替テキスト</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <figure>
+              <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22120%22%20viewBox%3D%220%200%20200%20120%22%3E%3Crect%20width%3D%22200%22%20height%3D%22120%22%20fill%3D%22%23e8f1fe%22%20stroke%3D%22%230017c1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230017c1%22%3E%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E7%94%BB%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E" alt="申請フォームの入力例。氏名・住所・電話番号の3項目に入力されたスクリーンショット" width="200" height="120">
+              <figcaption>意味のある画像: 内容を説明する alt を付与する</figcaption>
+            </figure>
+
+            <figure>
+              <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22120%22%20viewBox%3D%220%200%20200%20120%22%3E%3Crect%20width%3D%22200%22%20height%3D%22120%22%20fill%3D%22%23e8f1fe%22%20stroke%3D%22%230017c1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230017c1%22%3E%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E7%94%BB%E5%83%8F%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" width="200" height="120">
+              <figcaption>装飾目的の画像: <code>alt=""</code> にしてスクリーンリーダーの読み上げから除外する</figcaption>
+            </figure>
+
+            <figure>
+              <a class="ds-link" href="https://example.com">
+                <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e8f1fe%22%20stroke%3D%22%230017c1%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2237%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20fill%3D%22%230017c1%22%3E%E3%83%AD%E3%82%B4%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Design System トップページへ" width="64" height="64">
+              </a>
+              <figcaption>リンク画像: alt にはリンク先(遷移後の内容)を書く</figcaption>
+            </figure>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.1.1(非テキストコンテンツ)</strong>:
+          画像には代替テキスト(<code>alt</code>)を付ける。<code>alt</code> は目安として80字程度までに簡潔にまとめる。
+          意味のある画像には内容を表す alt を、装飾のみの画像には空の <code>alt=""</code> を、リンクを兼ねる画像には
+          「画像の説明」ではなく「<strong>リンク先が何であるか</strong>」を表す alt を設定する。
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. figure/figcaption・テーブル -->
+    <section class="demo-section" aria-labelledby="heading-table">
+      <h2 id="heading-table">テーブル</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <table class="ds-table">
+            <caption>申請区分ごとの標準処理日数</caption>
+            <thead>
+              <tr>
+                <th scope="col">申請区分</th>
+                <th scope="col">処理日数</th>
+                <th scope="col">手数料</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">住民票の写し</th>
+                <td>即日</td>
+                <td>300円</td>
+              </tr>
+              <tr>
+                <th scope="row">戸籍謄本</th>
+                <td>3営業日</td>
+                <td>450円</td>
+              </tr>
+              <tr>
+                <th scope="row">印鑑登録証明書</th>
+                <td>即日</td>
+                <td>300円</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)</strong>:
+          表には <code>caption</code> で表題を付け、見出しセルには <code>th</code> と <code>scope="col"</code>/<code>scope="row"</code> を指定する。
+          これにより、スクリーンリーダーがセルを読み上げる際に対応する見出し(列・行)を併せて伝えられる。
+          表を色や罫線の見た目だけでレイアウトに使うと、この関係性が伝わらなくなるため避ける。
+        </p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <table class="ds-table" data-variant="striped">
+            <caption>縞模様バリアント(data-variant="striped")</caption>
+            <thead>
+              <tr>
+                <th scope="col">担当窓口</th>
+                <th scope="col">受付時間</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">市民課</th><td>平日 8:30〜17:15</td></tr>
+              <tr><th scope="row">税務課</th><td>平日 8:30〜17:15</td></tr>
+              <tr><th scope="row">福祉課</th><td>平日 8:30〜17:15</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="demo-example__note">
+          1行おきの背景色は視覚的な行トラッキングを助けるための補助であり、情報そのものは <code>th</code>/<code>scope</code> によるマークアップで伝わるようにしています(色のみに依存しない、達成基準1.4.1)。
+        </p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <table class="ds-table" data-variant="bordered">
+            <caption>全罫線バリアント(data-variant="bordered")</caption>
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col">内容</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">受付場所</th><td>本庁舎1階 市民課窓口</td></tr>
+              <tr><th scope="row">持ち物</th><td>本人確認書類、印鑑</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="demo-example__note">セルすべてに罫線を引き、区切りをより明確にするバリアントです。</p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-table-scroll" tabindex="0" role="region" aria-label="年度別実績データ表(横スクロールできます)">
+            <table class="ds-table" data-variant="bordered">
+              <caption>年度別実績データ(列数が多く横スクロールが発生する例)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">年度</th>
+                  <th scope="col">申請件数</th>
+                  <th scope="col">処理件数</th>
+                  <th scope="col">平均処理日数</th>
+                  <th scope="col">オンライン申請率</th>
+                  <th scope="col">窓口申請率</th>
+                  <th scope="col">郵送申請率</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">2023年度</th><td>12,340</td><td>12,290</td><td>2.1日</td><td>38%</td><td>47%</td><td>15%</td></tr>
+                <tr><th scope="row">2024年度</th><td>13,102</td><td>13,050</td><td>1.9日</td><td>45%</td><td>41%</td><td>14%</td></tr>
+                <tr><th scope="row">2025年度</th><td>14,588</td><td>14,520</td><td>1.7日</td><td>52%</td><td>36%</td><td>12%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.4.10(リフロー)/2.1.1(キーボード)</strong>:
+          幅の狭い画面で表が収まりきらない場合、表全体を <code>.ds-table-scroll</code>(<code>overflow-x: auto</code>)で囲んで横スクロール領域にします。
+          <code>tabindex="0"</code> を付与してキーボードでもフォーカス・矢印キー操作でスクロールできるようにし、<code>role="region"</code> と <code>aria-label</code> でスクロール領域であることを伝えます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. 引用・コード・その他インライン要素 -->
+    <section class="demo-section" aria-labelledby="heading-quote-code">
+      <h2 id="heading-quote-code">引用・コード・その他インライン要素</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <blockquote>
+              <p>誰もが公平に情報にアクセスできる社会を実現するため、私たちはウェブアクセシビリティの向上に取り組みます。</p>
+              <p>— <cite>デジタル庁「ウェブアクセシビリティ導入ガイドブック」より</cite></p>
+            </blockquote>
+            <p>短い引用は <q>このように</q> インライン引用として <code>q</code> 要素で囲むこともできます。</p>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)</strong>:
+          長い引用は <code>blockquote</code>、文中の短い引用は <code>q</code>、出典は <code>cite</code> のように、意味に対応した要素を使う。
+          見た目だけを引用風にするために <code>div</code> や字下げで代用すると、スクリーンリーダーには「引用である」ことが伝わらない。
+        </p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <p>設定を保存するには <kbd>Ctrl</kbd> + <kbd>S</kbd> を押してください。</p>
+            <p>コマンドの実行結果は次のように表示されます。</p>
+            <pre tabindex="0"><code>$ npm run build
+&gt; design-system@1.0.0 build
+&gt; node scripts/build-tokens.js
+✔ tokens.css を生成しました</code></pre>
+            <p>変数名は一般に <var>variableName</var> のように表します。実行結果の例: <samp>Build succeeded.</samp></p>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 2.1.1(キーボード)/1.4.10(リフロー)</strong>:
+          横に長いコードブロック(<code>pre</code>)は <code>overflow-x: auto</code> で横スクロールになるため、<code>tabindex="0"</code> を付けてキーボード操作でもスクロールできるようにする。
+          <code>kbd</code>(キー入力)・<code>samp</code>(プログラムの出力)・<code>var</code>(変数)を使い分けることで、視覚的な等幅フォント表現だけでなく意味も伝える。
+        </p>
+      </div>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <table class="ds-table" data-variant="bordered">
+            <caption>その他のインライン要素一覧</caption>
+            <thead>
+              <tr>
+                <th scope="col">要素</th>
+                <th scope="col">用途</th>
+                <th scope="col">見本</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><code>mark</code></th>
+                <td>検索結果の強調など、注目してほしい範囲を示す</td>
+                <td><mark>強調されたテキスト</mark></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>abbr</code></th>
+                <td>略語・頭字語とその正式名称</td>
+                <td><abbr title="Japanese Industrial Standards">JIS</abbr></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>ruby</code></th>
+                <td>漢字などにふりがなを振る</td>
+                <td><ruby>役所<rt>やくしょ</rt></ruby></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>del</code> / <code>ins</code></th>
+                <td>削除された内容と追加された内容の対比</td>
+                <td><del>旧料金 500円</del> <ins>新料金 300円</ins></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>dfn</code></th>
+                <td>用語の定義箇所であることを示す</td>
+                <td><dfn>アクセシビリティ</dfn>とは…</td>
+              </tr>
+              <tr>
+                <th scope="row"><code>time</code></th>
+                <td>日付・時刻を機械可読な形式で示す</td>
+                <td><time datetime="2026-07-31">2026年7月31日</time></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>small</code></th>
+                <td>注釈・免責事項など補足的な文字</td>
+                <td><small>※内容は変更される場合があります</small></td>
+              </tr>
+              <tr>
+                <th scope="row"><code>sub</code> / <code>sup</code></th>
+                <td>下付き文字・上付き文字</td>
+                <td>H<sub>2</sub>O、m<sup>2</sup></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.3.1(情報及び関係性)</strong>:
+          いずれも「見た目を変える」だけでなく「意味を持たせる」ための要素。<code>mark</code> は背景色に加えて文字色は本文色のまま維持し、コントラストを確保しています(達成基準1.4.3)。
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. コントラスト -->
+    <section class="demo-section" aria-labelledby="heading-contrast">
+      <h2 id="heading-contrast">コントラスト</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <p>本文テキスト色(<code>--ds-color-text-body</code>)は背景色(<code>--ds-color-background-primary</code>)に対して、ライト・ダークいずれのテーマでもコントラスト比 4.5:1 以上を確保しています。</p>
+            <p style="font-size: var(--ds-font-size-24); font-weight: var(--ds-font-weight-bold);">大きな文字(18px相当以上の太字、または24px以上)は 3:1 以上を基準に検証しています。</p>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.4.3(コントラスト(最低限))</strong>:
+          通常の文字は背景とのコントラスト比 <strong>4.5:1</strong> 以上、大きな文字(目安: 18pt(24px)以上、または太字14pt(18.66px)以上)は <strong>3:1</strong> 以上が求められる。
+          このデザインシステムの色トークン(<code>tokens.css</code>/<code>tokens.dark.css</code>)は、ライト・ダーク双方のテーマで代表的な組み合わせについて比率を検証済みです(各トークンのコメントに実測値を記載しているものがあります)。
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. ページの基本 -->
+    <section class="demo-section" aria-labelledby="heading-page-basics">
+      <h2 id="heading-page-basics">ページの基本</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <pre tabindex="0"><code>&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;基本要素 | Design System デモ&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 3.1.1(ページの言語)</strong>: <code>html</code> 要素に <code>lang="ja"</code> を指定し、スクリーンリーダーが日本語として正しく読み上げられるようにする。<br>
+          <strong>達成基準 2.4.2(ページタイトル)</strong>: <code>title</code> は「<strong>ページ名 | サイト名</strong>」のように、そのページ固有の内容がわかる順序・文言にする(サイト名だけ、全ページ同じタイトル、は避ける)。<br>
+          文字コードは <code>&lt;meta charset="utf-8"&gt;</code> で UTF-8 を明示し、文字化けを防ぐ。
+        </p>
+      </div>
+    </section>
+
+    <!-- 9. 文字サイズ変更 -->
+    <section class="demo-section" aria-labelledby="heading-zoom">
+      <h2 id="heading-zoom">文字サイズ変更</h2>
+
+      <div class="demo-example">
+        <div class="demo-example__canvas">
+          <div class="ds-prose">
+            <p>このページの <code>viewport</code> は <code>width=device-width, initial-scale=1</code> のみを指定しており、<code>user-scalable=no</code> や <code>maximum-scale</code> による拡大禁止は行っていません。ブラウザの拡大表示(Ctrl と + など)を試して、200%まで拡大してもレイアウトが崩れず読めることを確認してください。</p>
+          </div>
+        </div>
+        <p class="demo-example__note">
+          <strong>達成基準 1.4.4(テキストのサイズ変更)</strong>:
+          テキストは支援技術なしで200%まで拡大しても、内容やコンテンツを失うことなく利用できる必要がある。
+          そのため <code>user-scalable=no</code> や <code>maximum-scale=1</code> のようにピンチズーム・拡大操作自体を禁止する指定は行わない。
+          寸法にはできるだけ <code>px</code> ではなく <code>rem</code> を使い、ブラウザの文字サイズ設定にも追従できるようにしている。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <p>Design System デモページ</p>
+  </footer>
+</body>
+</html>

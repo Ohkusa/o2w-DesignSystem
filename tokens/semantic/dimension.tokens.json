@@ -1,0 +1,45 @@
+{
+  "dimension": {
+    "control": {
+      "height-md": {
+        "$type": "dimension",
+        "$value": "{dimension.space.12}",
+        "$description": "コントロール(ボタン・入力欄等)の標準高さ(48px)"
+      },
+      "padding-x": {
+        "$type": "dimension",
+        "$value": "{dimension.space.4}",
+        "$description": "コントロールの左右パディング(16px)"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{dimension.radius.8}",
+        "$description": "コントロールの角丸(8px)"
+      }
+    },
+    "focus": {
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "{dimension.border-width.2}",
+        "$description": "フォーカスリングの太さ(2px)"
+      },
+      "ring-offset": {
+        "$type": "dimension",
+        "$value": { "value": 2, "unit": "px" },
+        "$description": "フォーカスリングと要素本体の間隔(2px)"
+      }
+    },
+    "target-size": {
+      "min": {
+        "$type": "dimension",
+        "$value": { "value": 44, "unit": "px" },
+        "$description": "操作できる要素のターゲットサイズの下限(44×44px)。余白を詰めてもこれを下回らない"
+      }
+    },
+    "accent-band": {
+      "$type": "dimension",
+      "$value": { "value": 6, "unit": "px" },
+      "$description": "ページの色(accent)を示す本文上端の帯の高さ"
+    }
+  }
+}

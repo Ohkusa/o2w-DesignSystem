@@ -1,0 +1,104 @@
+/**
+ * ds-card.css
+ * -----------------------------------------------------------------------
+ * Card(見出し+本文+リンク)コンポーネント。
+ * 使用方法(カード全体をクリック可能にする推奨パターン):
+ *   <article class="ds-card">
+ *     <h3 class="ds-card__title">
+ *       <a class="ds-card__link" href="/news/123">制度改正のお知らせ(2026年8月施行分)</a>
+ *     </h3>
+ *     <p class="ds-card__text">概要の説明文…</p>
+ *   </article>
+ *
+ * 「カード全体をクリック可能にする」パターンの実装方針:
+ * - 見出し(h3)の中にリンクを1つだけ置き、そのリンクの ::after 疑似要素を
+ *   position:absolute; inset:0 でカード全体に重ねることでクリック領域を拡大する
+ *   (JS不要。ホバー時に矢印カーソルがカード全域で出る)。
+ * - リンクのテキスト自体が「どこへ行くか」を具体的に説明していること
+ *   (「詳細を見る」等の指示語だけの文言にしない。達成基準2.4.4 リンクの目的
+ *   (コンテキスト内))。
+ * - カード内に見出しリンクとは別の副リンクを置く場合は、position:relative と
+ *   z-index を与えて ::after の上に来るようにし、そちらも別途クリックできる
+ *   ようにする(.ds-card__secondary-link を参照)。
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-card {
+  position: relative; /* ::after の position:absolute の基準にする */
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+  border-radius: var(--ds-dimension-control-radius);
+  padding: var(--ds-dimension-space-4);
+  background: var(--ds-color-background-primary);
+  box-shadow: var(--ds-elevation-1);
+}
+
+.ds-card__title {
+  margin: 0 0 var(--ds-dimension-space-2);
+  font-size: var(--ds-font-size-18);
+  line-height: var(--ds-font-line-height-tight);
+}
+
+.ds-card__link {
+  color: var(--ds-color-text-body);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-color: var(--ds-color-border-default);
+}
+
+@media (hover: hover) {
+  .ds-card:has(.ds-card__link:hover) {
+    border-color: var(--ds-color-border-default);
+  }
+  .ds-card__link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* クリック領域をカード全体に拡張する透明レイヤー */
+.ds-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.ds-card__link:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-card__text {
+  margin: 0;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-font-line-height-normal);
+}
+
+.ds-card__text:not(:last-child) {
+  margin-block-end: var(--ds-dimension-space-3);
+}
+
+/* 見出しリンクの ::after より手前に出し、独立してクリックできるようにする副リンク */
+.ds-card__secondary-link {
+  position: relative;
+  z-index: 1;
+  /* スマホでも押しやすいよう、44px の高さを当たり判定として取る */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-dimension-target-size-min, 2.75rem);
+  color: var(--ds-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) {
+  .ds-card__secondary-link:hover {
+    color: var(--ds-color-text-link-hover);
+  }
+}
+
+.ds-card__secondary-link:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}

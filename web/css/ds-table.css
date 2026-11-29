@@ -1,0 +1,126 @@
+/**
+ * ds-table.css
+ * -----------------------------------------------------------------------
+ * Table コンポーネント。
+ * 使用方法:
+ *   <div class="ds-table-scroll" tabindex="0">
+ *     <table class="ds-table" data-variant="striped|bordered">
+ *       <caption>表のタイトル</caption>
+ *       <thead><tr><th scope="col">…</th></tr></thead>
+ *       <tbody><tr><th scope="row">…</th><td>…</td></tr></tbody>
+ *     </table>
+ *   </div>
+ * data-variant は未指定・"striped"(縞模様)・"bordered"(全罫線)から選択する。
+ *
+ * 行とセルの状態:
+ *   <tr aria-current="true">     いま詳細を表示している行(ふつうの表)。role="grid" の表では aria-selected="true"
+ *   <tr data-muted>               淡い行(読み取り専用・停止中など)。理由は行の中の文字でも書く
+ *   <td class="ds-table__num">    数字を右にそろえるセル(列見出しの th にも付ける)
+ *   <div class="ds-table__inline-form">  セルの中に選択肢と更新ボタンを並べる
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-16);
+}
+
+.ds-table caption {
+  margin-block-end: var(--ds-dimension-space-2);
+  font-weight: var(--ds-font-weight-bold);
+  text-align: start;
+}
+
+.ds-table th,
+.ds-table td {
+  padding: 0.75rem 1rem; /* 12px 16px */
+  border-block-end: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+  text-align: start;
+  vertical-align: top;
+}
+
+.ds-table thead th {
+  background: var(--ds-color-background-secondary);
+  border-block-end: var(--ds-dimension-border-width-2) solid var(--ds-color-border-default);
+  font-weight: var(--ds-font-weight-bold);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------
+ * striped: 1行おきに背景色を付ける縞模様
+ * ------------------------------------------------------------------- */
+.ds-table[data-variant="striped"] tbody tr:nth-child(even) {
+  background: var(--ds-color-background-secondary);
+}
+
+/* ---------------------------------------------------------------------
+ * bordered: セルすべてに罫線を引く
+ * ------------------------------------------------------------------- */
+.ds-table[data-variant="bordered"] th,
+.ds-table[data-variant="bordered"] td {
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+}
+
+.ds-table[data-variant="bordered"] thead th {
+  border-block-end: var(--ds-dimension-border-width-2) solid var(--ds-color-border-default);
+}
+
+/* ---------------------------------------------------------------------
+ * 横スクロールラッパー
+ * 列数が多い表を幅の狭い画面でも扱えるようにする。tabindex="0" を
+ * 前提とし、キーボードでもフォーカス・矢印キー等でスクロールできる
+ * ------------------------------------------------------------------- */
+.ds-table-scroll {
+  overflow-x: auto;
+}
+
+.ds-table-scroll:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* ---------------------------------------------------------------------
+ * 行の状態(:nth-child(n) は striped の縞より優先させるため)
+ * 選んだ行: 背景に加えて左端の太い線でも示す(色の差だけに頼らない)。
+ * aria-selected は role="grid" / "treegrid" の行でだけ正しい。ふつうの表では aria-current="true" を使う。
+ * ------------------------------------------------------------------- */
+.ds-table tbody tr:is([aria-selected="true"], [aria-current="true"]):nth-child(n) {
+  background: var(--ds-color-action-subtle-hover);
+}
+
+.ds-table tbody tr:is([aria-selected="true"], [aria-current="true"]) > :first-child {
+  box-shadow: inset var(--ds-dimension-space-1) 0 0 var(--ds-color-action-primary);
+}
+
+/* 淡い行: 文字を補足の色にする(opacity は使わない。コントラストを保つため) */
+.ds-table tbody tr[data-muted] {
+  color: var(--ds-color-text-secondary);
+}
+
+/* 数字を右にそろえるセル。桁がそろうよう等幅の数字にする */
+.ds-table :is(th, td).ds-table__num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* セルの中のフォーム(選択肢と更新ボタンを横に並べる。狭ければ折り返す) */
+.ds-table__inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-dimension-space-2);
+  margin: 0;
+}
+
+.ds-table__inline-form > * {
+  min-width: 0;
+}
+
+@media (forced-colors: active) {
+  .ds-table tbody tr:is([aria-selected="true"], [aria-current="true"]) > :first-child {
+    border-inline-start: var(--ds-dimension-space-1) solid Highlight;
+  }
+}

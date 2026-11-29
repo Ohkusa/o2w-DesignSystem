@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- デザインシステムのショーケース WPF アプリ。 -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- ライブラリと同じ TFM に揃える。 -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>DesignSystem.Wpf.Gallery</RootNamespace>
+    <AssemblyName>DesignSystem.Wpf.Gallery</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DesignSystem.Wpf\DesignSystem.Wpf.csproj"/>
+  </ItemGroup>
+
+</Project>

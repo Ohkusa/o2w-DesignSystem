@@ -1,0 +1,95 @@
+{
+  "dimension": {
+    "space": {
+      "0": {
+        "$type": "dimension",
+        "$value": { "value": 0, "unit": "px" },
+        "$description": "余白なし"
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": { "value": 4, "unit": "px" },
+        "$description": "4pxグリッド 1単位"
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": { "value": 8, "unit": "px" },
+        "$description": "4pxグリッド 2単位"
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "4pxグリッド 3単位"
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": { "value": 16, "unit": "px" },
+        "$description": "4pxグリッド 4単位"
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": { "value": 24, "unit": "px" },
+        "$description": "4pxグリッド 6単位"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": { "value": 32, "unit": "px" },
+        "$description": "4pxグリッド 8単位"
+      },
+      "10": {
+        "$type": "dimension",
+        "$value": { "value": 40, "unit": "px" },
+        "$description": "4pxグリッド 10単位"
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": { "value": 48, "unit": "px" },
+        "$description": "4pxグリッド 12単位"
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": { "value": 64, "unit": "px" },
+        "$description": "4pxグリッド 16単位"
+      }
+    },
+    "radius": {
+      "4": {
+        "$type": "dimension",
+        "$value": { "value": 4, "unit": "px" },
+        "$description": "角丸 小"
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": { "value": 8, "unit": "px" },
+        "$description": "角丸 中"
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": { "value": 12, "unit": "px" },
+        "$description": "角丸 大"
+      },
+      "full": {
+        "$type": "dimension",
+        "$value": { "value": 9999, "unit": "px" },
+        "$description": "完全な角丸(ピル形状)"
+      }
+    },
+    "border-width": {
+      "1": {
+        "$type": "dimension",
+        "$value": { "value": 1, "unit": "px" },
+        "$description": "枠線幅 細"
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": { "value": 2, "unit": "px" },
+        "$description": "枠線幅 中"
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": { "value": 3, "unit": "px" },
+        "$description": "枠線幅 太"
+      }
+    }
+  }
+}

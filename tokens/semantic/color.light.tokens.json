@@ -1,0 +1,296 @@
+{
+  "color": {
+    "background": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.primitive.white}",
+        "$description": "背景色 基本(ライトテーマ)"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.50}",
+        "$description": "背景色 セカンダリ(セクション区切り等、ライトテーマ)"
+      }
+    },
+    "text": {
+      "body": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.900}",
+        "$description": "本文テキスト色(ライトテーマ)"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.700}",
+        "$description": "補足テキスト色(ライトテーマ)"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.400}",
+        "$description": "非活性テキスト色(ライトテーマ)"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.1000}",
+        "$description": "リンクテキスト色(ライトテーマ)"
+      },
+      "link-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.1100}",
+        "$description": "リンクテキスト ホバー時(ライトテーマ)"
+      },
+      "link-visited": {
+        "$type": "color",
+        "$value": "{color.primitive.purple.900}",
+        "$description": "訪問済みリンクテキスト色(ライトテーマ)"
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": "{color.primitive.white}",
+        "$description": "塗りつぶし背景上のテキスト色(ライトテーマ)"
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.900}",
+        "$description": "プライマリアクションの背景色(ライトテーマ)"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.1000}",
+        "$description": "プライマリアクション ホバー時(ライトテーマ)"
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.1100}",
+        "$description": "プライマリアクション 押下時(ライトテーマ)"
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{color.primitive.white}",
+        "$description": "プライマリアクション上のテキスト・アイコン色(ライトテーマ)"
+      },
+      "subtle-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.50}",
+        "$description": "枠線・テキストのみのボタン等における控えめなホバー背景色(ライトテーマ)"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.600}",
+        "$description": "枠線 基本(ライトテーマ)"
+      },
+      "focused": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.900}",
+        "$description": "枠線 フォーカス時(ライトテーマ)"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.300}",
+        "$description": "枠線 非活性(ライトテーマ)"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.200}",
+        "$description": "区切り線(ライトテーマ)"
+      }
+    },
+    "status": {
+      "error": {
+        "$type": "color",
+        "$value": "{color.primitive.red.800}",
+        "$description": "エラー状態(ライトテーマ)"
+      },
+      "error-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.red.900}",
+        "$description": "エラー状態 ホバー時(ライトテーマ)"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.primitive.green.600}",
+        "$description": "成功状態(ライトテーマ)"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.700}",
+        "$description": "警告状態(ライトテーマ)"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.900}",
+        "$description": "情報通知(ライトテーマ)"
+      },
+      "error-bg": {
+        "$type": "color",
+        "$value": "{color.primitive.red.50}",
+        "$description": "エラー通知の背景色(ライトテーマ)"
+      },
+      "success-bg": {
+        "$type": "color",
+        "$value": "{color.primitive.green.50}",
+        "$description": "成功通知の背景色(ライトテーマ)"
+      },
+      "warning-bg": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.50}",
+        "$description": "警告通知の背景色(ライトテーマ)"
+      },
+      "info-bg": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.50}",
+        "$description": "情報通知の背景色(ライトテーマ)"
+      }
+    },
+    "highlight": {
+      "mark": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.200}",
+        "$description": "mark要素等のハイライト背景色(ライトテーマ)"
+      }
+    },
+    "accent": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.900}",
+        "$description": "セクション識別用アクセント1(ホーム等)。白文字とのコントラスト比 約11.1:1(ライトテーマ)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.primitive.green.900}",
+        "$description": "セクション識別用アクセント2(お知らせ等)。白文字とのコントラスト比 約8.3:1(ライトテーマ)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.primitive.purple.900}",
+        "$description": "セクション識別用アクセント3(研究成果等)。白文字とのコントラスト比 約10.5:1(ライトテーマ)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.primitive.red.1000}",
+        "$description": "セクション識別用アクセント4(採用情報等)。白文字とのコントラスト比 約7.8:1(ライトテーマ)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.1000}",
+        "$description": "セクション識別用アクセント5(リンク集等)。白文字とのコントラスト比 約5.7:1(ライトテーマ)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.primitive.light-blue.1000}",
+        "$description": "セクション識別用アクセント6(ライトブルー)。白文字(on-accent)と4.5:1以上(ライトテーマ)"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.primitive.cyan.1000}",
+        "$description": "セクション識別用アクセント7(シアン)。白文字(on-accent)と4.5:1以上(ライトテーマ)"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.primitive.orange.1000}",
+        "$description": "セクション識別用アクセント8(オレンジ)。白文字(on-accent)と4.5:1以上(ライトテーマ)"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{color.primitive.magenta.900}",
+        "$description": "セクション識別用アクセント9(マゼンタ)。白文字(on-accent)と4.5:1以上(ライトテーマ)"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{color.primitive.lime.1000}",
+        "$description": "セクション識別用アクセント10(ライム)。白文字(on-accent)と4.5:1以上(ライトテーマ)"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.primitive.white}",
+        "$description": "アクセント背景上の文字・アイコン色。全アクセント色に対して4.5:1以上を確保(ライトテーマ)"
+      }
+    },
+    "chart": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.900}",
+        "$description": "グラフの系列1(青。accent.1 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ライトテーマ)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.primitive.red.1000}",
+        "$description": "グラフの系列2(赤。accent.4 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ライトテーマ)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.primitive.light-blue.1000}",
+        "$description": "グラフの系列3(ライトブルー。accent.6 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ライトテーマ)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.1000}",
+        "$description": "グラフの系列4(黄土。accent.5 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ライトテーマ)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.primitive.cyan.1000}",
+        "$description": "グラフの系列5(シアン。accent.7 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ライトテーマ)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.primitive.orange.1000}",
+        "$description": "グラフの系列6(オレンジ。accent.8 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ライトテーマ)"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.primitive.purple.900}",
+        "$description": "グラフの系列7(紫。accent.3 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ライトテーマ)"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.primitive.green.900}",
+        "$description": "グラフの系列8(緑。accent.2 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ライトテーマ)"
+      }
+    },
+    "sidebar": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.900}",
+        "$description": "サイドバーナビの背景色。ライト/ダーク共通の暗色シェル(ライトテーマ)"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.100}",
+        "$description": "サイドバーナビの文字色。背景とのコントラスト比 約14:1(ライトテーマ)"
+      },
+      "text-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.white}",
+        "$description": "サイドバーナビ ホバー時の文字色(ライトテーマ)"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.700}",
+        "$description": "サイドバーナビの項目の区切り線(ライトテーマ)"
+      },
+      "hover-background": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.800}",
+        "$description": "サイドバーナビ ホバー時の背景色。sidebar.text と 4.5:1 以上(ライトテーマ)"
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$type": "color",
+        "$value": "#00000080",
+        "$description": "ダイアログ・ドロワーの背後を覆う半透明の黒(50%)(ライトテーマ)"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.700}",
+        "$description": "フォーカスリング色(ライトテーマ)"
+      }
+    }
+  }
+}

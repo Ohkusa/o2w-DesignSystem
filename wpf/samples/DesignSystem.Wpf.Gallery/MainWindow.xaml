@@ -1,0 +1,155 @@
+<Window x:Class="DesignSystem.Wpf.Gallery.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DesignSystem.Wpf.Gallery"
+        Title="Design System ギャラリー"
+        Width="900" Height="760"
+        Background="{DynamicResource DsColorBackgroundPrimaryBrush}"
+        FontFamily="{StaticResource DsFontFamilySans}">
+
+  <Window.DataContext>
+    <local:GalleryViewModel/>
+  </Window.DataContext>
+
+  <Window.Resources>
+    <!-- ギャラリー内の見出し・補助テキスト用ローカルスタイル(色はテーマ追従) -->
+    <Style x:Key="Gallery.H1" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="{StaticResource DsFontSize32}"/>
+      <Setter Property="FontWeight" Value="{StaticResource DsFontWeightBold}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DsColorTextBodyBrush}"/>
+    </Style>
+    <Style x:Key="Gallery.H2" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="{StaticResource DsFontSize24}"/>
+      <Setter Property="FontWeight" Value="{StaticResource DsFontWeightBold}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DsColorTextBodyBrush}"/>
+      <Setter Property="Margin" Value="0,32,0,8"/>
+    </Style>
+    <Style x:Key="Gallery.H3" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="{StaticResource DsFontSize18}"/>
+      <Setter Property="FontWeight" Value="{StaticResource DsFontWeightMedium}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DsColorTextBodyBrush}"/>
+      <Setter Property="Margin" Value="0,16,0,8"/>
+    </Style>
+    <Style x:Key="Gallery.StateLabel" TargetType="TextBlock">
+      <Setter Property="Width" Value="150"/>
+      <Setter Property="FontSize" Value="{StaticResource DsFontSize14}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DsColorTextSecondaryBrush}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Gallery.Lead" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="{StaticResource DsFontSize16}"/>
+      <Setter Property="Foreground" Value="{DynamicResource DsColorTextSecondaryBrush}"/>
+      <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid Margin="32">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- ヘッダー: タイトル + テーマ切替 -->
+    <Grid Grid.Row="0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0">
+        <TextBlock Style="{StaticResource Gallery.H1}" Text="Design System コンポーネントギャラリー"/>
+        <TextBlock Style="{StaticResource Gallery.Lead}"
+                   Text="Button / Text Input / Checkbox の各バリアント・状態のショーケースです。"/>
+      </StackPanel>
+      <ToggleButton x:Name="ThemeToggle" Grid.Column="1"
+                    VerticalAlignment="Top" Padding="12,6" MinWidth="140"
+                    Content="ダークモード"
+                    Checked="ThemeToggle_Checked"
+                    Unchecked="ThemeToggle_Unchecked"/>
+    </Grid>
+
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,16,0,0">
+      <StackPanel>
+
+        <!-- ============ Button ============ -->
+        <TextBlock Style="{StaticResource Gallery.H2}" Text="Button"/>
+
+        <!-- solid-fill -->
+        <TextBlock Style="{StaticResource Gallery.H3}" Text="solid-fill"/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <TextBlock Style="{StaticResource Gallery.StateLabel}" Text="通常 / hover / active"/>
+          <Button Style="{StaticResource Ds.Button.SolidFill}" Content="送信する"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <TextBlock Style="{StaticResource Gallery.StateLabel}" Text="disabled"/>
+          <Button Style="{StaticResource Ds.Button.SolidFill}" Content="送信する" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- outline -->
+        <TextBlock Style="{StaticResource Gallery.H3}" Text="outline"/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <TextBlock Style="{StaticResource Gallery.StateLabel}" Text="通常 / hover / active"/>
+          <Button Style="{StaticResource Ds.Button.Outline}" Content="キャンセル"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <TextBlock Style="{StaticResource Gallery.StateLabel}" Text="disabled"/>
+          <Button Style="{StaticResource Ds.Button.Outline}" Content="キャンセル" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- text -->
+        <TextBlock Style="{StaticResource Gallery.H3}" Text="text"/>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <TextBlock Style="{StaticResource Gallery.StateLabel}" Text="通常 / hover / active"/>
+          <Button Style="{StaticResource Ds.Button.Text}" Content="詳細を見る"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+          <TextBlock Style="{StaticResource Gallery.StateLabel}" Text="disabled"/>
+          <Button Style="{StaticResource Ds.Button.Text}" Content="詳細を見る" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- ============ Text Input ============ -->
+        <TextBlock Style="{StaticResource Gallery.H2}" Text="Text Input"/>
+
+        <!-- 通常 -->
+        <StackPanel Width="360" HorizontalAlignment="Left" Margin="0,0,0,16">
+          <TextBlock Style="{StaticResource Ds.Label}" Text="氏名"/>
+          <TextBox Style="{StaticResource Ds.TextInput}" Text="山田 太郎"/>
+          <TextBlock Style="{StaticResource Ds.HelperText}" Text="姓名の間に全角スペースを入れてください。"/>
+        </StackPanel>
+
+        <!-- エラー -->
+        <StackPanel Width="360" HorizontalAlignment="Left" Margin="0,0,0,16">
+          <TextBlock Style="{StaticResource Ds.Label}" Text="メールアドレス"/>
+          <TextBox Style="{StaticResource Ds.TextInput}">
+            <TextBox.Text>
+              <Binding Path="Email" UpdateSourceTrigger="PropertyChanged">
+                <Binding.ValidationRules>
+                  <local:AlwaysErrorRule ValidatesOnTargetUpdated="True"/>
+                </Binding.ValidationRules>
+              </Binding>
+            </TextBox.Text>
+          </TextBox>
+          <TextBlock Style="{StaticResource Ds.ErrorText}" Text="メールアドレスの形式が正しくありません。"/>
+        </StackPanel>
+
+        <!-- disabled -->
+        <StackPanel Width="360" HorizontalAlignment="Left" Margin="0,0,0,16">
+          <TextBlock Style="{StaticResource Ds.Label}" Text="disabled"/>
+          <TextBox Style="{StaticResource Ds.TextInput}" Text="編集できません" IsEnabled="False"/>
+        </StackPanel>
+
+        <!-- ============ Checkbox ============ -->
+        <TextBlock Style="{StaticResource Gallery.H2}" Text="Checkbox"/>
+
+        <CheckBox Style="{StaticResource Ds.Checkbox}" Margin="0,4"
+                  Content="未選択(通常 / hover / focus)"/>
+        <CheckBox Style="{StaticResource Ds.Checkbox}" Margin="0,4" IsChecked="True"
+                  Content="選択済み(通常 / hover / focus)"/>
+        <CheckBox Style="{StaticResource Ds.Checkbox}" Margin="0,4" IsEnabled="False"
+                  Content="disabled(未選択)"/>
+        <CheckBox Style="{StaticResource Ds.Checkbox}" Margin="0,4" IsEnabled="False" IsChecked="True"
+                  Content="disabled(選択済み)"/>
+
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>

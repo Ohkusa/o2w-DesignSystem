@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  DesignSystemResources.xaml
+  デザインシステムの全リソース辞書を 1 つにまとめる公開ラッパー。
+  消費側は UseDesignSystem() 経由(自動)か、App.xaml の MergedDictionaries へ
+  直接この型を追加して利用する。
+  マージ順は重要: トークン(Color/Dimension/Typography)を先に読み込み、
+  その後ブラシ・スタイルが StaticResource でトークンを解決できるようにする。
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Class="DesignSystem.Maui.DesignSystemResources">
+  <ResourceDictionary.MergedDictionaries>
+    <!-- 1. トークン(自動生成。先に読み込む) -->
+    <ResourceDictionary Source="/Resources/Tokens/Tokens.Colors.xaml" />
+    <ResourceDictionary Source="/Resources/Tokens/Tokens.Dimensions.xaml" />
+    <ResourceDictionary Source="/Resources/Tokens/Tokens.Typography.xaml" />
+    <!-- 2. ブラシ(Color トークンを SolidColorBrush 化) -->
+    <ResourceDictionary Source="/Styles/Brushes.xaml" />
+    <!-- 3. スタイル -->
+    <ResourceDictionary Source="/Styles/Typography.xaml" />
+    <ResourceDictionary Source="/Styles/Button.xaml" />
+    <ResourceDictionary Source="/Styles/TextInput.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

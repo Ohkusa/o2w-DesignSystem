@@ -1,0 +1,13 @@
+<Application x:Class="DesignSystem.Wpf.Gallery.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <!-- 初期テーマはライト。ThemeManager.Apply(DsTheme.Dark) で差し替える。 -->
+        <ResourceDictionary Source="pack://application:,,,/DesignSystem.Wpf;component/Themes/Light.xaml"/>
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>

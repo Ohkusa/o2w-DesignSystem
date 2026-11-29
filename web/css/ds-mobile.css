@@ -1,0 +1,119 @@
+/**
+ * ds-mobile.css — スマートフォン向けの部品(通常のWebサイトとコンソールの両方で使う)。
+ * 共通部品・用途別CSS(ds-site.css / ds-console.css / ds-console-parts.css)の後に読み込む。
+ *
+ * 内容: 表のカード表示、絞り込みの開閉、画面下に残る操作の列、
+ * 横にスクロールする分類のチップ、「上位数件＋もっと見る」、ページの先頭へ戻るリンク
+ *
+ * 狭い画面の切り替え幅は 40rem(640px)。ノッチ等の安全領域を使うには、
+ * <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> を指定する。
+ * その場合、本ファイルが左右(body の余白)と下(画面下に残る操作の列)の安全領域を空ける。
+ * 操作できる要素は 44×44px 以上、文字は 14px 以上(ラベルは 16px 以上)を守る。
+ */
+
+/* ---------- 0. 安全領域 ----------
+ * viewport-fit=cover のとき、横向きのスマホでノッチの下に内容が入らないよう左右を空ける。
+ * 安全領域が無い端末・cover を指定しない場合は env() が 0 になり、何も変わらない。 */
+body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+
+/* ---------- 1. メニュー ----------
+ * スマホ用のメニュー(下のタブバーなど)はない。メニューはどの画面幅でも、Webサイトは ds-site.css、
+ * コンソールは ds-console.css の左メニュー(狭い画面では左上の三本線で開く)だけを使う。 */
+
+/* ---------- 2. 横にスクロールする分類のチップ ----------
+ * <ul class="ds-chips" aria-label="種類"><li><a href="?type=all" aria-current="true">すべて</a></li>…</ul>
+ * 選ばれているものは塗りつぶし(形の違い)と太字で示し、色だけに頼らない。
+ * 絞り込みに使う場合は button と aria-pressed を使う。 */
+.ds-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.ds-chips :is(a, button) {
+  display: inline-flex; align-items: center; gap: .375rem; min-height: var(--ds-dimension-target-size-min); padding: 0 1rem;
+  border: 1px solid var(--ds-color-border-default); border-radius: var(--ds-dimension-radius-full);
+  background: var(--ds-color-background-primary); color: var(--ds-color-text-body);
+  font: inherit; font-size: 1rem; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.ds-chips :is(a, button):hover { background: var(--ds-color-background-secondary); }
+.ds-chips :is(a[aria-current]:not([aria-current="false"]), button[aria-pressed="true"]) {
+  border-color: var(--ds-color-action-primary); background: var(--ds-color-action-primary); color: var(--ds-color-action-on-primary); font-weight: 700;
+}
+.ds-chips :is(a, button):focus-visible { outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: var(--ds-dimension-focus-ring-offset); }
+.ds-chips svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.ds-chips small { color: inherit; font-size: .875rem; font-variant-numeric: tabular-nums; opacity: .85; }
+
+/* ---------- 3. 表のカード表示 ----------
+ * <table class="ds-table" data-mobile="cards"> … <td data-cell="title">名前</td><td data-label="置き場所">棚A</td><td data-cell="actions">…</td>
+ * 狭い画面で 1 行を 1 枚のカードにし、列の見出しは data-label から各値の前に出す。
+ * 表示を表から外すと表としての読み上げが失われるブラウザがあるため、
+ * table・tr・th・td に role(table / row / columnheader / cell)を明示しておく。 */
+
+/* ---------- 4. 狭い画面で畳む領域(絞り込みの「詳しく」など) ----------
+ * <button class="ds-button ds-mobile-toggle" data-variant="outline" type="button" aria-expanded="false" aria-controls="more" hidden>条件</button>
+ * <div class="ds-mobile-collapse" id="more" data-open="false">…</div>
+ * JavaScript が button の hidden を外し、data-open と aria-expanded を切り替える。
+ * JavaScript が無いときは常に開いた状態で表示する。 */
+.ds-mobile-toggle { display: none; }
+.ds-mobile-collapse { display: contents; }
+
+/* ---------- 5. 画面下に残る操作の列(フォームの保存など) ---------- */
+.ds-sticky-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+
+/* ---------- 6. ページの先頭へ ---------- */
+.ds-back-to-top { display: flex; justify-content: center; margin: 2rem 0 1rem; }
+.ds-back-to-top a { display: inline-flex; align-items: center; gap: .375rem; min-height: var(--ds-dimension-target-size-min); padding: 0 1rem; color: var(--ds-color-text-link); text-underline-offset: .2em; }
+
+/* ---------- 7. 一覧の区切り(上位数件＋もっと見る) ----------
+ * <div class="ds-more"><h2>…</h2><a class="ds-link" data-standalone href="…">もっと見る</a></div> */
+.ds-more { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: .75rem; }
+.ds-more > :is(h2, h3) { margin: 0; }
+
+/* ======================= 狭い画面(40rem 以下) ======================= */
+@media (max-width: 40rem) {
+  /* 画面下に残る操作の列がフォーカス中の要素を隠さないよう、スクロールの下端を空ける(WCAG 2.4.11) */
+  :root:has(.ds-sticky-actions) { scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem); }
+
+  /* 2. チップは折り返さず横にスクロールする。 */
+  .ds-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 1rem; margin-inline: -1rem; padding: .125rem 1rem .5rem; }
+  .ds-chips > li { flex: none; scroll-snap-align: start; }
+
+  /* 3. 表をカードにする。 */
+  .ds-table-scroll:has(> .ds-table[data-mobile="cards"]) { overflow: visible; }
+  .ds-table[data-mobile="cards"], .ds-table[data-mobile="cards"] tbody { display: block; width: 100%; }
+  .ds-table[data-mobile="cards"] caption { display: block; }
+  .ds-table[data-mobile="cards"] thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ds-table[data-mobile="cards"] tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; margin: 0 0 .75rem; padding: .75rem 1rem;
+    border: 1px solid var(--ds-color-border-default); border-radius: var(--ds-dimension-radius-8); background: var(--ds-color-background-primary);
+  }
+  .ds-table[data-mobile="cards"] :is(td, th) { display: flex; gap: .5rem; align-items: baseline; min-width: 0; padding: 0; border: 0; background: none; overflow-wrap: anywhere; grid-column: 1; }
+  .ds-table[data-mobile="cards"] [data-label]::before { content: attr(data-label); content: attr(data-label) / ""; flex: none; color: var(--ds-color-text-secondary); font-size: .875rem; font-weight: 400; }
+  .ds-table[data-mobile="cards"] :is(td, th):empty, .ds-table[data-mobile="cards"] [data-empty] { display: none; }
+  .ds-table[data-mobile="cards"] [data-cell="title"] { grid-column: 1 / -1; display: block; font-size: 1.0625rem; font-weight: 700; }
+  .ds-table[data-mobile="cards"] [data-cell="actions"] { grid-column: 2; grid-row: 2 / span 6; align-self: end; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
+  .ds-table[data-mobile="cards"] [data-cell="actions"] .ds-button { min-width: 3rem; justify-content: center; }
+  .ds-table[data-mobile="cards"][data-density="compact"] tr { padding: .5rem .875rem; margin-bottom: .5rem; }
+
+  /* 4. 畳む領域 */
+  .ds-mobile-toggle:not([hidden]) { display: inline-flex; }
+  .ds-mobile-collapse { display: block; flex: 1 1 100%; }
+  .ds-mobile-collapse[data-open="false"] { display: none; }
+
+  /* 5. 画面下に残る操作の列 */
+  .ds-sticky-actions {
+    position: sticky; bottom: env(safe-area-inset-bottom, 0px); z-index: 5;
+    margin-inline: -1rem; padding: .75rem 1rem; border-top: 1px solid var(--ds-color-border-default); background: var(--ds-color-background-primary);
+  }
+  .ds-sticky-actions .ds-button[type="submit"] { flex: 1 1 auto; justify-content: center; }
+
+  /* 狭い画面で見た目だけ隠す(読み上げの名前は残す)。アイコン付きボタンの文字など。 */
+  .ds-visually-hidden-narrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* 狭い画面で表示しない補足(情報が他の場所でもわかるものに限る)。 */
+  .ds-hide-narrow { display: none; }
+}
+
+/* 強制カラーモード: 選択中のチップを枠で示す */
+@media (forced-colors: active) {
+  .ds-chips :is(a[aria-current]:not([aria-current="false"]), button[aria-pressed="true"]) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
+
+@media print {
+  .ds-mobile-toggle, .ds-back-to-top { display: none !important; }
+}

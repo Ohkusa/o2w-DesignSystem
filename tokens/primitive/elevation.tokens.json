@@ -1,0 +1,84 @@
+{
+  "elevation": {
+    "1": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0, 0, 0, 0.1)",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 8, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.3)",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 5, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "エレベーション 1(カード等 低い浮き上がり)"
+    },
+    "2": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0, 0, 0, 0.1)",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 12, "unit": "px" },
+          "spread": { "value": 2, "unit": "px" }
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.3)",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "エレベーション 2(ドロップダウン等)"
+    },
+    "4": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0, 0, 0, 0.1)",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 6, "unit": "px" },
+          "blur": { "value": 20, "unit": "px" },
+          "spread": { "value": 4, "unit": "px" }
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.3)",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "エレベーション 4(ポップオーバー等)"
+    },
+    "8": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0, 0, 0, 0.1)",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 14, "unit": "px" },
+          "blur": { "value": 40, "unit": "px" },
+          "spread": { "value": 7, "unit": "px" }
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.3)",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 3, "unit": "px" },
+          "blur": { "value": 16, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "エレベーション 8(モーダル・ダイアログ等 最も高い浮き上がり)"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="通常のWebサイトと管理コンソール。共通のデザイン原則を、用途に合った画面で確認できます。">
+  <title>Webの設計パターン | Design System</title>
+  <link rel="stylesheet" href="tokens/tokens.css">
+  <link rel="stylesheet" href="tokens/tokens.dark.css">
+  <link rel="stylesheet" href="css/ds-base.css">
+  <link rel="stylesheet" href="css/ds-button.css">
+  <link rel="stylesheet" href="css/ds-layout.css">
+  <link rel="stylesheet" href="css/ds-simple-header.css">
+  <link rel="stylesheet" href="css/ds-pattern-index.css">
+</head>
+<body class="patterns">
+  <a class="ds-skip-link" href="#main">本文へスキップ</a>
+  <header class="ds-simple-header">
+    <div class="ds-simple-header__inner">
+      <a class="ds-simple-header__brand" href="index.html" aria-current="page"><span class="ds-simple-header__mark" aria-hidden="true">D/S</span>Design System</a>
+      <div class="ds-simple-header__links"><a href="demo/index.html">コンポーネントを見る <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="patterns-intro">
+      <p class="patterns-eyebrow">WEB DESIGN PATTERNS · 2026.10</p>
+      <h1>同じ基礎から、<br>目的に合う画面へ。</h1>
+      <p class="patterns-lead">伝えるWebサイト。操作するコンソール。<br>色・文字・部品を揃え、情報の並べ方と余白を使い分けます。</p>
+    </div>
+    <div class="patterns-examples">
+      <article class="patterns-example">
+        <div class="patterns-preview patterns-preview--site" aria-hidden="true">
+          <div class="patterns-mini-console"><div class="patterns-mini-nav"><b>ホーム</b><br>研究所<br>研究成果<br>お知らせ</div><div class="patterns-mini-site"><small>RESEARCH &amp; TECHNOLOGY</small><strong>問いを深め、<br>未来につなぐ。</strong><span class="patterns-mini-action">研究を知る →</span></div></div>
+        </div>
+        <div class="patterns-example-body">
+          <p class="patterns-eyebrow">01 / WEBSITE</p>
+          <h2>伝える・読む</h2>
+          <p>左の縦メニューとゆとりのある本文。組織紹介からお知らせ、問い合わせまで、読み進められる構成に。</p>
+          <a class="ds-button" data-variant="solid-fill" href="templates/index.html">Webサイトを開く <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="patterns-example">
+        <div class="patterns-preview patterns-preview--console" aria-hidden="true">
+          <div class="patterns-mini-header"><b>サンプル</b><span>Console　 /　 サンプル環境</span></div>
+          <div class="patterns-mini-console"><div class="patterns-mini-nav">概要<br><b>サービス</b><br>リソース<br>更新履歴</div><div class="patterns-mini-work"><strong>サービス</strong><div class="patterns-mini-metrics"><span>全サービス<br><b>6</b></span><span>稼働中<br><b>4</b></span><span>要確認<br><b>1</b></span></div><div class="patterns-mini-row">web-frontend <span>● 稼働中</span></div><div class="patterns-mini-row">api-server <span>● 稼働中</span></div><div class="patterns-mini-row">worker <span>△ 要確認</span></div></div></div>
+        </div>
+        <div class="patterns-example-body">
+          <p class="patterns-eyebrow">02 / CONSOLE</p>
+          <h2>把握する・操作する</h2>
+          <p>左ナビゲーションと一覧中心の画面。対象・状態・次の操作を近づけ、日々の運用を見通しよく。</p>
+          <a class="ds-button" data-variant="solid-fill" href="console/index.html">コンソールを開く <span aria-hidden="true">↗</span></a>
+          <p><a href="console/parts.html">追加部品の見本(ログイン・アカウント・検索・指標カード等)</a></p>
+          <p><a href="console/mobile.html">スマホ向け部品の見本(チップ・表のカード表示・絞り込みの開閉等)</a></p>
+        </div>
+      </article>
+    </div>
+    <section class="patterns-skeletons" aria-labelledby="skeletons-title">
+      <p class="patterns-eyebrow">PAGE SKELETONS</p>
+      <h2 id="skeletons-title">ページの骨組みは3つだけ</h2>
+      <p>メニューとページの骨組みは、次の3つから1つを選びます。1つの製品の画面は、すべて同じ骨組みにそろえます(ログイン・初期設定の画面を除く)。ほかの形のメニュー(横一列・下のタブ・畳める帯など)は作りません。</p>
+      <ol>
+        <li><strong>A. Webサイト</strong> — 左の縦メニュー。狭い画面では左上の三本線で開く。<a href="templates/index.html">見本</a></li>
+        <li><strong>B. 管理コンソール</strong> — 上部バーと左メニュー。狭い画面では左上の三本線で開く。<a href="console/index.html">見本</a></li>
+        <li><strong>C. 簡易ヘッダー</strong> — メニューのない1ページの入口・資料。ロゴとリンク1〜2個だけ。このページが見本。</li>
+      </ol>
+    </section>
+    <section class="patterns-principles" aria-labelledby="principles-title">
+      <div><p class="patterns-eyebrow">SHARED FOUNDATION</p><h2 id="principles-title">揃えるもの。<br>使い分けるもの。</h2></div>
+      <dl><div><dt>視覚の一貫性</dt><dd>同じ色トークン、書体、8pxの角丸。主要ボタンと入力は48pxを標準に。</dd></div><div><dt>用途に合う密度</dt><dd>Webは文章と余白、コンソールは表と状態を中心に。小さいボタンで密度を稼がない。</dd></div><div><dt>操作の確かさ</dt><dd>黄色のフォーカス、文字でもわかる状態、狭い画面での読みやすさを共通に。</dd></div></dl>
+    </section>
+    <aside class="patterns-note">掲載内容・数値はデザイン確認用のサンプルです。コンソールは実環境に接続しません。上の縮小図は構成のイメージです。</aside>
+  </main>
+  <footer class="patterns-footer"><span>Design System / Web patterns</span><nav aria-label="設計資料"><a href="../docs/local-design-system.md">ローカルデザインシステム</a><a href="../docs/web-patterns.md">設計規約</a><a href="../docs/accessibility.md">アクセシビリティ方針</a><a href="preview/index.html">トークン一覧</a></nav></footer>
+</body>
+</html>

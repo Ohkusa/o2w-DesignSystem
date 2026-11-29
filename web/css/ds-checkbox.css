@@ -1,0 +1,103 @@
+/**
+ * ds-checkbox.css
+ * -----------------------------------------------------------------------
+ * Checkbox コンポーネント。
+ * 使用方法:
+ *   <label class="ds-checkbox-label">
+ *     <input type="checkbox" class="ds-checkbox" data-size="md" />
+ *     ラベルテキスト
+ *   </label>
+ * appearance: none で既定の見た目を消し、チェックマークは疑似要素(::after)で
+ * 自前描画する(border を2辺だけ表示して45度回転させるチェックマーク表現)。
+ * data-size は現時点では "md" のみサポート。
+ */
+
+.ds-checkbox {
+  /* 既定の見た目を消し、自前描画に切り替える */
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  width: 1.5rem; /* 24px */
+  height: 1.5rem; /* 24px */
+  border: var(--ds-dimension-border-width-2) solid var(--ds-color-border-default);
+  border-radius: var(--ds-dimension-radius-4); /* 0.25rem(4px) */
+  background-color: var(--ds-color-background-primary);
+
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* チェックマーク本体(border 2辺 + 回転による「レ」字表現)。
+   既定では opacity: 0 で非表示にしておき、:checked で表示する */
+.ds-checkbox::after {
+  content: "";
+  width: 0.75rem;
+  height: 0.375rem;
+  border-left: var(--ds-dimension-border-width-2) solid var(--ds-color-action-on-primary);
+  border-bottom: var(--ds-dimension-border-width-2) solid var(--ds-color-action-on-primary);
+  transform: rotate(-45deg) translateY(-0.0625rem);
+  opacity: 0;
+}
+
+.ds-checkbox:checked {
+  background-color: var(--ds-color-action-primary);
+  border-color: var(--ds-color-action-primary);
+}
+
+.ds-checkbox:checked::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .ds-checkbox:not(:disabled):hover {
+    border-color: var(--ds-color-action-primary);
+  }
+
+  .ds-checkbox:checked:not(:disabled):hover {
+    background-color: var(--ds-color-action-primary-hover);
+    border-color: var(--ds-color-action-primary-hover);
+  }
+}
+
+.ds-checkbox:checked:not(:disabled):active {
+  background-color: var(--ds-color-action-primary-active);
+  border-color: var(--ds-color-action-primary-active);
+}
+
+.ds-checkbox:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-checkbox:disabled {
+  background-color: var(--ds-color-background-secondary);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+}
+
+.ds-checkbox:disabled::after {
+  border-color: var(--ds-color-text-disabled);
+}
+
+/* ラベルとチェックボックスの横並び配置 */
+.ds-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-dimension-space-2); /* 0.5rem */
+  min-height: var(--ds-dimension-target-size-min, 2.75rem); /* 押せる大きさ 44px(ラベル全体が押せる範囲) */
+  cursor: pointer;
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-16);
+}
+
+/* disabled のチェックボックスを含むラベルの見た目(対応ブラウザのみ。
+   非対応環境でも構造上崩れることはない) */
+.ds-checkbox-label:has(.ds-checkbox:disabled) {
+  cursor: not-allowed;
+  color: var(--ds-color-text-disabled);
+}

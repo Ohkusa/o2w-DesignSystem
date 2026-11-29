@@ -1,0 +1,7 @@
+node_modules/
+bin/
+obj/
+.vs/
+
+# The Digital Agency distributes its official guide separately.
+/*_introduction_to_web_accessibility.pdf

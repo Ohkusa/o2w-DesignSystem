@@ -1,0 +1,366 @@
+/**
+ * ds-console-parts.css — 管理コンソールの追加部品(ds-console.css の後に読み込む)。
+ *
+ * 複数の管理コンソールで同じ形になっていた部品をまとめたもの
+ * (上部の検索欄、見出しの下の文字ボタン、指標カード、入口のタイル)。
+ *
+ * ローカルデザインシステムとして上書きしても守ること(docs/local-design-system.md):
+ * - 色は semantic トークンだけを使う。primitive は使わない。
+ * - 操作できる要素は 44×44px(--ds-dimension-target-size-min)以上。
+ * - フォーカスの表示は --ds-color-focus-ring の色を変えない。
+ * - リンクは色だけで区別しない(下線を残す)。
+ * - 浮いて重なる要素(メニュー・候補)は、影に加えて 3:1 以上の枠線(border-default)を付ける。
+ * - 強制カラーモードでも境界と状態がわかるようにする(ファイル末尾)。
+ */
+
+/* ---------- 1. 上部バー: 検索欄・アイコンのボタン・アカウント ---------- */
+
+/* 全体の検索欄。input の枠の代わりに外側の枠でフォーカスを示す。 */
+.ds-console__search { position: relative; flex: 1 1 22rem; max-width: 45rem; min-width: 0; }
+.ds-console__search-field {
+  display: flex; align-items: center; gap: .75rem; min-height: var(--ds-dimension-target-size-min); padding: 0 1rem;
+  border: 1px solid var(--ds-color-border-default); border-radius: var(--ds-dimension-radius-8);
+  background: var(--ds-color-background-secondary); color: var(--ds-color-text-secondary);
+}
+.ds-console__search-field:focus-within {
+  background: var(--ds-color-background-primary); box-shadow: var(--ds-elevation-1);
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+.ds-console__search-field svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.ds-console__search-field input {
+  flex: 1; min-width: 0; min-height: calc(var(--ds-dimension-target-size-min) - 2px); padding: 0; border: 0;
+  background: transparent; color: var(--ds-color-text-body); font: inherit; font-size: 1rem;
+}
+.ds-console__search-field input:focus { outline: none; }
+.ds-console__search-results {
+  position: absolute; left: 0; right: 0; top: calc(100% + .25rem); z-index: 20; margin: 0; padding: .5rem 0; list-style: none;
+  border: 1px solid var(--ds-color-border-default); border-radius: var(--ds-dimension-radius-8);
+  background: var(--ds-color-background-primary); box-shadow: var(--ds-elevation-2);
+}
+.ds-console__search-results :is(a, button) {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; width: 100%;
+  min-height: var(--ds-dimension-target-size-min); padding: .625rem 1rem; border: 0; background: transparent;
+  color: var(--ds-color-text-body); font: inherit; text-align: left; cursor: pointer;
+}
+.ds-console__search-results :is(a, button):hover,
+.ds-console__search-results [aria-selected="true"] { background: var(--ds-color-action-subtle-hover); }
+/* 選んでいる候補は、背景の色に加えて左の太い線でも示す(色だけに頼らない) */
+.ds-console__search-results [aria-selected="true"] { box-shadow: inset .25rem 0 0 var(--ds-color-border-focused); }
+.ds-console__search-results small { color: var(--ds-color-text-secondary); font-size: .875rem; white-space: nowrap; }
+
+/* アイコンだけのボタン。aria-label(または視覚的に隠した文字)で名前を付ける。 */
+.ds-console__icon-button {
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--ds-dimension-target-size-min); height: var(--ds-dimension-target-size-min); padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--ds-color-text-secondary); cursor: pointer;
+}
+.ds-console__icon-button:hover { background: var(--ds-color-background-secondary); color: var(--ds-color-text-body); }
+.ds-console__icon-button:is([aria-pressed="true"], [aria-expanded="true"]) { background: var(--ds-color-action-subtle-hover); color: var(--ds-color-text-link); }
+.ds-console__icon-button svg { width: 1.5rem; height: 1.5rem; }
+.ds-console__icon-button:focus-visible { outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: var(--ds-dimension-focus-ring-offset); }
+
+/* ログイン中の利用者。 */
+.ds-console__account { display: flex; align-items: center; gap: .75rem; margin: 0; min-width: 0; }
+.ds-console__account-name { max-width: 16rem; font-size: .875rem; overflow-wrap: anywhere; }
+.ds-console__avatar {
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--ds-dimension-target-size-min); height: var(--ds-dimension-target-size-min); padding: 0;
+  border: 0; border-radius: 50%; background: var(--ds-color-action-primary); color: var(--ds-color-action-on-primary);
+  font: 700 1rem/1 var(--ds-font-family-sans); cursor: pointer;
+}
+.ds-console__avatar:focus-visible { outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: var(--ds-dimension-focus-ring-offset); }
+
+/* 開閉するメニュー。
+ * 起点を .ds-console__menu-anchor で囲む。details/summary でも button+aria-expanded でもよい。 */
+.ds-console__menu-anchor { position: relative; }
+.ds-console__menu-anchor > summary { list-style: none; }
+.ds-console__menu-anchor > summary::-webkit-details-marker { display: none; }
+.ds-console__menu {
+  position: absolute; right: 0; top: calc(100% + .5rem); z-index: 20; width: max-content; min-width: 16rem; max-width: min(22rem, calc(100vw - 2rem));
+  padding: .5rem 0; border: 1px solid var(--ds-color-border-default); border-radius: var(--ds-dimension-radius-8);
+  background: var(--ds-color-background-primary); box-shadow: var(--ds-elevation-2); font-size: 1rem;
+}
+.ds-console__menu-head { display: flex; align-items: center; gap: .75rem; padding: .5rem 1rem .75rem; border-bottom: 1px solid var(--ds-color-border-divider); overflow-wrap: anywhere; }
+.ds-console__menu-head small { display: block; color: var(--ds-color-text-secondary); font-size: .875rem; }
+.ds-console__menu-item {
+  display: flex; align-items: center; gap: .75rem; width: 100%; min-height: var(--ds-dimension-target-size-min); padding: .5rem 1rem;
+  border: 0; background: transparent; color: var(--ds-color-text-body); font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+}
+.ds-console__menu-item:hover { background: var(--ds-color-background-secondary); color: var(--ds-color-text-body); }
+.ds-console__menu-item svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.ds-console__menu-item + .ds-console__menu-item[data-separated] { border-top: 1px solid var(--ds-color-border-divider); }
+
+/* ---------- 2. メニュー ----------
+ * メニューは ds-console.css の左メニュー(console/index.html と同じ形)だけを使う。
+ * 上部バーの横並びナビ(topnav)・丸い選択表示(pill)・畳んだ帯(collapsed)・開閉カテゴリ(nav-group)は廃止した。
+ * 項目のまとまりは <p class="ds-console__nav-label"> の見出しで分ける。 */
+
+/* ---------- 3. ページ見出しの下の操作列 ---------- */
+/* <div class="ds-console__page-actions"><button class="ds-button" data-variant="text">…</button></div> */
+.ds-console__page-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem;
+  margin: -.5rem 0 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--ds-color-border-divider);
+}
+.ds-console__page-actions .ds-button { gap: .5rem; padding-inline: .875rem; }
+.ds-console__page-actions .ds-button svg { width: 1.25rem; height: 1.25rem; flex: none; }
+.ds-console__page-actions .ds-button[data-tone="danger"] { color: var(--ds-color-status-error); }
+.ds-console__page-actions .ds-button[data-tone="danger"]:not(:disabled):hover { background: var(--ds-color-status-error-bg); color: var(--ds-color-status-error-hover); }
+.ds-console__page-actions > [data-push] { margin-left: auto; }
+
+/* ---------- 4. パネルの中身: 余白・操作の列・フォームの段組・項目と値の一覧 ---------- */
+.ds-console__panel-body { padding: 1.5rem; }
+.ds-console__actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+.ds-console__actions:first-child { margin-top: 0; }
+
+.ds-console__form { max-width: 42rem; }
+.ds-console__form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+.ds-console__form-grid > * { min-width: 0; }
+.ds-console__form-wide { grid-column: 1 / -1; }
+:is(.ds-console__form, .ds-console__form-grid) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) { width: 100%; max-width: 100%; min-width: 0; }
+
+/* 項目と値の一覧。
+ * 既定は dt と dd を直接並べる 2 列。data-layout="grid" は <div><dt/><dd/></div> をタイル状に並べる。 */
+.ds-console__meta { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr); gap: .5rem 1.5rem; margin: 0; }
+.ds-console__meta dt { color: var(--ds-color-text-secondary); font-size: .875rem; }
+.ds-console__meta dd { margin: 0; overflow-wrap: anywhere; }
+.ds-console__meta[data-layout="grid"] { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1.25rem 1.5rem; }
+.ds-console__meta[data-layout="grid"] dt { margin-bottom: .25rem; }
+.ds-console__meta-wide { grid-column: 1 / -1; }
+
+/* 開閉する作成欄。 */
+.ds-console__disclosure { margin-bottom: 1.5rem; border: 1px solid var(--ds-color-border-divider); border-radius: var(--ds-dimension-radius-8); background: var(--ds-color-background-primary); scroll-margin-top: 1rem; }
+.ds-console__disclosure > summary { display: flex; align-items: center; min-height: 3rem; padding: 1rem 1.5rem; font-weight: 650; cursor: pointer; }
+.ds-console__disclosure[open] > summary { border-bottom: 1px solid var(--ds-color-border-divider); }
+.ds-console__disclosure:target { outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: 3px; }
+
+/* 取り消せない操作の欄。見出しの文言でも危険であることを伝える。見出しは文書の構造に合わせて h2 か h3。
+ * ボタンは .ds-button[data-tone="danger"](ds-button.css)にできる。 */
+.ds-console__danger-zone { margin-top: 1.5rem; padding: 1.25rem 1.5rem; border: 1px solid var(--ds-color-status-error); border-radius: var(--ds-dimension-radius-8); }
+.ds-console__danger-zone :is(h2, h3) { margin: 0 0 .5rem; font-size: 1rem; color: var(--ds-color-status-error); }
+.ds-console__danger-zone p { color: var(--ds-color-text-secondary); font-size: .875rem; }
+
+/* ---------- 5. 表示の補助: 等幅・コードの箱・リンク風のボタン・使用量の帯 ---------- */
+.ds-console__mono { font-family: var(--ds-font-family-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/* 秘密情報・JSON・出力。 */
+.ds-console__code-block {
+  margin: 0; padding: 1rem; overflow: auto; border: 1px solid var(--ds-color-border-divider); border-radius: var(--ds-dimension-radius-8);
+  background: var(--ds-color-background-secondary); color: var(--ds-color-text-body);
+  font: .875rem/1.6 var(--ds-font-family-mono); tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.ds-console__code-block[data-scroll] { max-height: 30rem; }
+.ds-console__code-block[data-select="all"] { user-select: all; }
+
+/* 文中で使うリンク風のボタン。文中にない単独の配置では
+ * 44px の大きさを取れる .ds-console__detail を使う。 */
+.ds-console__link-button {
+  appearance: none; margin: 0; padding: 0; border: 0; background: none; color: var(--ds-color-text-link);
+  font: inherit; text-align: left; text-decoration: underline; text-underline-offset: .2em; cursor: pointer;
+}
+.ds-console__link-button:hover { color: var(--ds-color-text-link-hover); text-decoration-thickness: 2px; }
+.ds-console__link-button:focus-visible { outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: var(--ds-dimension-focus-ring-offset); }
+
+/* 使用量の帯。数値は必ず文字でも出す。
+ * <div class="ds-console__capacity" style="--value: 62"><span class="ds-console__capacity-track"><span class="ds-console__capacity-fill"></span></span><span>62%</span></div> */
+.ds-console__capacity { display: flex; align-items: center; gap: .75rem; min-width: 0; font-variant-numeric: tabular-nums; }
+.ds-console__capacity-track { position: relative; flex: 1; min-width: 4rem; height: .625rem; overflow: hidden; border: 1px solid var(--ds-color-border-default); border-radius: var(--ds-dimension-radius-full); background: var(--ds-color-background-primary); }
+.ds-console__capacity-fill { display: block; height: 100%; inline-size: calc(min(max(var(--value, 0), 0), 100) * 1%); background: var(--ds-color-action-primary); }
+.ds-console__capacity[data-level="warning"] .ds-console__capacity-fill { background: var(--ds-color-status-warning); }
+.ds-console__capacity[data-level="error"] .ds-console__capacity-fill { background: var(--ds-color-status-error); }
+
+/* ---------- 6. 指標カード・入口のタイル ---------- */
+.ds-console__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.ds-console__metric {
+  display: flex; flex-direction: column; gap: .75rem; min-width: 0; padding: 1rem 1.25rem;
+  border: 1px solid var(--ds-color-border-divider); border-radius: var(--ds-dimension-radius-8); background: var(--ds-color-background-primary);
+}
+.ds-console__metric-head { display: flex; align-items: center; gap: .625rem; }
+.ds-console__metric-icon { display: inline-grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ds-color-action-subtle-hover); color: var(--ds-color-text-link); }
+.ds-console__metric-icon svg { width: 1.25rem; height: 1.25rem; }
+.ds-console__metric-label { margin: 0; color: var(--ds-color-text-secondary); font-size: .875rem; font-weight: 650; }
+.ds-console__metric-value { margin: 0; font-size: 1.75rem; font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.ds-console__metric-note { margin: 0; color: var(--ds-color-text-secondary); font-size: .875rem; }
+
+/* 入口のタイル。名前はリンクとわかるよう下線付き。状態は点の色と文字で示す。 */
+.ds-console__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.ds-console__tile {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon name" "icon status" "note note";
+  align-items: center; column-gap: .75rem; row-gap: .125rem; min-height: 4.5rem; padding: .875rem 1rem;
+  border: 1px solid var(--ds-color-border-divider); border-radius: var(--ds-dimension-radius-8);
+  background: var(--ds-color-background-primary); color: var(--ds-color-text-body); text-decoration: none;
+}
+.ds-console__tile:not(:has(.ds-console__tile-status)) { grid-template-areas: "icon name" "note note"; }
+.ds-console__tile:hover { border-color: var(--ds-color-action-primary); background: var(--ds-color-action-subtle-hover); color: var(--ds-color-text-body); }
+.ds-console__tile:focus-visible { outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: var(--ds-dimension-focus-ring-offset); }
+.ds-console__tile-icon { grid-area: icon; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--ds-dimension-radius-8); background: var(--ds-color-background-secondary); color: var(--ds-color-text-link); }
+.ds-console__tile-icon svg { width: 1.25rem; height: 1.25rem; }
+.ds-console__tile-name { grid-area: name; color: var(--ds-color-text-link); font-weight: 700; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .2em; }
+.ds-console__tile:hover .ds-console__tile-name { text-decoration-thickness: 2px; }
+.ds-console__tile-status { grid-area: status; display: inline-flex; align-items: center; gap: .375rem; color: var(--ds-color-text-secondary); font-size: .875rem; }
+.ds-console__tile-note { grid-area: note; margin-top: .5rem; color: var(--ds-color-text-secondary); font-size: .875rem; }
+.ds-console__tile[data-status="error"] { border-color: var(--ds-color-status-error); }
+.ds-console__tile[data-status="error"] .ds-console__tile-status { color: var(--ds-color-status-error); font-weight: 700; }
+.ds-console__tile[data-status="error"]:hover .ds-console__tile-status { color: var(--ds-color-status-error-hover); }
+/* 小さい入口のタイル。名前だけを詰めて並べる。<ul class="ds-console__tiles" data-size="compact">
+ * アイコンは付けても付けなくてもよい。状態・補足は置かない(置くなら通常のタイルにする)。押せる大きさは 44px 以上。 */
+.ds-console__tiles[data-size="compact"] { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .5rem; }
+.ds-console__tiles[data-size="compact"] .ds-console__tile { grid-template-areas: "icon name"; min-height: var(--ds-dimension-target-size-min); padding: .5rem .875rem; column-gap: .5rem; }
+.ds-console__tiles[data-size="compact"] .ds-console__tile:not(:has(.ds-console__tile-icon)) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name"; }
+.ds-console__tiles[data-size="compact"] .ds-console__tile-icon { width: 1.75rem; height: 1.75rem; border-radius: var(--ds-dimension-radius-4); }
+.ds-console__tiles[data-size="compact"] :is(.ds-console__tile-status, .ds-console__tile-note) { display: none; }
+
+/* ---------- 7. ログイン・初期設定の画面 ---------- */
+/* コンソールの骨格の外に置く。<main class="ds-console__auth"><div class="ds-console__auth-panel">… */
+.ds-console__auth { box-sizing: border-box; width: 100%; max-width: 31rem; margin: clamp(2rem, 8vh, 6rem) auto; padding: 0 1rem; }
+/* 幅の広い版(多段の初期設定など、入力欄を2列に並べる画面)。<main class="ds-console__auth" data-width="wide"> */
+.ds-console__auth[data-width="wide"] { max-width: 52rem; }
+.ds-console__auth[data-width="wide"] .ds-console__actions .ds-button[type="submit"] { width: auto; margin-top: 0; }
+.ds-console__auth-brand { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; font-size: 1.125rem; font-weight: 700; }
+.ds-console__auth-brand svg { width: 2rem; height: 2rem; flex: none; }
+.ds-console__auth-panel { padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--ds-color-border-divider); border-radius: var(--ds-dimension-radius-8); background: var(--ds-color-background-primary); }
+.ds-console__auth-panel h1 { font-size: 1.5rem; line-height: 1.5; letter-spacing: 0; }
+.ds-console__auth-panel > p { color: var(--ds-color-text-secondary); margin-bottom: 1.5rem; }
+.ds-console__auth-panel .ds-button[type="submit"] { width: 100%; margin-top: .5rem; }
+.ds-console__auth-footer { margin-top: 1.5rem; color: var(--ds-color-text-secondary); font-size: .875rem; text-align: center; }
+
+/* ---------- 8. 一覧の続き ---------- */
+.ds-console__load-more { display: flex; justify-content: center; padding: 1rem; }
+
+/* ---------- 9. 並べ方: 一覧と詳細・右側のヘルプ欄・3列のフォーム・期間の行 ---------- */
+/* 一覧と詳細を左右に並べる。<div class="ds-console__split"><section>一覧</section><section>詳細</section></div>
+ * 75rem 以下では上下に積む(一覧が先)。右側を補足の欄にするときは data-layout="aside"。 */
+.ds-console__split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; align-items: start; margin-bottom: 1.5rem; }
+.ds-console__split > * { min-width: 0; margin-bottom: 0; }
+.ds-console__split[data-layout="aside"] { grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem); }
+
+/* 右側のヘルプ欄。<aside class="ds-console__help" aria-labelledby="…"> */
+.ds-console__help { padding: 1.25rem 1.5rem; border: 1px solid var(--ds-color-border-divider); border-radius: var(--ds-dimension-radius-8); background: var(--ds-color-background-secondary); color: var(--ds-color-text-secondary); font-size: .875rem; }
+.ds-console__help :is(h2, h3) { margin: 0 0 .5rem; color: var(--ds-color-text-body); font-size: 1rem; line-height: 1.5; }
+.ds-console__help :is(p, ul, ol) { margin: 0 0 .75rem; }
+.ds-console__help :is(ul, ol) { padding-inline-start: 1.25em; }
+.ds-console__help > :last-child { margin-bottom: 0; }
+
+/* 3列のフォーム。<div class="ds-console__form-grid" data-columns="3">。75rem 以下は 2 列、55rem 以下は 1 列。
+ * ds-console__form(幅 42rem まで)の中には置かない。 */
+.ds-console__form-grid[data-columns="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* 期間の行(開始と終了を「〜」でつなぐ)。fieldset と legend で 1 つの項目にする。
+ * <fieldset class="ds-console__range"><legend class="ds-label">期間</legend>
+ *   <div class="ds-console__range-fields"><input …><span aria-hidden="true">〜</span><input …></div></fieldset>
+ * 開始・終了の input には、それぞれ読み上げ用のラベル(開始日・終了日)を付ける。 */
+.ds-console__range { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
+.ds-console__range > legend { padding: 0; margin-bottom: .5rem; }
+.ds-console__range-fields { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ds-console__range-fields > :not([aria-hidden="true"]) { flex: 1 1 10rem; min-width: 0; }
+.ds-console__range-fields > [aria-hidden="true"] { flex: none; color: var(--ds-color-text-secondary); }
+.ds-console__range-fields input { width: 100%; }
+
+/* ---------- 10. 読み込み中の画面・項目の説明(?) ---------- */
+/* 読み込み中。文字で必ず伝え、回る輪は飾り。<div class="ds-console__loading" role="status">
+ *   <span class="ds-console__spinner" aria-hidden="true"></span><p>読み込んでいます</p></div>
+ * 画面全体のときは data-size="page"(画面の高さの中央に置く)。動きを減らす設定では回さない。 */
+.ds-console__loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 2.5rem 1.5rem; color: var(--ds-color-text-secondary); text-align: center; }
+.ds-console__loading[data-size="page"] { min-height: 60dvh; }
+.ds-console__loading p { margin: 0; }
+.ds-console__spinner { display: block; box-sizing: border-box; width: 2.5rem; height: 2.5rem; border: .25rem solid var(--ds-color-border-divider); border-top-color: var(--ds-color-action-primary); border-radius: 50%; animation: ds-console-spin 1s linear infinite; }
+@keyframes ds-console-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .ds-console__spinner { animation: none; } }
+
+/* 項目の「?」の説明。details/summary で開閉する(押して開く。JS 不要)。
+ * <details class="ds-console__infotip"><summary aria-label="保存先の説明"><span aria-hidden="true">?</span></summary>
+ *   <div class="ds-console__infotip-body">…</div></details>
+ * ラベルの後ろ(label の外)に置く。説明がなくても操作できる内容にし、必須の情報は本文や補足の文字に書く。 */
+.ds-console__infotip { position: relative; display: inline-block; vertical-align: middle; }
+.ds-console__infotip > summary, .ds-console__infotip-button { display: inline-grid; place-items: center; width: var(--ds-dimension-target-size-min); height: var(--ds-dimension-target-size-min); list-style: none; cursor: pointer; border-radius: 50%; color: var(--ds-color-text-link); }
+.ds-console__infotip > summary::-webkit-details-marker { display: none; }
+.ds-console__infotip-button { margin: 0; padding: 0; border: 0; background: none; vertical-align: middle; }
+:is(.ds-console__infotip > summary, .ds-console__infotip-button) > span { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border: 1px solid currentColor; border-radius: 50%; font: 700 .875rem/1 var(--ds-font-family-sans); }
+:is(.ds-console__infotip > summary, .ds-console__infotip-button):hover { background: var(--ds-color-action-subtle-hover); }
+:is(.ds-console__infotip > summary, .ds-console__infotip-button):focus-visible { outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: var(--ds-dimension-focus-ring-offset); }
+.ds-console__infotip-body, .ds-console__infotip-popover {
+  position: absolute; inset-inline-start: 0; top: 100%; z-index: 20; width: max-content; max-width: min(20rem, calc(100vw - 2rem));
+  padding: .75rem 1rem; border: 1px solid var(--ds-color-border-default); border-radius: var(--ds-dimension-radius-8);
+  background: var(--ds-color-background-primary); box-shadow: var(--ds-elevation-2); color: var(--ds-color-text-body); font-size: .875rem; font-weight: 400; line-height: 1.6;
+}
+.ds-console__infotip-body > :last-child, .ds-console__infotip-popover > :last-child { margin-bottom: 0; }
+/* 表の中・横にスクロールする欄の中で使う「?」。popover で最前面に開くので、表の端で切れない(JS 不要。Esc・外側のクリックで閉じる)。
+ * <button type="button" class="ds-console__infotip-button" popovertarget="tip-size" aria-label="サイズの説明"><span aria-hidden="true">?</span></button>
+ * <div class="ds-console__infotip-popover" id="tip-size" popover>…</div>
+ * 位置を合わせる CSS(anchor positioning)に対応していないブラウザーでは、画面の中央に開く。 */
+.ds-console__infotip-popover { position: fixed; inset: 0; width: max-content; height: fit-content; margin: auto; white-space: normal; text-align: start; overflow-wrap: anywhere; }
+@supports (position-area: bottom) {
+  .ds-console__infotip-popover { inset: auto; margin: .25rem 0; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline; }
+}
+.ds-console__infotip-popover:not(:popover-open) { display: none; }
+/* ラベルと「?」を 1 行に並べる。<div class="ds-console__label-row"><label class="ds-label" for="…">…</label><details class="ds-console__infotip">…</details></div> */
+.ds-console__label-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: .125rem; margin-bottom: var(--ds-dimension-space-1); }
+.ds-console__label-row > .ds-label { margin-bottom: 0; }
+.ds-console__label-row > .ds-console__infotip { margin-block: -.5rem; }
+.ds-console__label-row > .ds-console__infotip[open] { margin-bottom: 0; }
+/* 見出しと「?」を 1 行に並べる。見出しの中に details を置くのは HTML の規則違反のため、見出しの外に並べる。
+ * <div class="ds-console__heading-row"><h2 id="…">…</h2><details class="ds-console__infotip">…</details></div>
+ * fieldset の legend は fieldset の最初の子のままにし、「?」を legend のすぐ後ろに置く(legend が左に寄り、「?」が隣に並ぶ)。 */
+.ds-console__heading-row { display: flex; flex-wrap: wrap; align-items: center; column-gap: .125rem; margin-bottom: .75rem; }
+.ds-console__heading-row > :is(h1, h2, h3, h4) { margin: 0; }
+:is(.ds-console__heading-row, .ds-console__section-head) > .ds-console__infotip { margin-block: -.5rem; }
+fieldset > legend:has(+ .ds-console__infotip) { float: inline-start; margin-inline-end: .125rem; padding-block: .625rem; }
+fieldset > legend + .ds-console__infotip { margin-bottom: .25rem; }
+fieldset > legend + .ds-console__infotip + * { clear: both; }
+
+/* ---------- 11. 表の中のアイコン付きの名前・補足の帯 ---------- */
+/* 表の中の「アイコン付きの名前」。リンクにも、リンク風のボタン(ds-console__link-button)にも付けられる。
+ * アイコンは飾りなので aria-hidden="true"。名前の文字だけで意味が通じるようにする。押せる高さは 44px。
+ * <button type="button" class="ds-console__link-button ds-console__entry"><span class="ds-console__entry-icon" aria-hidden="true">▸</span>docs/</button> */
+.ds-console__entry { display: inline-block; box-sizing: border-box; min-height: var(--ds-dimension-target-size-min); padding-block: .625rem; line-height: 1.5; }
+.ds-console__entry-icon { display: inline-block; width: 1em; margin-inline-end: .5rem; color: var(--ds-color-text-secondary); text-align: center; }
+
+/* 色の意味を持たない補足の帯。パネルの見出しの下などに置く。
+ * 背景が灰色になるため、中に操作できる要素を置かない(フォーカスの輪が 3:1 に届かない。docs/local-design-system.md 3章)。 */
+.ds-console__note { margin: 0; padding: .75rem 1.5rem; border-bottom: 1px solid var(--ds-color-border-divider); background: var(--ds-color-background-secondary); color: var(--ds-color-text-body); }
+.ds-console__note:last-child { border-bottom: 0; }
+
+
+/* ---------- 狭い画面 ---------- */
+@media (max-width: 75rem) {
+  .ds-console__split, .ds-console__split[data-layout="aside"] { grid-template-columns: minmax(0, 1fr); }
+  .ds-console__form-grid[data-columns="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 55rem) {
+  .ds-console__form-grid[data-columns="3"] { grid-template-columns: minmax(0, 1fr); }
+  /* 検索欄のある上部バーは、操作群をロゴと同じ行に置き、検索欄だけを次の行にする(2行)。
+   * それでも JS なしの概算値(7.5rem)を超える場合があるため、高さの計測と組み合わせる。 */
+  .ds-console__topbar:has(.ds-console__search) { padding-block: .25rem; row-gap: .25rem; }
+  .ds-console__topbar:has(.ds-console__search) .ds-console__top-actions { order: 2; width: auto; margin-left: auto; flex-wrap: nowrap; gap: .25rem; }
+  .ds-console__search { order: 3; flex-basis: 100%; max-width: none; }
+  .ds-console__account { flex-wrap: wrap; gap: .25rem .75rem; }
+  .ds-console__account-name { max-width: 12rem; }
+  .ds-console__panel-body { padding: 1rem; }
+  .ds-console__form-grid { grid-template-columns: minmax(0, 1fr); }
+  .ds-console__disclosure > summary { padding: 1rem; }
+  .ds-console__danger-zone { padding: 1rem; }
+  .ds-console__note { padding-inline: 1rem; }
+}
+@media (max-width: 40rem) {
+  /* 狭い画面では説明を浮かせず、その場に開く(画面の外にはみ出さない) */
+  .ds-console__infotip[open] { display: block; }
+  .ds-console__infotip-body { position: static; width: auto; max-width: none; box-shadow: none; }
+  fieldset > legend:has(+ .ds-console__infotip[open]) { float: none; }
+  .ds-console__meta { grid-template-columns: minmax(0, 1fr); gap: .125rem; }
+  .ds-console__meta dd + dt { margin-top: .75rem; }
+  .ds-console__meta[data-layout="grid"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}
+@media (max-width: 25rem) {
+  .ds-console__account { width: 100%; justify-content: space-between; }
+  .ds-console__account-name { max-width: none; }
+}
+
+/* ---------- 強制カラーモード: 背景色だけで示しているものに境界を与える ---------- */
+@media (forced-colors: active) {
+  .ds-console__dot, .ds-console__capacity-fill { forced-color-adjust: none; background: CanvasText; }
+  .ds-console__capacity-track { border-color: CanvasText; }
+  .ds-console__navigation a[aria-current],
+  .ds-console__search-results [aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .ds-console__icon-button, .ds-console__avatar { border: 1px solid ButtonText; }
+  .ds-console__note { border: 1px solid CanvasText; }
+  .ds-console__spinner { forced-color-adjust: none; border-color: GrayText; border-top-color: CanvasText; }
+}

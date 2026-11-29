@@ -1,0 +1,84 @@
+/**
+ * ds-progress.css
+ * -----------------------------------------------------------------------
+ * Progress / Meter コンポーネント。
+ *
+ * <progress> (確定的な進捗、例: ファイルアップロード):
+ *   <p id="upload-label">アップロード中</p>
+ *   <progress class="ds-progress" value="68" max="100" aria-labelledby="upload-label"></progress>
+ *   <p>68%完了</p>
+ *   スクリーンリーダーは value/max から進捗を自動的に読み上げられるが、
+ *   視覚的にも「◯◯%完了」のテキストを併記することで全ユーザーに同じ情報を伝える
+ *   (実装コストの低い読み上げ対応。value/max属性のみに頼らない)。
+ *
+ * <progress> (不確定な進捗。value属性を付けない):
+ *   <p id="loading-label">読み込み中</p>
+ *   <progress class="ds-progress" aria-labelledby="loading-label"></progress>
+ *   value を省略すると「進捗不明」の不確定表示(ブラウザ既定のアニメーション)になる。
+ *
+ * <meter> (決められた範囲内の値。進捗ではなく現在値を表す。例: 使用容量):
+ *   <p id="storage-label">使用容量</p>
+ *   <meter class="ds-meter" value="6.4" min="0" max="10" aria-labelledby="storage-label"></meter>
+ *   <p>10GB中 6.4GB使用</p>
+ *
+ * ブラウザ間で内部疑似要素の実装が異なるため、双方のベンダー疑似要素
+ * (-webkit- / -moz-)を個別に指定している。
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  border: none;
+  border-radius: var(--ds-dimension-radius-full);
+  background: var(--ds-color-background-secondary);
+  overflow: hidden;
+}
+
+.ds-progress::-webkit-progress-bar {
+  background: var(--ds-color-background-secondary);
+  border-radius: var(--ds-dimension-radius-full);
+}
+
+.ds-progress::-webkit-progress-value {
+  background: var(--ds-color-action-primary);
+  border-radius: var(--ds-dimension-radius-full);
+  transition: width 0.2s ease;
+}
+
+.ds-progress::-moz-progress-bar {
+  background: var(--ds-color-action-primary);
+  border-radius: var(--ds-dimension-radius-full);
+}
+
+.ds-meter {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  border: none;
+  border-radius: var(--ds-dimension-radius-full);
+  background: var(--ds-color-background-secondary);
+  overflow: hidden;
+}
+
+.ds-meter::-webkit-meter-bar {
+  background: var(--ds-color-background-secondary);
+  border: none;
+  border-radius: var(--ds-dimension-radius-full);
+}
+
+.ds-meter::-webkit-meter-optimum-value {
+  background: var(--ds-color-status-success);
+  border-radius: var(--ds-dimension-radius-full);
+}
+
+.ds-meter::-moz-meter-bar {
+  background: var(--ds-color-status-success);
+  border-radius: var(--ds-dimension-radius-full);
+}

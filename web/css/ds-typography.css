@@ -1,0 +1,305 @@
+/**
+ * ds-typography.css
+ * -----------------------------------------------------------------------
+ * `.ds-prose` スコープ配下のネイティブHTML要素を強化するスタイル。
+ * 記事本文・説明文など、素のHTML要素をそのまま使う領域を想定している
+ * (sashimi-ui 方式: クラスをコンポーネント単位ではなく要素セレクタに当てる)。
+ * 使用方法: <div class="ds-prose"> ... 見出し/段落/リスト等 ... </div>
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-prose {
+  color: var(--ds-color-text-body);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-typography-body-size);
+  line-height: var(--ds-font-line-height-relaxed); /* 1.7: 長文向けにゆったりと */
+}
+
+/* ---------------------------------------------------------------------
+ * 見出し h1〜h6
+ * サイズは階層が視覚的にも明確になるよう段階を大きく取る。
+ * margin-block-start を広めに取ることで、直前のセクションとの階層感を出す。
+ * ------------------------------------------------------------------- */
+.ds-prose h1,
+.ds-prose h2,
+.ds-prose h3,
+.ds-prose h4,
+.ds-prose h5,
+.ds-prose h6 {
+  color: var(--ds-color-text-body);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+}
+
+.ds-prose h1 {
+  margin-block: 0 var(--ds-dimension-space-6);
+  font-size: var(--ds-font-size-36); /* 36px */
+}
+
+.ds-prose h2 {
+  margin-block: var(--ds-dimension-space-12) var(--ds-dimension-space-4);
+  font-size: var(--ds-font-size-28); /* 28px */
+}
+
+.ds-prose h3 {
+  margin-block: var(--ds-dimension-space-10) var(--ds-dimension-space-4);
+  font-size: var(--ds-font-size-24); /* 24px */
+}
+
+.ds-prose h4 {
+  margin-block: var(--ds-dimension-space-8) var(--ds-dimension-space-3);
+  font-size: var(--ds-font-size-20); /* 20px */
+}
+
+.ds-prose h5 {
+  margin-block: var(--ds-dimension-space-6) var(--ds-dimension-space-2);
+  font-size: var(--ds-font-size-18); /* 18px */
+}
+
+.ds-prose h6 {
+  margin-block: var(--ds-dimension-space-6) var(--ds-dimension-space-2);
+  font-size: var(--ds-font-size-16); /* 16px */
+}
+
+/* 見出し直後の要素は margin-block-start を詰めて、見出しとの結びつきを強める */
+.ds-prose h1 + *,
+.ds-prose h2 + *,
+.ds-prose h3 + *,
+.ds-prose h4 + *,
+.ds-prose h5 + *,
+.ds-prose h6 + * {
+  margin-block-start: 0;
+}
+
+/* ---------------------------------------------------------------------
+ * 段落・リスト・定義リスト
+ * ------------------------------------------------------------------- */
+.ds-prose p {
+  margin-block: 0 var(--ds-dimension-space-4);
+  line-height: var(--ds-font-line-height-relaxed);
+}
+
+.ds-prose ul,
+.ds-prose ol {
+  margin-block: 0 var(--ds-dimension-space-4);
+  padding-inline-start: var(--ds-dimension-space-6);
+}
+
+/* ネストしたリストは外側の下マージンを持たず、親項目に沿わせる */
+.ds-prose li > ul,
+.ds-prose li > ol {
+  margin-block: var(--ds-dimension-space-2) 0;
+}
+
+.ds-prose li {
+  margin-block-end: var(--ds-dimension-space-2);
+}
+
+.ds-prose li:last-child {
+  margin-block-end: 0;
+}
+
+.ds-prose dl {
+  margin-block: 0 var(--ds-dimension-space-4);
+}
+
+.ds-prose dt {
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.ds-prose dd {
+  margin-inline-start: var(--ds-dimension-space-6);
+  margin-block-end: var(--ds-dimension-space-3);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-prose dd:last-child {
+  margin-block-end: 0;
+}
+
+/* ---------------------------------------------------------------------
+ * blockquote / hr
+ * ------------------------------------------------------------------- */
+.ds-prose blockquote {
+  margin: var(--ds-dimension-space-4) 0;
+  padding: var(--ds-dimension-space-3) var(--ds-dimension-space-4);
+  border-inline-start: var(--ds-dimension-border-width-3) solid var(--ds-color-border-default);
+  background: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-prose blockquote p:last-child {
+  margin-block-end: 0;
+}
+
+.ds-prose hr {
+  margin-block: var(--ds-dimension-space-8);
+  border: none;
+  border-block-start: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+}
+
+/* ---------------------------------------------------------------------
+ * インライン要素
+ * ------------------------------------------------------------------- */
+.ds-prose strong {
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.ds-prose em {
+  font-style: italic;
+}
+
+/* mark: 前景色は text.body のまま、背景色のみ highlight-mark にすることで
+   ライト/ダーク双方で本文が読めるコントラストを保つ */
+.ds-prose mark {
+  background: var(--ds-color-highlight-mark);
+  color: var(--ds-color-text-body);
+  padding: 0 0.125em;
+  border-radius: var(--ds-dimension-radius-4);
+}
+
+.ds-prose small {
+  font-size: var(--ds-typography-helper-size); /* 12px */
+}
+
+.ds-prose sub,
+.ds-prose sup {
+  font-size: 0.75em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+.ds-prose sub {
+  bottom: -0.25em;
+}
+
+.ds-prose sup {
+  top: -0.5em;
+}
+
+/* abbr: 色だけに頼らず点線下線でも「略語である」ことを示す */
+.ds-prose abbr[title] {
+  text-decoration: underline dotted;
+  text-decoration-thickness: var(--ds-dimension-border-width-1);
+  cursor: help;
+}
+
+/* code: インラインコード。secondary背景+等幅フォント */
+.ds-prose code {
+  padding: 0.125em 0.375em;
+  background: var(--ds-color-background-secondary);
+  border-radius: var(--ds-dimension-radius-4);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+}
+
+/* kbd: キーキャップ風のボーダー+薄い立体感(box-shadow) */
+.ds-prose kbd {
+  padding: 0.125em 0.5em;
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-dimension-radius-4);
+  background: var(--ds-color-background-primary);
+  box-shadow: 0 0.0625rem 0 var(--ds-color-border-default);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.85em;
+}
+
+.ds-prose samp {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.ds-prose var {
+  font-style: italic;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.ds-prose del,
+.ds-prose s {
+  text-decoration: line-through;
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-prose ins {
+  text-decoration: underline;
+  text-decoration-color: var(--ds-color-status-success);
+}
+
+.ds-prose q {
+  quotes: "\201C" "\201D" "\2018" "\2019";
+}
+
+.ds-prose q::before {
+  content: open-quote;
+}
+
+.ds-prose q::after {
+  content: close-quote;
+}
+
+.ds-prose cite {
+  font-style: italic;
+  color: var(--ds-color-text-secondary);
+}
+
+.ds-prose dfn {
+  font-style: italic;
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.ds-prose time {
+  color: var(--ds-color-text-secondary);
+}
+
+/* ruby: rt(ふりがな)は本文より小さく */
+.ds-prose rt {
+  font-size: 0.6em;
+  color: var(--ds-color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------
+ * pre(ブロックコード)
+ * 横スクロールが発生する場合に備え、tabindex="0" を付与した要素として
+ * キーボードでもフォーカス・スクロールできることを想定する
+ * ------------------------------------------------------------------- */
+.ds-prose pre {
+  margin-block: 0 var(--ds-dimension-space-4);
+  padding: var(--ds-dimension-space-4);
+  background: var(--ds-color-background-secondary);
+  border-radius: var(--ds-dimension-control-radius);
+  overflow-x: auto;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  line-height: var(--ds-font-line-height-normal);
+}
+
+.ds-prose pre code {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  font-size: 1em;
+}
+
+.ds-prose pre:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* ---------------------------------------------------------------------
+ * figure / figcaption / img
+ * ------------------------------------------------------------------- */
+.ds-prose figure {
+  margin: var(--ds-dimension-space-4) 0;
+}
+
+.ds-prose figcaption {
+  margin-block-start: var(--ds-dimension-space-2);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-14); /* 14px */
+}
+
+.ds-prose img {
+  max-width: 100%;
+  height: auto;
+}

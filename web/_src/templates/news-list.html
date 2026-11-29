@@ -1,0 +1,193 @@
+<!-- @include site-head title="お知らせ" description="サンプル研究所からのお知らせの一覧です。" css="base typography link badge pagination layout media-list page-header site" -->
+<body class="ds-site" data-accent="2">
+<!-- @include site-header current="news-list.html" -->
+<main class="ds-site__main" id="main" tabindex="-1">
+<div class="ds-page-header">
+        <h1 class="ds-page-header__title">お知らせ</h1>
+        <p class="ds-page-header__lead">
+          研究成果やイベント情報など、研究所からの最新のお知らせを掲載しています。
+        </p>
+      </div>
+
+      <div class="ds-page-panel">
+
+        <div class="ds-site__filter" hidden><label for="news-category">カテゴリ</label><select id="news-category"><option value="all">すべて</option><option value="research">研究成果</option><option value="event">イベント</option><option value="careers">採用</option><option value="press">プレスリリース</option></select><span class="ds-site__result" id="news-count" role="status">10 件のお知らせ</span></div><noscript><p>JavaScriptが無効のため、すべてのお知らせを表示しています。</p></noscript>
+
+        <ul class="ds-media-list">
+          <li class="ds-media-item" data-news-category="event">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(230,240,250)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(190,215,240)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(140,175,215)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(140,175,215)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(140,175,215)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-07-25">2026年7月25日</time>
+                <span class="ds-badge" data-variant="neutral">イベント</span>
+              </div>
+              <p class="ds-media-item__title">
+                <a href="news-detail.html">研究成果発表会を開催しました</a>
+              </p>
+              <p class="ds-media-item__excerpt">
+                材料科学・情報科学・生命科学の3部門が、最新の研究成果を発表しました。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="event">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(238,238,238)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(210,210,210)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(165,165,165)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(165,165,165)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(165,165,165)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-06-18">2026年6月18日</time>
+                <span class="ds-badge" data-variant="neutral">イベント</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">施設公開イベント「サイエンスカフェ」第12回を8月22日に開催</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                研究者が一般来場者向けに最新の研究テーマをわかりやすく紹介するトークイベントを開催します。参加無料・事前申込制です。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="careers">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(230,245,235)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(195,230,205)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(140,195,155)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(140,195,155)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(140,195,155)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-06-12">2026年6月12日</time>
+                <span class="ds-badge" data-variant="neutral">採用</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">2027年度採用 学生インターンシップの募集要項を公開</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                理工系学部・大学院生を対象とした夏季インターンシッププログラムの募集要項を公開しました。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="press">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(250,240,225)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(240,215,180)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(215,170,100)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(215,170,100)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(215,170,100)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-06-05">2026年6月5日</time>
+                <span class="ds-badge" data-variant="neutral">プレスリリース</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">生命科学研究センターを新設し10月に開所</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                個別化医療の基盤研究を推進する新拠点として、生命科学研究センターを新設することを決定しました。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="research">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(230,240,250)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(190,215,240)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(140,175,215)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(140,175,215)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(140,175,215)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-05-29">2026年5月29日</time>
+                <span class="ds-badge" data-variant="neutral">研究成果</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">AIを活用した気象予測モデルの精度を大幅に向上させる手法を開発</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                深層学習モデルに観測データを組み込む新手法により、短期気象予測の精度向上を実証しました。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="event">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(238,238,238)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(210,210,210)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(165,165,165)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(165,165,165)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(165,165,165)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-05-20">2026年5月20日</time>
+                <span class="ds-badge" data-variant="neutral">イベント</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">親子向け施設見学会「けんきゅうじょたんけん隊」の参加者を募集</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                小学生とその保護者を対象に、研究施設や実験装置を見学できるイベントを開催します。定員は各回20組です。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="careers">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(230,245,235)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(195,230,205)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(140,195,155)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(140,195,155)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(140,195,155)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-05-14">2026年5月14日</time>
+                <span class="ds-badge" data-variant="neutral">採用</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">特別研究員(ポスドク)の公募を開始</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                材料科学・情報科学・生命科学の各分野で、任期付きの特別研究員を若干名公募します。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="press">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(250,240,225)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(240,215,180)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(215,170,100)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(215,170,100)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(215,170,100)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-05-07">2026年5月7日</time>
+                <span class="ds-badge" data-variant="neutral">プレスリリース</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">大学および民間企業3社と産学連携協定を締結</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                研究成果の社会実装を加速するため、大学および民間企業と新たに産学連携協定を締結しました。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="research">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(230,240,250)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(190,215,240)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(140,175,215)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(140,175,215)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(140,175,215)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-04-30">2026年4月30日</time>
+                <span class="ds-badge" data-variant="neutral">研究成果</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">ナノ材料の量産化プロセスを確立し実証プラントが稼働開始</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                これまで実験室規模にとどまっていたナノ材料の合成プロセスを量産化し、実証プラントの稼働を開始しました。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+          <li class="ds-media-item" data-news-category="event">
+            <img class="ds-media-item__thumb" alt=""
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' role='img'%3E%3Crect width='400' height='300' fill='rgb(238,238,238)'/%3E%3Ccircle cx='120' cy='150' r='70' fill='rgb(210,210,210)'/%3E%3Crect x='210' y='90' width='150' height='24' fill='rgb(165,165,165)'/%3E%3Crect x='210' y='138' width='110' height='24' fill='rgb(165,165,165)'/%3E%3Crect x='210' y='186' width='130' height='24' fill='rgb(165,165,165)'/%3E%3C/svg%3E">
+            <div class="ds-media-item__body">
+              <div class="ds-media-item__meta">
+                <time class="ds-media-item__date" datetime="2026-04-22">2026年4月22日</time>
+                <span class="ds-badge" data-variant="neutral">イベント</span>
+              </div>
+              <p class="ds-media-item__title">
+                <span class="ds-site__readonly-title">オンラインセミナーシリーズ「研究者に聞く」第1回を配信開始</span>
+              </p>
+              <p class="ds-media-item__excerpt">
+                研究者へのインタビューを通じて研究内容を紹介する動画シリーズの配信を開始しました。
+              </p>
+            </div>
+            <span class="ds-media-item__arrow" aria-hidden="true"></span>
+          </li>
+        </ul>
+
+      </div>
+</main>
+<!-- @include site-footer -->
+</body>
+</html>

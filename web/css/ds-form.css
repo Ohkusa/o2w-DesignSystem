@@ -1,0 +1,654 @@
+/**
+ * ds-form.css
+ * -----------------------------------------------------------------------
+ * フォーム要素コンポーネント群。
+ * 前提: 本ファイルは semantic トークン(--ds-color-*, --ds-dimension-*,
+ * --ds-typography-* 等)のみを参照し、primitive トークンは参照しない。
+ * 既存コンポーネント(.ds-text-input / .ds-label / .ds-helper-text /
+ * .ds-error-text / .ds-checkbox / .ds-checkbox-label)はここでは再定義せず、
+ * そのまま組み合わせて使う。
+ *
+ * 含まれるコンポーネント:
+ *   .ds-field            フィールド1件分の縦積みレイアウト
+ *   .ds-required-badge   「必須」テキストバッジ
+ *   .ds-optional-badge   「任意」テキストバッジ
+ *   .ds-radio            ラジオボタン(自前描画)
+ *   .ds-radio-label      ラジオボタンとラベルの横並び
+ *   .ds-select           セレクト(自前矢印)
+ *   .ds-select-wrapper   セレクトの矢印描画用ラッパー
+ *   .ds-textarea         テキストエリア
+ *   .ds-switch           スイッチ(role="switch" のチェックボックス用)
+ *   .ds-switch-label     スイッチとラベルの横並び
+ *   .ds-fieldset         fieldset/legend の整形
+ *   .ds-fieldset__options fieldset内の選択肢を縦積みにする補助クラス
+ *   .ds-error-summary    フォーム先頭のエラー一覧
+ *   .ds-output-value     output要素等、現在値をテキストで示す小さな表示
+ *   input[type=date/time/month/file/range/color/number/search] の補正
+ *     (.ds-text-input と組み合わせて使う。type=range/color/file は
+ *      見た目が大きく異なるため属性セレクタで個別に補正する)
+ */
+
+/* ---------------------------------------------------------------------
+ * .ds-field: ラベル + コントロール + 補足 + エラーを縦に束ねるレイアウト
+ * 使用方法:
+ *   <div class="ds-field">
+ *     <label class="ds-label" for="id">ラベル</label>
+ *     <input class="ds-text-input" id="id" />
+ *     <p class="ds-helper-text">補足テキスト</p>
+ *   </div>
+ * ------------------------------------------------------------------- */
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-1); /* 4px: ラベル・コントロール・補足の間隔 */
+  margin-bottom: var(--ds-dimension-space-6); /* 24px: フィールド間の余白 */
+}
+
+/* .ds-field 内では .ds-helper-text / .ds-error-text の上マージンを
+   .ds-field の gap に任せるため打ち消す(二重の余白防止) */
+.ds-field > .ds-helper-text,
+.ds-field > .ds-error-text {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------
+ * 必須・任意バッジ: 色 + テキストで冗長に表現する
+ * (色だけ・記号「※」だけに頼らない。達成基準 1.4.1 / 3.3.2 対応)
+ * 使用方法:
+ *   <label class="ds-label" for="id">お名前<span class="ds-required-badge">必須</span></label>
+ * ------------------------------------------------------------------- */
+.ds-required-badge,
+.ds-optional-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: var(--ds-dimension-space-2); /* 8px */
+  padding: 0.0625rem var(--ds-dimension-space-2); /* 1px 8px */
+  border-radius: var(--ds-dimension-radius-4);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+  vertical-align: middle;
+}
+
+.ds-required-badge {
+  background-color: var(--ds-color-status-error-bg);
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-status-error);
+  color: var(--ds-color-status-error);
+}
+
+.ds-optional-badge {
+  background-color: var(--ds-color-background-secondary);
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-default);
+  color: var(--ds-color-text-secondary);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-radio: 自前描画のラジオボタン(円形)
+ * 使用方法:
+ *   <label class="ds-radio-label">
+ *     <input type="radio" class="ds-radio" name="group" />
+ *     選択肢テキスト
+ *   </label>
+ * appearance: none で既定の見た目を消し、中心ドットは ::after で描画する。
+ * ------------------------------------------------------------------- */
+.ds-radio {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  width: 1.5rem; /* 24px。ds-checkbox とサイズを揃える */
+  height: 1.5rem;
+  border: var(--ds-dimension-border-width-2) solid var(--ds-color-border-default);
+  border-radius: 50%;
+  background-color: var(--ds-color-background-primary);
+
+  display: inline-grid;
+  place-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* 中心ドット(選択状態の表現)。既定では scale(0) で非表示にしておき、
+   :checked で表示する */
+.ds-radio::after {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: var(--ds-color-action-primary);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.ds-radio:checked {
+  border-color: var(--ds-color-action-primary);
+}
+
+.ds-radio:checked::after {
+  transform: scale(1);
+}
+
+@media (hover: hover) {
+  .ds-radio:not(:disabled):hover {
+    border-color: var(--ds-color-action-primary);
+  }
+}
+
+.ds-radio:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-radio:disabled {
+  background-color: var(--ds-color-background-secondary);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+}
+
+.ds-radio:disabled::after {
+  background-color: var(--ds-color-text-disabled);
+}
+
+/* ラベルとラジオボタンの横並び配置(.ds-checkbox-label と同じ見た目ルール) */
+.ds-radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-dimension-space-2); /* 0.5rem */
+  min-height: var(--ds-dimension-target-size-min, 2.75rem); /* 押せる大きさ 44px(ラベル全体が押せる範囲) */
+  cursor: pointer;
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-16);
+}
+
+.ds-radio-label:has(.ds-radio:disabled) {
+  cursor: not-allowed;
+  color: var(--ds-color-text-disabled);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-select: 自前矢印付きセレクト
+ * 使用方法:
+ *   <span class="ds-select-wrapper">
+ *     <select class="ds-select" id="id">...</select>
+ *   </span>
+ * 矢印は background-image を使わず、::after の border 2辺 + 回転で描画する。
+ * multiple 属性の場合は複数行リスト表示に戻し、矢印は表示しない。
+ * ------------------------------------------------------------------- */
+.ds-select-wrapper {
+  position: relative;
+  display: block;
+}
+
+.ds-select {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--ds-dimension-control-height-md); /* 3rem(48px)。text-input と統一 */
+  padding: 0 2.5rem 0 var(--ds-dimension-control-padding-x); /* 右側は矢印分を確保 */
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-dimension-control-radius); /* 0.5rem(8px) */
+  background-color: var(--ds-color-background-primary);
+  color: var(--ds-color-text-body);
+  font-family: inherit;
+  font-size: var(--ds-font-size-16);
+  line-height: var(--ds-font-line-height-normal);
+
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+/* 矢印(border 2辺を45度回転させたシェブロン表現) */
+.ds-select-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.125rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-right: var(--ds-dimension-border-width-2) solid var(--ds-color-text-body);
+  border-bottom: var(--ds-dimension-border-width-2) solid var(--ds-color-text-body);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .ds-select:not(:disabled):hover {
+    border-color: var(--ds-color-border-focused);
+  }
+}
+
+.ds-select:focus-visible {
+  border-color: var(--ds-color-border-focused);
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-select:disabled {
+  background-color: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-disabled);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+}
+
+.ds-select-wrapper:has(.ds-select:disabled)::after {
+  border-color: var(--ds-color-text-disabled);
+}
+
+.ds-select[aria-invalid="true"] {
+  border-width: var(--ds-dimension-border-width-2);
+  border-color: var(--ds-color-status-error);
+}
+
+.ds-select[aria-invalid="true"]:focus-visible {
+  border-color: var(--ds-color-status-error);
+}
+
+/* multiple 属性: 独自の矢印付き外観は複数選択リストと相性が悪いため、
+   ブラウザ既定の複数行リスト表示に戻す(高さは自動、矢印は非表示) */
+.ds-select[multiple] {
+  appearance: auto;
+  -webkit-appearance: listbox;
+  height: auto;
+  min-height: 8rem;
+  padding: var(--ds-dimension-space-2) var(--ds-dimension-control-padding-x);
+  cursor: auto;
+}
+
+.ds-select-wrapper:has(.ds-select[multiple])::after {
+  content: none;
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-textarea: テキストエリア(text-input と同じボーダー/フォーカス/エラー規則)
+ * ------------------------------------------------------------------- */
+.ds-textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  padding: var(--ds-dimension-space-3) var(--ds-dimension-control-padding-x); /* 上下0.75rem 左右1rem */
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-dimension-control-radius);
+  background-color: var(--ds-color-background-primary);
+  color: var(--ds-color-text-body);
+  font-family: inherit;
+  font-size: var(--ds-font-size-16);
+  line-height: var(--ds-font-line-height-normal);
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+
+.ds-textarea::placeholder {
+  color: var(--ds-color-text-secondary);
+}
+
+@media (hover: hover) {
+  .ds-textarea:not(:disabled):hover {
+    border-color: var(--ds-color-border-focused);
+  }
+}
+
+.ds-textarea:focus-visible {
+  border-color: var(--ds-color-border-focused);
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-textarea:disabled {
+  background-color: var(--ds-color-background-secondary);
+  color: var(--ds-color-text-disabled);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+  resize: none;
+}
+
+.ds-textarea[aria-invalid="true"] {
+  border-width: var(--ds-dimension-border-width-2);
+  border-color: var(--ds-color-status-error);
+}
+
+.ds-textarea[aria-invalid="true"]:focus-visible {
+  border-color: var(--ds-color-status-error);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-switch: role="switch" を付与したチェックボックス用トグル
+ * 使用方法:
+ *   <label class="ds-switch-label">
+ *     <input type="checkbox" role="switch" class="ds-switch"
+ *            aria-checked="false" />
+ *     スイッチのラベル
+ *   </label>
+ * トラックを input 自体に描画し、ノブは ::after で描画・移動させる。
+ * ------------------------------------------------------------------- */
+.ds-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  margin: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
+  width: 2.75rem; /* 44px */
+  height: 1.5rem; /* 24px */
+  border: var(--ds-dimension-border-width-2) solid var(--ds-color-border-default);
+  border-radius: var(--ds-dimension-radius-full);
+  background-color: var(--ds-color-background-secondary);
+
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* ノブ(つまみ) */
+.ds-switch::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background-color: var(--ds-color-border-default);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.ds-switch:checked {
+  background-color: var(--ds-color-action-primary);
+  border-color: var(--ds-color-action-primary);
+}
+
+.ds-switch:checked::after {
+  transform: translateX(1rem);
+  background-color: var(--ds-color-action-on-primary);
+}
+
+@media (hover: hover) {
+  .ds-switch:not(:disabled):hover {
+    border-color: var(--ds-color-action-primary);
+  }
+
+  .ds-switch:checked:not(:disabled):hover {
+    background-color: var(--ds-color-action-primary-hover);
+    border-color: var(--ds-color-action-primary-hover);
+  }
+}
+
+.ds-switch:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-switch:disabled {
+  background-color: var(--ds-color-background-secondary);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+}
+
+.ds-switch:disabled::after {
+  background-color: var(--ds-color-text-disabled);
+}
+
+/* 移動アニメーションを抑制したい利用者向け(前庭障害配慮) */
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch,
+  .ds-switch::after {
+    transition: none;
+  }
+}
+
+.ds-switch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-dimension-space-2); /* 0.5rem */
+  min-height: var(--ds-dimension-target-size-min, 2.75rem); /* 押せる大きさ 44px */
+  cursor: pointer;
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-16);
+}
+
+.ds-switch-label:has(.ds-switch:disabled) {
+  cursor: not-allowed;
+  color: var(--ds-color-text-disabled);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-fieldset: fieldset/legend の整形(選択肢のグループ化に使用)
+ * ------------------------------------------------------------------- */
+.ds-fieldset {
+  margin: 0 0 var(--ds-dimension-space-6) 0;
+  padding: var(--ds-dimension-space-4);
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+  border-radius: var(--ds-dimension-control-radius);
+  min-width: 0;
+}
+
+.ds-fieldset legend {
+  padding: 0 var(--ds-dimension-space-2);
+  font-size: var(--ds-typography-label-size);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-typography-label-line-height);
+  color: var(--ds-color-text-body);
+}
+
+/* fieldset 内で選択肢(ラジオ・チェックボックス)を縦積みにする補助クラス */
+.ds-fieldset__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-3); /* 0.75rem */
+}
+
+/* ラベルが 44px の高さを持つので、選択肢だけを並べるときは間隔を詰める(行の間隔は 48px) */
+.ds-fieldset__options:not(:has(> :not(.ds-radio-label, .ds-checkbox-label, .ds-switch-label))) {
+  gap: var(--ds-dimension-space-1);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-error-summary: フォーム先頭のエラー一覧(role="alert" を付与して使う)
+ * 使用方法:
+ *   <div class="ds-error-summary" role="alert">
+ *     <p class="ds-error-summary__title">入力内容にエラーがあります</p>
+ *     <ul><li><a href="#id">エラー内容</a></li></ul>
+ *   </div>
+ * ------------------------------------------------------------------- */
+.ds-error-summary {
+  margin: 0 0 var(--ds-dimension-space-6) 0;
+  padding: var(--ds-dimension-space-4);
+  background-color: var(--ds-color-status-error-bg);
+  border: var(--ds-dimension-border-width-2) solid var(--ds-color-status-error);
+  border-radius: var(--ds-dimension-control-radius);
+}
+
+.ds-error-summary__title {
+  margin: 0 0 var(--ds-dimension-space-2) 0;
+  font-size: var(--ds-font-size-16);
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-color-status-error);
+}
+
+.ds-error-summary ul {
+  margin: 0;
+  padding-inline-start: var(--ds-dimension-space-6);
+}
+
+.ds-error-summary li + li {
+  margin-top: 0;
+}
+
+.ds-error-summary a {
+  /* エラー箇所へ移動するリンク。スマホでも押しやすいよう 44px の高さを取る */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-dimension-target-size-min, 2.75rem);
+  color: var(--ds-color-status-error);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .ds-error-summary a:hover {
+    color: var(--ds-color-status-error-hover);
+  }
+}
+
+.ds-error-summary a:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-output-value: output要素等、現在値を色に頼らずテキストで示す表示
+ * (レンジスライダーの現在値表示等に使用。達成基準 1.4.1 対応)
+ * ------------------------------------------------------------------- */
+.ds-output-value {
+  display: inline-block;
+  margin-inline-start: var(--ds-dimension-space-2);
+  min-width: 3em;
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-color-text-body);
+}
+
+/* ---------------------------------------------------------------------
+ * input[type=date/time/month/file/range/color/number/search] の補正
+ * text/email/tel/url/password/search/number/date/time/month は
+ * class="ds-text-input" をそのまま当てれば統一された見た目になる。
+ * range・color・file はブラウザ既定の描画方式が大きく異なるため、
+ * 属性セレクタで個別に補正する。
+ * ------------------------------------------------------------------- */
+
+/* range: 枠のある入力欄ではなくスライダーとして扱うため、
+   枠線・背景・パディングをリセットしてトラック/ノブを自前描画する */
+.ds-text-input[type="range"] {
+  height: var(--ds-dimension-target-size-min, 2.75rem); /* 44px。スマホでも押しやすい当たり判定を確保 */
+  padding: 0;
+  border: none;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.ds-text-input[type="range"]::-webkit-slider-runnable-track {
+  height: var(--ds-dimension-space-2); /* 0.5rem */
+  border-radius: var(--ds-dimension-radius-full);
+  background-color: var(--ds-color-border-default);
+}
+
+.ds-text-input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  margin-top: -0.375rem; /* トラックの太さに合わせてノブを中央に */
+  width: 1.25rem;
+  height: 1.25rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--ds-color-action-primary);
+  cursor: pointer;
+}
+
+.ds-text-input[type="range"]::-moz-range-track {
+  height: var(--ds-dimension-space-2);
+  border-radius: var(--ds-dimension-radius-full);
+  background-color: var(--ds-color-border-default);
+}
+
+.ds-text-input[type="range"]::-moz-range-thumb {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--ds-color-action-primary);
+  cursor: pointer;
+}
+
+.ds-text-input[type="range"]:focus-visible {
+  border-color: transparent;
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-text-input[type="range"]:disabled {
+  cursor: not-allowed;
+}
+
+.ds-text-input[type="range"]:disabled::-webkit-slider-thumb {
+  background-color: var(--ds-color-text-disabled);
+}
+
+.ds-text-input[type="range"]:disabled::-moz-range-thumb {
+  background-color: var(--ds-color-text-disabled);
+}
+
+/* color: スウォッチのみのボタン状コントロールとして扱う */
+.ds-text-input[type="color"] {
+  width: 4.5rem;
+  padding: var(--ds-dimension-space-1);
+  cursor: pointer;
+}
+
+.ds-text-input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.ds-text-input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: var(--ds-dimension-radius-4);
+}
+
+.ds-text-input[type="color"]::-moz-color-swatch {
+  border: none;
+  border-radius: var(--ds-dimension-radius-4);
+}
+
+/* file: ::file-selector-button をセカンダリボタン(outline)風にする */
+.ds-text-input[type="file"] {
+  display: flex;
+  align-items: center;
+  padding: var(--ds-dimension-space-2) var(--ds-dimension-control-padding-x);
+}
+
+.ds-text-input[type="file"]::file-selector-button {
+  margin-inline-end: var(--ds-dimension-space-4);
+  height: var(--ds-dimension-space-8); /* 2rem。控えめな高さ */
+  padding: 0 var(--ds-dimension-space-4);
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-action-primary);
+  border-radius: var(--ds-dimension-control-radius);
+  background-color: transparent;
+  color: var(--ds-color-action-primary);
+  font-family: inherit;
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-bold);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .ds-text-input[type="file"]:not(:disabled):hover::file-selector-button {
+    background-color: var(--ds-color-action-subtle-hover);
+    color: var(--ds-color-action-primary-hover);
+    border-color: var(--ds-color-action-primary-hover);
+  }
+}
+
+.ds-text-input[type="file"]:disabled::file-selector-button {
+  color: var(--ds-color-text-disabled);
+  border-color: var(--ds-color-border-disabled);
+  cursor: not-allowed;
+}
+
+/* date/time/month: カレンダー・時計アイコンの操作性のみ補正する
+   (枠線・高さ・パディングは .ds-text-input の既定をそのまま使う) */
+.ds-text-input[type="date"]::-webkit-calendar-picker-indicator,
+.ds-text-input[type="time"]::-webkit-calendar-picker-indicator,
+.ds-text-input[type="month"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.ds-text-input[type="date"]:disabled::-webkit-calendar-picker-indicator,
+.ds-text-input[type="time"]:disabled::-webkit-calendar-picker-indicator,
+.ds-text-input[type="month"]:disabled::-webkit-calendar-picker-indicator {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

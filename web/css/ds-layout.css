@@ -1,0 +1,197 @@
+/**
+ * ds-layout.css
+ * -----------------------------------------------------------------------
+ * サイト全体のレイアウト基盤(コンテナ・フッター・
+ * セクション区切り・グリッド・縦積みユーティリティ)。
+ * ヘッダーとメニューはここに置かない。使える形は3つだけ(docs/web-patterns.md「ページの骨組み」):
+ * Webサイト(ds-site.css)・コンソール(ds-console.css)・簡易ヘッダー(ds-simple-header.css)。
+ * ページ単位のテンプレート(トップページ等)はこのファイルの上に
+ * 組み立てる想定で、コンポーネント自体の見た目は ds-button.css /
+ * ds-card.css 等の既存コンポーネントCSSをそのまま流用する。
+ *
+ * 単一ブレークポイント 48rem(768px)でモバイルファーストに切り替える。
+ * コンテナ最大幅などレイアウト固有の寸法は semantic トークンに存在しない
+ * ため、各セレクタのローカル custom property として定義する
+ * (:root には追加せず、トークンファイルは一切変更しない)。
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+/* ---------------------------------------------------------------------
+ * .ds-container: 中央寄せの基本コンテナ
+ * data-width="narrow" で読み物向けの狭い版(本文の1行あたりの文字数を
+ * 抑え、可読性を確保する)に切り替える
+ * ------------------------------------------------------------------- */
+.ds-container {
+  --container-max: 75rem; /* 1200px相当 */
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--ds-dimension-space-4); /* 1rem */
+}
+
+@media (min-width: 48rem) {
+  .ds-container {
+    padding-inline: var(--ds-dimension-space-8); /* 2rem */
+  }
+}
+
+.ds-container[data-width="narrow"] {
+  --container-max: 45rem; /* 720px相当。長文を読みやすい行長に保つ */
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-site-footer: サイト共通フッター
+ * ------------------------------------------------------------------- */
+.ds-site-footer {
+  margin-block-start: var(--ds-dimension-space-16); /* 4rem */
+  padding-block: var(--ds-dimension-space-12) var(--ds-dimension-space-8);
+  border-block-start: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+  background: var(--ds-color-background-secondary);
+}
+
+.ds-site-footer__groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-dimension-space-8);
+}
+
+@media (min-width: 48rem) {
+  .ds-site-footer__groups {
+    /* 3〜4カラム。コンテンツ数に応じて列幅が自動調整される */
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--ds-dimension-space-6);
+  }
+}
+
+.ds-site-footer__group-title {
+  margin: 0 0 var(--ds-dimension-space-3);
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-bold);
+}
+
+.ds-site-footer__group ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-site-footer__group a {
+  /* スマホでも押しやすいよう、44px の高さを当たり判定として取る */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ds-dimension-target-size-min, 2.75rem);
+  min-width: var(--ds-dimension-target-size-min, 2.75rem);
+  color: var(--ds-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) {
+  .ds-site-footer__group a:hover {
+    color: var(--ds-color-text-link-hover);
+  }
+}
+
+.ds-site-footer__group a:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+
+.ds-site-footer__bottom {
+  margin-block-start: var(--ds-dimension-space-12);
+  padding-block-start: var(--ds-dimension-space-6);
+  border-block-start: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-typography-helper-size);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-section: セクション区切り
+ * ------------------------------------------------------------------- */
+.ds-section {
+  margin-block: var(--ds-dimension-space-16); /* 4rem */
+}
+
+.ds-section:first-child {
+  margin-block-start: 0;
+}
+
+.ds-section__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-2);
+  margin-block-end: var(--ds-dimension-space-6);
+}
+
+@media (min-width: 48rem) {
+  .ds-section__header {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+}
+
+.ds-section__title {
+  margin: 0;
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-28);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-grid: レスポンシブグリッド
+ * data-columns="2|3" で48rem以上のカラム数を指定する(未指定/48rem未満は1カラム)
+ * ------------------------------------------------------------------- */
+.ds-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--ds-dimension-space-6); /* 1.5rem */
+}
+
+@media (min-width: 48rem) {
+  .ds-grid[data-columns="2"] {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ds-grid[data-columns="3"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* サイドバー付きレイアウト。目次やページ内ナビのように内容が短い要素を
+   * 横に置く場合、均等分割(1fr 1fr)だと空白が目立ち、本文の行長も
+   * 不必要に短くなるため、サイドを固定幅にして本文へ残りを割り当てる。
+   * data-aside="end" でサイドを右側に配置する(ソース順は変えない)。 */
+  .ds-grid[data-columns="sidebar"] {
+    grid-template-columns: 16rem 1fr;
+    gap: var(--ds-dimension-space-10);
+  }
+
+  .ds-grid[data-columns="sidebar"][data-aside="end"] {
+    grid-template-columns: 1fr 16rem;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * .ds-stack: 縦積みユーティリティ
+ * data-gap="sm|md|lg" で 0.5rem / 1rem / 2rem を切り替える(既定はmd)
+ * ------------------------------------------------------------------- */
+.ds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-dimension-space-4); /* md: 1rem */
+}
+
+.ds-stack[data-gap="sm"] {
+  gap: var(--ds-dimension-space-2); /* 0.5rem */
+}
+
+.ds-stack[data-gap="lg"] {
+  gap: var(--ds-dimension-space-8); /* 2rem */
+}
+
+/* .ds-skip-link(本文へスキップするリンク)は ds-base.css で定義する(Webサイト・コンソール共通) */

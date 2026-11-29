@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- このファイルは scripts/build-pages.mjs が web/_src/ から生成します。直接編集せず、web/_src/ を編集して npm run pages を実行してください。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="共通デザインシステムを使った管理コンソールの画面見本。サンプルデータで検索・絞り込み・詳細表示を試せます。">
+  <title>概要 | サンプル Console デザイン見本</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.dark.css">
+  <link rel="stylesheet" href="../css/ds-base.css">
+  <link rel="stylesheet" href="../css/ds-button.css">
+  <link rel="stylesheet" href="../css/ds-text-input.css">
+  <link rel="stylesheet" href="../css/ds-table.css">
+  <link rel="stylesheet" href="../css/ds-dialog.css">
+  <link rel="stylesheet" href="../css/ds-breadcrumb.css">
+  <link rel="stylesheet" href="../css/ds-console.css">
+  <link rel="stylesheet" href="../css/ds-console-parts.css">
+  <script src="../js/ds-theme.js" defer></script>
+  <script src="console.js" defer></script>
+</head>
+<body class="ds-console" data-accent="1">
+  <a class="ds-skip-link" href="#main">本文へスキップ</a>
+  <!-- 上部バーの決まり(docs/usage-web.md「管理コンソールの上部バー」): 三本線 → ロゴと製品名(副題は Console)→ 製品の説明 →
+       検索欄(全体検索がある製品だけ)→ 右端の操作(製品固有のアイコンのボタン → アカウントの丸い印)。ダーク表示の切り替えは置かない(OS の設定に従う)。 -->
+  <header class="ds-console__topbar">
+    <button class="ds-menu-button ds-console__menu-button" type="button" id="menu-button" aria-controls="console-navigation" aria-expanded="false" hidden>メニュー</button>
+    <a class="ds-console__brand" href="index.html" aria-label="サンプル Console ホーム">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 24a6 6 0 0 1-1-11.9A9 9 0 0 1 24.5 10 7 7 0 0 1 25 24H8Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m12 18 4-4 4 4m-4-4v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>サンプル <span class="ds-console__brand-sub">Console</span></span>
+    </a>
+    <div class="ds-console__workspace"><span>ホームラボ <span class="ds-console__muted">/ 管理コンソール</span></span></div>
+    <div class="ds-console__top-actions">
+      <details class="ds-console__menu-anchor">
+        <summary class="ds-console__avatar" aria-label="アカウント(山田 花子)">山</summary>
+        <div class="ds-console__menu">
+          <div class="ds-console__menu-head"><div>山田 花子<small>管理者</small></div></div>
+          <a class="ds-console__menu-item" href="guide.html">アカウントの設定</a>
+          <button class="ds-console__menu-item" type="button" data-separated>ログアウト</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="ds-console__layout">
+    <aside class="ds-console__sidebar">
+      <details class="ds-console__navigation" id="console-navigation" open>
+        <summary>コンソールメニュー</summary>
+        <nav aria-label="コンソール内の移動">
+          <p class="ds-console__nav-label">ワークスペース</p>
+          <a href="overview.html" data-nav="overview" aria-current="page"><span aria-hidden="true">◫</span>概要</a>
+          <p class="ds-console__nav-label">アプリケーション</p>
+          <a href="index.html" data-nav="services"><span aria-hidden="true">▣</span>サービス<span class="ds-console__nav-count" id="nav-count">6</span></a>
+          <a href="activity.html" data-nav="activity"><span aria-hidden="true">≡</span>更新履歴</a>
+          <a href="logs.html" data-nav="logs"><span aria-hidden="true">⌘</span>ログ</a>
+          <p class="ds-console__nav-label">この見本について</p>
+          <a href="guide.html" data-nav="guide"><span aria-hidden="true">?</span>画面の使い方</a>
+          <a href="parts.html" data-nav="parts"><span aria-hidden="true">▤</span>追加部品</a>
+          <a href="mobile.html" data-nav="mobile"><span aria-hidden="true">▯</span>スマホ向け部品</a>
+        </nav>
+      </details>
+      <div class="ds-console__sidebar-foot">
+        <span class="ds-console__demo-label">DESIGN PREVIEW</span>
+        <p>サンプルデータ<br>実環境には接続しません</p>
+        <a href="../index.html">デザインシステムへ <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <main class="ds-console__main" id="main" tabindex="-1">
+      <nav class="ds-breadcrumb ds-console__breadcrumb" aria-label="現在位置"><ol><li><span>ホームラボ</span></li><li><span>ワークスペース</span></li><li><span aria-current="page">概要</span></li></ol></nav>
+      <div class="ds-console__page-heading">
+        <div><p class="ds-console__eyebrow">WORKSPACE / OVERVIEW</p><h1 id="page-title">概要</h1><p class="ds-console__lead">ワークスペース全体の稼働状況と、最近の変更を確認します。</p></div>
+      </div>
+        <div class="ds-console__notice"><span class="ds-console__notice-mark" aria-hidden="true">i</span><p><strong>デザイン見本</strong> — 表示内容はすべてサンプルです。操作はこのページ内だけに反映され、ページを移ると元に戻ります。</p></div>
+      <dl class="ds-console__stats">
+        <div><dt>すべてのサービス</dt><dd><span id="stat-total">6</span><span class="ds-console__stat-note">サービス</span></dd></div>
+        <div><dt><span class="ds-console__dot" data-status="ready" aria-hidden="true"></span>稼働中</dt><dd><span id="stat-ready">4</span><span class="ds-console__stat-note">正常に稼働</span></dd></div>
+        <div><dt><span class="ds-console__dot" data-status="deploying" aria-hidden="true"></span>デプロイ中</dt><dd><span id="stat-deploying">1</span><span class="ds-console__stat-note">更新を適用中</span></dd></div>
+        <div><dt><span class="ds-console__dot" data-status="warning" aria-hidden="true"></span>要確認</dt><dd><span id="stat-warning">1</span><span class="ds-console__stat-note">状態を確認</span></dd></div>
+      </dl>
+      <div class="ds-console__lower-grid">
+        <section class="ds-console__panel" aria-labelledby="recent-title">
+          <div class="ds-console__section-head"><h2 id="recent-title">最近の更新</h2><a href="activity.html">更新履歴をすべて見る <span aria-hidden="true">→</span></a></div>
+          <ol class="ds-console__timeline">
+            <li><span class="ds-console__timeline-icon" data-status="deploying" aria-hidden="true">↑</span><div><h3>image-worker のデプロイを開始</h3><p>リビジョン 00005 の起動を待っています。</p><time datetime="2026-10-27T10:41:00Z">10:41 UTC</time></div></li>
+            <li><span class="ds-console__timeline-icon" data-status="ready" aria-hidden="true">✓</span><div><h3>web-frontend を更新</h3><p>リビジョン 00012 にトラフィックを切り替えました。</p><time datetime="2026-10-27T10:38:00Z">10:38 UTC</time></div></li>
+            <li><span class="ds-console__timeline-icon" data-status="warning" aria-hidden="true">!</span><div><h3>notification-api の応答に遅延</h3><p>直近のログで外部接続の状態を確認してください。</p><time datetime="2026-10-27T10:36:00Z">10:36 UTC</time></div></li>
+          </ol>
+        </section>
+        <section class="ds-console__panel" aria-labelledby="next-title">
+          <div class="ds-console__section-head"><h2 id="next-title">次の操作</h2></div>
+          <div class="ds-console__guide-content"><p>要確認のサービスが 1 件あります。状態の理由を読み、関連ログを確認してください。</p><ul class="ds-console__link-list"><li><a href="index.html">サービス一覧へ <span aria-hidden="true">→</span></a></li><li><a href="logs.html">ログを確認 <span aria-hidden="true">→</span></a></li></ul></div>
+        </section>
+      </div>
+      <footer class="ds-console__footer"><span>サンプル Console · デザイン見本</span><a href="../index.html">Webサイトとコンソールの設計方針</a></footer>
+      <noscript><p class="ds-console__notice">JavaScript が無効です。一覧とログは閲覧できます。検索・詳細表示・サンプル追加には JavaScript が必要です。</p></noscript>
+      <p class="ds-console__sr-only" id="action-status" role="status" aria-live="polite"></p>
+    </main>
+  </div>
+
+</body>
+</html>

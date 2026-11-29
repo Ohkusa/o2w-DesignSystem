@@ -1,0 +1,296 @@
+{
+  "color": {
+    "background": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.900}",
+        "$description": "背景色 基本(ダークテーマ)"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.800}",
+        "$description": "背景色 セカンダリ(ダークテーマ、基本背景よりわずかに明るく段差をつける)"
+      }
+    },
+    "text": {
+      "body": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.100}",
+        "$description": "本文テキスト色(ダークテーマ、背景とのコントラスト比 約14:1)"
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.300}",
+        "$description": "補足テキスト色(ダークテーマ、コントラスト比 約8.3:1)"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.600}",
+        "$description": "非活性テキスト色(ダークテーマ、非活性のため意図的に低コントラスト)"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.300}",
+        "$description": "リンクテキスト色(ダークテーマ、コントラスト比 約8.8:1)"
+      },
+      "link-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.200}",
+        "$description": "リンクテキスト ホバー時(ダークテーマ、linkよりさらに明るく)"
+      },
+      "link-visited": {
+        "$type": "color",
+        "$value": "{color.primitive.purple.300}",
+        "$description": "訪問済みリンクテキスト色(ダークテーマ、暗い背景上で読める明るい紫)"
+      },
+      "on-fill": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.900}",
+        "$description": "塗りつぶし背景(明るいアクション色等)上のテキスト色(ダークテーマ)"
+      }
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.400}",
+        "$description": "プライマリアクションの背景色(ダークテーマ、暗い背景上で目立つ明るい階調。on-primaryとの WCAG AA コントラスト比(4.5:1)確保のため blue.500 から変更、実測比 約6.1:1)"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.300}",
+        "$description": "プライマリアクション ホバー時(ダークテーマ、primaryよりさらに明るくする)"
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.200}",
+        "$description": "プライマリアクション 押下時(ダークテーマ、hoverより明るくし、塗り上の文字とsubtle-hover上の文字の両方で4.5:1以上を確保する)"
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.900}",
+        "$description": "プライマリアクション上のテキスト・アイコン色(ダークテーマ、明るい塗りに対して濃色テキストでAA相当のコントラストを確保)"
+      },
+      "subtle-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.800}",
+        "$description": "枠線・テキストのみのボタン等における控えめなホバー背景色(ダークテーマ、solid-gray系の暗色。同時にラベル色を action.primary-hover に切り替えることでAAコントラストを確保する)"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.500}",
+        "$description": "枠線 基本(ダークテーマ、コントラスト比 約4.3:1)"
+      },
+      "focused": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.400}",
+        "$description": "枠線 フォーカス時(ダークテーマ)"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.700}",
+        "$description": "枠線 非活性(ダークテーマ)"
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.800}",
+        "$description": "区切り線(ダークテーマ、背景に近い控えめな明度差)"
+      }
+    },
+    "status": {
+      "error": {
+        "$type": "color",
+        "$value": "{color.primitive.red.500}",
+        "$description": "エラー状態(ダークテーマ、暗い背景上で視認できる明るい赤)"
+      },
+      "error-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.red.400}",
+        "$description": "エラー状態 ホバー時(ダークテーマ)"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{color.primitive.green.400}",
+        "$description": "成功状態(ダークテーマ)"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.500}",
+        "$description": "警告状態(ダークテーマ)"
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.300}",
+        "$description": "情報通知(ダークテーマ)"
+      },
+      "error-bg": {
+        "$type": "color",
+        "$value": "{color.primitive.red.1200}",
+        "$description": "エラー通知の背景色(ダークテーマ、暗い赤で本文が読める明度差を確保)"
+      },
+      "success-bg": {
+        "$type": "color",
+        "$value": "{color.primitive.green.1200}",
+        "$description": "成功通知の背景色(ダークテーマ)"
+      },
+      "warning-bg": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.1200}",
+        "$description": "警告通知の背景色(ダークテーマ)"
+      },
+      "info-bg": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.1200}",
+        "$description": "情報通知の背景色(ダークテーマ)"
+      }
+    },
+    "highlight": {
+      "mark": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.1100}",
+        "$description": "mark要素等のハイライト背景色(ダークテーマ、暗い黄で本文色が読める)"
+      }
+    },
+    "accent": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.400}",
+        "$description": "セクション識別用アクセント1(ホーム等)。濃色文字とのコントラスト比 約6.1:1(ダークテーマ)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.primitive.green.400}",
+        "$description": "セクション識別用アクセント2(お知らせ等)。濃色文字とのコントラスト比 約7.1:1(ダークテーマ)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.primitive.purple.400}",
+        "$description": "セクション識別用アクセント3(研究成果等)。濃色文字とのコントラスト比 約6.7:1(ダークテーマ)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.primitive.red.400}",
+        "$description": "セクション識別用アクセント4(採用情報等)。濃色文字とのコントラスト比 約6.5:1(ダークテーマ)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.400}",
+        "$description": "セクション識別用アクセント5(リンク集等)。濃色文字とのコントラスト比 約11.1:1(ダークテーマ)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.primitive.light-blue.400}",
+        "$description": "セクション識別用アクセント6(ライトブルー)。濃色文字(on-accent)と4.5:1以上(ダークテーマ)"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.primitive.cyan.400}",
+        "$description": "セクション識別用アクセント7(シアン)。濃色文字(on-accent)と4.5:1以上(ダークテーマ)"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.primitive.orange.400}",
+        "$description": "セクション識別用アクセント8(オレンジ)。濃色文字(on-accent)と4.5:1以上(ダークテーマ)"
+      },
+      "9": {
+        "$type": "color",
+        "$value": "{color.primitive.magenta.400}",
+        "$description": "セクション識別用アクセント9(マゼンタ)。濃色文字(on-accent)と4.5:1以上(ダークテーマ)"
+      },
+      "10": {
+        "$type": "color",
+        "$value": "{color.primitive.lime.400}",
+        "$description": "セクション識別用アクセント10(ライム)。濃色文字(on-accent)と4.5:1以上(ダークテーマ)"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.900}",
+        "$description": "アクセント背景上の文字・アイコン色。明るいアクセント色に対し濃色文字でAAを確保(ダークテーマ)"
+      }
+    },
+    "chart": {
+      "1": {
+        "$type": "color",
+        "$value": "{color.primitive.blue.400}",
+        "$description": "グラフの系列1(青。accent.1 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "{color.primitive.red.400}",
+        "$description": "グラフの系列2(赤。accent.4 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "{color.primitive.light-blue.400}",
+        "$description": "グラフの系列3(ライトブルー。accent.6 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.400}",
+        "$description": "グラフの系列4(黄土。accent.5 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "{color.primitive.cyan.400}",
+        "$description": "グラフの系列5(シアン。accent.7 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "{color.primitive.orange.400}",
+        "$description": "グラフの系列6(オレンジ。accent.8 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ)"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "{color.primitive.purple.400}",
+        "$description": "グラフの系列7(紫。accent.3 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ)"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.primitive.green.400}",
+        "$description": "グラフの系列8(緑。accent.2 と同じ色)。背景と3:1以上。隣の系列と、色覚の型(P・D・T)の見え方でも色の差が出る順(ダークテーマ)"
+      }
+    },
+    "sidebar": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.primitive.black}",
+        "$description": "サイドバーナビの背景色。ダークテーマでは本文背景よりさらに暗くして境界を作る(ダークテーマ)"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.100}",
+        "$description": "サイドバーナビの文字色(ダークテーマ)"
+      },
+      "text-hover": {
+        "$type": "color",
+        "$value": "{color.primitive.white}",
+        "$description": "サイドバーナビ ホバー時の文字色(ダークテーマ)"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.800}",
+        "$description": "サイドバーナビの項目の区切り線(ダークテーマ)"
+      },
+      "hover-background": {
+        "$type": "color",
+        "$value": "{color.primitive.solid-gray.900}",
+        "$description": "サイドバーナビ ホバー時の背景色。sidebar.text と 4.5:1 以上(ダークテーマ)"
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$type": "color",
+        "$value": "#00000080",
+        "$description": "ダイアログ・ドロワーの背後を覆う半透明の黒(50%)(ダークテーマ)"
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.primitive.yellow.500}",
+        "$description": "フォーカスリング色(ダークテーマ、コントラスト比 約9.4:1)"
+      }
+    }
+  }
+}

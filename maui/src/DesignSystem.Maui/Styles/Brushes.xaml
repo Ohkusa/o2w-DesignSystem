@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Brushes.xaml
+  セマンティックカラートークン(Color 型)を SolidColorBrush 化したブラシリソース。
+  MAUI の Border.Stroke / Border.Background / Shape.Stroke などは Brush 型のため、
+  Color トークンを直接 AppThemeBinding すると型が一致しない。本ファイルの
+  DsBrush* を介して Brush→Brush で束縛することで型不一致を回避する。
+  キー名は対応する Color トークン(DsColor*)と 1:1 対応させている。
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- background -->
+  <SolidColorBrush x:Key="DsBrushBackgroundPrimaryLight" Color="{StaticResource DsColorBackgroundPrimaryLight}" />
+  <SolidColorBrush x:Key="DsBrushBackgroundPrimaryDark" Color="{StaticResource DsColorBackgroundPrimaryDark}" />
+  <SolidColorBrush x:Key="DsBrushBackgroundSecondaryLight" Color="{StaticResource DsColorBackgroundSecondaryLight}" />
+  <SolidColorBrush x:Key="DsBrushBackgroundSecondaryDark" Color="{StaticResource DsColorBackgroundSecondaryDark}" />
+
+  <!-- text -->
+  <SolidColorBrush x:Key="DsBrushTextBodyLight" Color="{StaticResource DsColorTextBodyLight}" />
+  <SolidColorBrush x:Key="DsBrushTextBodyDark" Color="{StaticResource DsColorTextBodyDark}" />
+  <SolidColorBrush x:Key="DsBrushTextSecondaryLight" Color="{StaticResource DsColorTextSecondaryLight}" />
+  <SolidColorBrush x:Key="DsBrushTextSecondaryDark" Color="{StaticResource DsColorTextSecondaryDark}" />
+  <SolidColorBrush x:Key="DsBrushTextDisabledLight" Color="{StaticResource DsColorTextDisabledLight}" />
+  <SolidColorBrush x:Key="DsBrushTextDisabledDark" Color="{StaticResource DsColorTextDisabledDark}" />
+  <SolidColorBrush x:Key="DsBrushTextOnFillLight" Color="{StaticResource DsColorTextOnFillLight}" />
+  <SolidColorBrush x:Key="DsBrushTextOnFillDark" Color="{StaticResource DsColorTextOnFillDark}" />
+
+  <!-- action -->
+  <SolidColorBrush x:Key="DsBrushActionPrimaryLight" Color="{StaticResource DsColorActionPrimaryLight}" />
+  <SolidColorBrush x:Key="DsBrushActionPrimaryDark" Color="{StaticResource DsColorActionPrimaryDark}" />
+  <SolidColorBrush x:Key="DsBrushActionPrimaryHoverLight" Color="{StaticResource DsColorActionPrimaryHoverLight}" />
+  <SolidColorBrush x:Key="DsBrushActionPrimaryHoverDark" Color="{StaticResource DsColorActionPrimaryHoverDark}" />
+  <SolidColorBrush x:Key="DsBrushActionPrimaryActiveLight" Color="{StaticResource DsColorActionPrimaryActiveLight}" />
+  <SolidColorBrush x:Key="DsBrushActionPrimaryActiveDark" Color="{StaticResource DsColorActionPrimaryActiveDark}" />
+  <SolidColorBrush x:Key="DsBrushActionOnPrimaryLight" Color="{StaticResource DsColorActionOnPrimaryLight}" />
+  <SolidColorBrush x:Key="DsBrushActionOnPrimaryDark" Color="{StaticResource DsColorActionOnPrimaryDark}" />
+  <SolidColorBrush x:Key="DsBrushActionSubtleHoverLight" Color="{StaticResource DsColorActionSubtleHoverLight}" />
+  <SolidColorBrush x:Key="DsBrushActionSubtleHoverDark" Color="{StaticResource DsColorActionSubtleHoverDark}" />
+
+  <!-- border -->
+  <SolidColorBrush x:Key="DsBrushBorderDefaultLight" Color="{StaticResource DsColorBorderDefaultLight}" />
+  <SolidColorBrush x:Key="DsBrushBorderDefaultDark" Color="{StaticResource DsColorBorderDefaultDark}" />
+  <SolidColorBrush x:Key="DsBrushBorderFocusedLight" Color="{StaticResource DsColorBorderFocusedLight}" />
+  <SolidColorBrush x:Key="DsBrushBorderFocusedDark" Color="{StaticResource DsColorBorderFocusedDark}" />
+  <SolidColorBrush x:Key="DsBrushBorderDisabledLight" Color="{StaticResource DsColorBorderDisabledLight}" />
+  <SolidColorBrush x:Key="DsBrushBorderDisabledDark" Color="{StaticResource DsColorBorderDisabledDark}" />
+  <SolidColorBrush x:Key="DsBrushBorderDividerLight" Color="{StaticResource DsColorBorderDividerLight}" />
+  <SolidColorBrush x:Key="DsBrushBorderDividerDark" Color="{StaticResource DsColorBorderDividerDark}" />
+
+  <!-- status -->
+  <SolidColorBrush x:Key="DsBrushStatusErrorLight" Color="{StaticResource DsColorStatusErrorLight}" />
+  <SolidColorBrush x:Key="DsBrushStatusErrorDark" Color="{StaticResource DsColorStatusErrorDark}" />
+
+  <!-- focus -->
+  <SolidColorBrush x:Key="DsBrushFocusRingLight" Color="{StaticResource DsColorFocusRingLight}" />
+  <SolidColorBrush x:Key="DsBrushFocusRingDark" Color="{StaticResource DsColorFocusRingDark}" />
+
+  <!-- 透明ブラシ(フォーカスリング未表示時に使用) -->
+  <SolidColorBrush x:Key="DsBrushTransparent" Color="Transparent" />
+
+</ResourceDictionary>

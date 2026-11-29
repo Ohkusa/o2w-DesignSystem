@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- このファイルは scripts/build-pages.mjs が web/_src/ から生成します。直接編集せず、web/_src/ を編集して npm run pages を実行してください。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="サンプル研究所へのお問い合わせフォームの見本です。">
+  <title>お問い合わせ | サンプル研究所</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.dark.css">
+  <link rel="stylesheet" href="../css/ds-base.css">
+  <link rel="stylesheet" href="../css/ds-button.css">
+  <link rel="stylesheet" href="../css/ds-typography.css">
+  <link rel="stylesheet" href="../css/ds-link.css">
+  <link rel="stylesheet" href="../css/ds-card.css">
+  <link rel="stylesheet" href="../css/ds-badge.css">
+  <link rel="stylesheet" href="../css/ds-pagination.css">
+  <link rel="stylesheet" href="../css/ds-notification.css">
+  <link rel="stylesheet" href="../css/ds-table.css">
+  <link rel="stylesheet" href="../css/ds-layout.css">
+  <link rel="stylesheet" href="../css/ds-page-header.css">
+  <link rel="stylesheet" href="../css/ds-hero.css">
+  <link rel="stylesheet" href="../css/ds-article.css">
+  <link rel="stylesheet" href="../css/ds-text-input.css">
+  <link rel="stylesheet" href="../css/ds-checkbox.css">
+  <link rel="stylesheet" href="../css/ds-form.css">
+  <link rel="stylesheet" href="../css/ds-site.css">
+  <script src="../js/ds-theme.js" defer></script>
+  <script src="../js/ds-site.js" defer></script>
+</head>
+<body class="ds-site" data-accent="1">
+<a class="ds-skip-link" href="#main">本文へスキップ</a>
+<header class="ds-site__header"><div class="ds-site__wrap ds-site__header-inner"><button class="ds-menu-button ds-site__toggle" type="button" aria-expanded="false" aria-controls="site-nav">メニュー</button><a class="ds-site__brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M3 20 20 3l17 17-17 17Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="currentColor"/></svg><span>サンプル研究所<small>SAMPLE RESEARCH INSTITUTE</small></span></a><nav class="ds-site__nav" id="site-nav" aria-label="メインナビゲーション"><a href="index.html">ホーム</a><a href="about.html">研究所について</a><a href="publications.html">研究成果</a><a href="news-list.html">お知らせ</a><a href="careers.html">採用情報</a><a href="contact.html" aria-current="page">お問い合わせ</a></nav></div></header>
+<main class="ds-site__main" id="main" tabindex="-1">
+<div class="ds-page-header">
+        <h1 class="ds-page-header__title">お問い合わせ</h1>
+        <p class="ds-page-header__lead">
+          研究内容・取材・採用に関するお問い合わせフォームの見本です。
+        </p>
+      </div>
+
+      <div class="ds-page-panel" data-width="narrow">
+
+        <p>
+          必要な情報と入力形式を確認しながら、フォームの操作をお試しいただけます。
+        </p>
+
+        <p class="ds-site__notice">入力確認の見本です。入力した内容は保存・送信されません。実際の個人情報は入力しないでください。</p><form id="contact-form">
+
+          <div class="ds-field">
+            <label class="ds-label" for="contact-name">
+              お名前<span class="ds-required-badge">必須</span>
+            </label>
+            <input class="ds-text-input" type="text" id="contact-name" name="contact-name"
+                   autocomplete="name" required>
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-label" for="contact-email">
+              メールアドレス<span class="ds-required-badge">必須</span>
+            </label>
+            <p class="ds-helper-text" id="contact-email-hint">
+              メールアドレス形式で入力します(例: name@example.com)。見本のため実際の返信はありません。
+            </p>
+            <input class="ds-text-input" type="email" id="contact-email" name="contact-email"
+                   autocomplete="email" inputmode="email"
+                   required
+                   aria-describedby="contact-email-hint">
+            
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-label" for="contact-tel">
+              電話番号<span class="ds-optional-badge">任意</span>
+            </label>
+            <p class="ds-helper-text" id="contact-tel-hint">
+              半角数字とハイフンで入力します(例: 03-1234-5678)。任意入力欄の見本です。
+            </p>
+            <input class="ds-text-input" type="tel" id="contact-tel" name="contact-tel"
+                   autocomplete="tel" inputmode="tel" aria-describedby="contact-tel-hint">
+          </div>
+
+          <fieldset class="ds-fieldset">
+            <legend>お問い合わせ種別<span class="ds-required-badge">必須</span></legend>
+            <div class="ds-fieldset__options">
+              <label class="ds-radio-label">
+                <input class="ds-radio" type="radio" name="contact-category" value="general" required>
+                一般のお問い合わせ
+              </label>
+              <label class="ds-radio-label">
+                <input class="ds-radio" type="radio" name="contact-category" value="press">
+                取材に関するお問い合わせ
+              </label>
+              <label class="ds-radio-label">
+                <input class="ds-radio" type="radio" name="contact-category" value="careers">
+                採用に関するお問い合わせ
+              </label>
+              <label class="ds-radio-label">
+                <input class="ds-radio" type="radio" name="contact-category" value="other">
+                その他
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="ds-field">
+            <label class="ds-label" for="contact-message">
+              お問い合わせ内容<span class="ds-required-badge">必須</span>
+            </label>
+            <p class="ds-helper-text" id="contact-message-hint">
+              具体的な内容を2,000文字以内でご記入ください。
+            </p>
+            <textarea class="ds-textarea" id="contact-message" name="contact-message"
+                      maxlength="2000" required aria-describedby="contact-message-hint"></textarea>
+          </div>
+
+          <div class="ds-field">
+            <label class="ds-checkbox-label">
+              <input class="ds-checkbox" type="checkbox" id="contact-agree" name="contact-agree" required>
+              このフォームが送信されないデザイン見本であることを確認しました<span class="ds-required-badge">必須</span>
+            </label>
+          </div>
+
+          <button class="ds-button" type="submit" disabled data-variant="solid-fill">入力内容を確認する</button>
+
+        </form><p id="contact-status" class="ds-site__notice" role="status" tabindex="-1" hidden></p><noscript><p>入力確認にはJavaScriptが必要です。この見本から内容は送信されません。</p></noscript>
+
+        <section class="ds-section" aria-labelledby="contact-other-heading">
+          <div class="ds-section__header">
+            <h2 class="ds-section__title" id="contact-other-heading">連絡先の掲載例</h2>
+          </div>
+          <dl class="ds-definition-list">
+            <dt>電話</dt>
+            <dd>03-1234-5678(架空の番号です。発信しないでください)</dd>
+            <dt>メールアドレス</dt>
+            <dd>info@example.com</dd>
+          </dl>
+        </section>
+
+      </div>
+</main>
+<footer class="ds-site-footer"><div class="ds-site__wrap"><div class="ds-site-footer__groups"><div class="ds-site-footer__group"><p class="ds-site-footer__group-title">サンプル研究所</p><ul><li><a href="about.html">研究所について</a></li><li><a href="about.html#history">沿革</a></li><li><a href="about.html#access">アクセス</a></li></ul></div><div class="ds-site-footer__group"><p class="ds-site-footer__group-title">研究と活動</p><ul><li><a href="publications.html">研究成果</a></li><li><a href="news-list.html">お知らせ</a></li><li><a href="links.html">関連リンク</a></li></ul></div><div class="ds-site-footer__group"><p class="ds-site-footer__group-title">研究に関わる</p><ul><li><a href="careers.html">採用情報</a></li><li><a href="contact.html">お問い合わせ</a></li></ul></div><div class="ds-site-footer__group"><p class="ds-site-footer__group-title">デザインシステム</p><ul><li><a href="../index.html">デザインの入口</a></li><li><a href="../console/index.html">コンソールの見本</a></li><li><a href="../demo/index.html">共通コンポーネント</a></li></ul></div></div><div class="ds-site-footer__bottom"><p>© 2026 Sample Research Institute</p><p>架空の研究所を題材にしたWebサイトの見本です。</p></div></div></footer>
+</body>
+</html>

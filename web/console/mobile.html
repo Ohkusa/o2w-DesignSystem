@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- このファイルは scripts/build-pages.mjs が web/_src/ から生成します。直接編集せず、web/_src/ を編集して npm run pages を実行してください。 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="スマートフォン向け部品(ds-mobile.css)の見本。分類のチップ、表のカード表示、絞り込みの開閉、画面下に残る操作の列を確認できます。">
+  <title>在庫一覧 | スマホ向け部品の見本</title>
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="../tokens/tokens.dark.css">
+  <link rel="stylesheet" href="../css/ds-base.css">
+  <link rel="stylesheet" href="../css/ds-button.css">
+  <link rel="stylesheet" href="../css/ds-text-input.css">
+  <link rel="stylesheet" href="../css/ds-checkbox.css">
+  <link rel="stylesheet" href="../css/ds-form.css">
+  <link rel="stylesheet" href="../css/ds-link.css">
+  <link rel="stylesheet" href="../css/ds-table.css">
+  <link rel="stylesheet" href="../css/ds-dialog.css">
+  <link rel="stylesheet" href="../css/ds-breadcrumb.css">
+  <link rel="stylesheet" href="../css/ds-console.css">
+  <link rel="stylesheet" href="../css/ds-console-parts.css">
+  <link rel="stylesheet" href="../css/ds-mobile.css">
+  <link rel="stylesheet" href="mobile-demo.css">
+  <script src="../js/ds-theme.js" defer></script>
+  <script src="console.js" defer></script>
+</head>
+<body class="ds-console" data-accent="9">
+  <!-- 上部バーとメニューは console/index.html と同じ形(スマホ専用のメニューは作らない)。 -->
+  <a class="ds-skip-link" href="#main">本文へスキップ</a>
+  <!-- 上部バーの決まり(docs/usage-web.md「管理コンソールの上部バー」): 三本線 → ロゴと製品名(副題は Console)→ 製品の説明 →
+       検索欄(全体検索がある製品だけ)→ 右端の操作(製品固有のアイコンのボタン → アカウントの丸い印)。ダーク表示の切り替えは置かない(OS の設定に従う)。 -->
+  <header class="ds-console__topbar">
+    <button class="ds-menu-button ds-console__menu-button" type="button" id="menu-button" aria-controls="console-navigation" aria-expanded="false" hidden>メニュー</button>
+    <a class="ds-console__brand" href="index.html" aria-label="サンプル Console ホーム">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 24a6 6 0 0 1-1-11.9A9 9 0 0 1 24.5 10 7 7 0 0 1 25 24H8Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m12 18 4-4 4 4m-4-4v10" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span>サンプル <span class="ds-console__brand-sub">Console</span></span>
+    </a>
+    <div class="ds-console__workspace"><span>ホームラボ <span class="ds-console__muted">/ 管理コンソール</span></span></div>
+    <div class="ds-console__top-actions">
+      <details class="ds-console__menu-anchor">
+        <summary class="ds-console__avatar" aria-label="アカウント(山田 花子)">山</summary>
+        <div class="ds-console__menu">
+          <div class="ds-console__menu-head"><div>山田 花子<small>管理者</small></div></div>
+          <a class="ds-console__menu-item" href="guide.html">アカウントの設定</a>
+          <button class="ds-console__menu-item" type="button" data-separated>ログアウト</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="ds-console__layout">
+    <aside class="ds-console__sidebar">
+      <details class="ds-console__navigation" id="console-navigation" open>
+        <summary>コンソールメニュー</summary>
+        <nav aria-label="コンソール内の移動">
+          <p class="ds-console__nav-label">ワークスペース</p>
+          <a href="overview.html" data-nav="overview"><span aria-hidden="true">◫</span>概要</a>
+          <p class="ds-console__nav-label">アプリケーション</p>
+          <a href="index.html" data-nav="services"><span aria-hidden="true">▣</span>サービス<span class="ds-console__nav-count" id="nav-count">6</span></a>
+          <a href="activity.html" data-nav="activity"><span aria-hidden="true">≡</span>更新履歴</a>
+          <a href="logs.html" data-nav="logs"><span aria-hidden="true">⌘</span>ログ</a>
+          <p class="ds-console__nav-label">この見本について</p>
+          <a href="guide.html" data-nav="guide"><span aria-hidden="true">?</span>画面の使い方</a>
+          <a href="parts.html" data-nav="parts"><span aria-hidden="true">▤</span>追加部品</a>
+          <a href="mobile.html" data-nav="mobile" aria-current="page"><span aria-hidden="true">▯</span>スマホ向け部品</a>
+        </nav>
+      </details>
+      <div class="ds-console__sidebar-foot">
+        <span class="ds-console__demo-label">DESIGN PREVIEW</span>
+        <p>サンプルデータ<br>実環境には接続しません</p>
+        <a href="../index.html">デザインシステムへ <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <main class="ds-console__main" id="main" tabindex="-1">
+      <nav class="ds-breadcrumb ds-console__breadcrumb" aria-label="現在位置"><ol><li><a href="overview.html">ホームラボ</a></li><li><span>この見本について</span></li><li><span aria-current="page">スマホ向け部品</span></li></ol></nav>
+    <div class="ds-console__page-heading">
+      <div><h1>在庫一覧</h1><p class="ds-console__lead">スマホ向け部品の見本です。表示している品目は架空のサンプルです。</p></div>
+    </div>
+
+    <ul class="ds-chips" aria-label="分類で絞り込む" id="chips">
+      <li><button type="button" aria-pressed="true" data-kind="all">すべて <small>6</small></button></li>
+      <li><button type="button" aria-pressed="false" data-kind="電池">電池 <small>2</small></button></li>
+      <li><button type="button" aria-pressed="false" data-kind="ケーブル">ケーブル <small>2</small></button></li>
+      <li><button type="button" aria-pressed="false" data-kind="文具">文具 <small>1</small></button></li>
+      <li><button type="button" aria-pressed="false" data-kind="清掃">清掃用品 <small>1</small></button></li>
+    </ul>
+
+    <form class="mobile-filters" role="search" aria-label="在庫の絞り込み" action="#" onsubmit="return false">
+      <div class="ds-field mobile-filters__search">
+        <label class="ds-label" for="q">品名・型番</label>
+        <input class="ds-text-input" type="search" id="q" name="q" autocomplete="off">
+      </div>
+      <button class="ds-button ds-mobile-toggle" data-variant="outline" type="button" aria-expanded="false" aria-controls="more-filters" hidden>条件</button>
+      <div class="ds-mobile-collapse" id="more-filters">
+        <div class="ds-field">
+          <label class="ds-label" for="place">置き場所</label>
+          <div class="ds-select-wrapper"><select class="ds-select" id="place"><option>すべて</option><option>棚A</option><option>棚B</option></select></div>
+        </div>
+        <label class="ds-checkbox-label"><input class="ds-checkbox" type="checkbox" id="low"> 発注点以下だけ</label>
+      </div>
+    </form>
+
+    <p class="ds-console__results" role="status" id="count">6 件</p>
+    <div class="ds-table-scroll" tabindex="0" role="region" aria-label="在庫の一覧">
+      <table class="ds-table" data-mobile="cards" role="table" id="items">
+        <caption class="ds-console__sr-only">在庫の一覧</caption>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">品名</th><th scope="col" role="columnheader">分類</th><th scope="col" role="columnheader">置き場所</th><th scope="col" role="columnheader">現在数</th><th scope="col" role="columnheader">発注点</th><th scope="col" role="columnheader"><span class="ds-console__sr-only">操作</span></th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row" data-kind="電池"><td role="cell" data-cell="title">単3形 アルカリ乾電池</td><td role="cell" data-label="分類">電池</td><td role="cell" data-label="置き場所">棚A</td><td role="cell" data-label="現在数"><span class="mobile-qty mobile-low">3 本</span></td><td role="cell" data-label="発注点">8 本</td><td role="cell" data-cell="actions"><button class="ds-button" data-variant="outline" type="button" aria-label="単3形 アルカリ乾電池を 1 減らす">−</button><button class="ds-button" data-variant="outline" type="button" aria-label="単3形 アルカリ乾電池を 1 増やす">＋</button></td></tr>
+          <tr role="row" data-kind="電池"><td role="cell" data-cell="title">単4形 ニッケル水素電池</td><td role="cell" data-label="分類">電池</td><td role="cell" data-label="置き場所">棚A</td><td role="cell" data-label="現在数"><span class="mobile-qty">12 本</span></td><td role="cell" data-label="発注点">4 本</td><td role="cell" data-cell="actions"><button class="ds-button" data-variant="outline" type="button" aria-label="単4形 ニッケル水素電池を 1 減らす">−</button><button class="ds-button" data-variant="outline" type="button" aria-label="単4形 ニッケル水素電池を 1 増やす">＋</button></td></tr>
+          <tr role="row" data-kind="ケーブル"><td role="cell" data-cell="title">LAN ケーブル 2m</td><td role="cell" data-label="分類">ケーブル</td><td role="cell" data-label="置き場所">棚B</td><td role="cell" data-label="現在数"><span class="mobile-qty">5 本</span></td><td role="cell" data-label="発注点">2 本</td><td role="cell" data-cell="actions"><button class="ds-button" data-variant="outline" type="button" aria-label="LAN ケーブル 2m を 1 減らす">−</button><button class="ds-button" data-variant="outline" type="button" aria-label="LAN ケーブル 2m を 1 増やす">＋</button></td></tr>
+          <tr role="row" data-kind="ケーブル"><td role="cell" data-cell="title">USB Type-C ケーブル 1m</td><td role="cell" data-label="分類">ケーブル</td><td role="cell" data-label="置き場所">棚B</td><td role="cell" data-label="現在数"><span class="mobile-qty mobile-low">1 本</span></td><td role="cell" data-label="発注点">2 本</td><td role="cell" data-cell="actions"><button class="ds-button" data-variant="outline" type="button" aria-label="USB Type-C ケーブル 1m を 1 減らす">−</button><button class="ds-button" data-variant="outline" type="button" aria-label="USB Type-C ケーブル 1m を 1 増やす">＋</button></td></tr>
+          <tr role="row" data-kind="文具"><td role="cell" data-cell="title">油性ペン 黒</td><td role="cell" data-label="分類">文具</td><td role="cell" data-label="置き場所">棚A</td><td role="cell" data-label="現在数"><span class="mobile-qty">7 本</span></td><td role="cell" data-label="発注点" data-empty></td><td role="cell" data-cell="actions"><button class="ds-button" data-variant="outline" type="button" aria-label="油性ペン 黒を 1 減らす">−</button><button class="ds-button" data-variant="outline" type="button" aria-label="油性ペン 黒を 1 増やす">＋</button></td></tr>
+          <tr role="row" data-kind="清掃"><td role="cell" data-cell="title">マイクロファイバー クロス</td><td role="cell" data-label="分類">清掃用品</td><td role="cell" data-label="置き場所">棚B</td><td role="cell" data-label="現在数"><span class="mobile-qty">10 枚</span></td><td role="cell" data-label="発注点">3 枚</td><td role="cell" data-cell="actions"><button class="ds-button" data-variant="outline" type="button" aria-label="マイクロファイバー クロスを 1 減らす">−</button><button class="ds-button" data-variant="outline" type="button" aria-label="マイクロファイバー クロスを 1 増やす">＋</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ds-console__muted">現在数の赤字は発注点以下です(下の「発注が必要な品目」と同じ)。</p>
+
+    <section id="reorder" aria-labelledby="reorder-title">
+      <div class="ds-more"><h2 id="reorder-title">発注が必要な品目</h2><a class="ds-link" data-standalone href="#reorder">すべて見る <span aria-hidden="true">→</span></a></div>
+      <ul class="ds-console__tiles">
+        <li><a class="ds-console__tile" href="#main" data-status="error"><span class="ds-console__tile-icon" aria-hidden="true">⚡</span><span class="ds-console__tile-name">単3形 アルカリ乾電池</span><span class="ds-console__tile-status"><span class="ds-console__dot" data-status="error" aria-hidden="true"></span>残り 3 本</span></a></li>
+        <li><a class="ds-console__tile" href="#main" data-status="error"><span class="ds-console__tile-icon" aria-hidden="true">⌁</span><span class="ds-console__tile-name">USB Type-C ケーブル 1m</span><span class="ds-console__tile-status"><span class="ds-console__dot" data-status="error" aria-hidden="true"></span>残り 1 本</span></a></li>
+      </ul>
+    </section>
+
+    <section id="scan" aria-labelledby="scan-title">
+      <h2 id="scan-title">バーコードの読み取り</h2>
+      <p>見本のため、カメラは起動しません。</p>
+    </section>
+
+    <section id="new" class="ds-console__panel" aria-labelledby="new-title">
+      <div class="ds-console__section-head"><h2 id="new-title">品目を登録する</h2></div>
+      <form class="ds-console__panel-body" action="#" onsubmit="return false">
+        <div class="ds-console__form-grid">
+          <div class="ds-field"><label class="ds-label" for="n-name">品名</label><input class="ds-text-input" id="n-name"></div>
+          <div class="ds-field"><label class="ds-label" for="n-model">型番</label><input class="ds-text-input" id="n-model" autocomplete="off"></div>
+          <div class="ds-field"><label class="ds-label" for="n-qty">現在数</label><input class="ds-text-input" id="n-qty" type="number" inputmode="numeric" min="0"></div>
+          <div class="ds-field"><label class="ds-label" for="n-point">発注点</label><input class="ds-text-input" id="n-point" type="number" inputmode="numeric" min="0"></div>
+          <div class="ds-field ds-console__form-wide"><label class="ds-label" for="n-note">メモ</label><textarea class="ds-textarea" id="n-note" rows="3"></textarea></div>
+        </div>
+        <div class="ds-sticky-actions"><button class="ds-button" data-variant="solid-fill" type="submit">登録する</button><button class="ds-button" data-variant="text" type="reset">入力を消す</button></div>
+      </form>
+    </section>
+
+    <p class="ds-back-to-top"><a href="#main"><span aria-hidden="true">↑</span>ページの先頭へ</a></p>
+    <footer class="ds-console__footer"><span>スマホ向け部品の見本(サンプルデータ)</span><a href="parts.html">追加部品の見本へ</a></footer>
+  </main>
+  </div>
+  <script src="mobile.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design System プレビュー</title>
+
+<!-- トークン(ライト → ダーク の順で読み込む。ダーク側は data-theme / prefers-color-scheme で上書きする) -->
+<link rel="stylesheet" href="../tokens/tokens.css" />
+<link rel="stylesheet" href="../tokens/tokens.dark.css" />
+
+<!-- コンポーネント CSS -->
+<link rel="stylesheet" href="../css/ds-base.css" />
+<link rel="stylesheet" href="../css/ds-button.css" />
+<link rel="stylesheet" href="../css/ds-text-input.css" />
+<link rel="stylesheet" href="../css/ds-checkbox.css" />
+<link rel="stylesheet" href="../css/ds-simple-header.css">
+
+<style>
+  /* このプレビューページ自体の補助スタイル(コンポーネント本体のCSSではないため
+     primitive変数の直接参照も許容する) */
+
+  .preview-page {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--ds-dimension-space-8) var(--ds-dimension-space-4) var(--ds-dimension-space-16);
+  }
+
+  .preview-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--ds-dimension-space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--ds-dimension-space-8);
+  }
+
+  h1 {
+    font-size: var(--ds-font-size-32);
+    line-height: var(--ds-font-line-height-tight);
+  }
+
+  h2 {
+    font-size: var(--ds-font-size-24);
+    line-height: var(--ds-font-line-height-tight);
+    margin-top: var(--ds-dimension-space-16);
+    padding-bottom: var(--ds-dimension-space-2);
+    border-bottom: 1px solid var(--ds-color-border-divider);
+  }
+
+  h3 {
+    font-size: var(--ds-font-size-18);
+    margin-top: var(--ds-dimension-space-8);
+  }
+
+  p.lead {
+    color: var(--ds-color-text-secondary);
+  }
+
+  /* テーマ切替 */
+  .theme-switch {
+    display: inline-flex;
+    gap: var(--ds-dimension-space-1);
+    border: 1px solid var(--ds-color-border-default);
+    border-radius: var(--ds-dimension-radius-8);
+    padding: var(--ds-dimension-space-1);
+  }
+
+  .theme-switch button {
+    font-family: inherit;
+    font-size: var(--ds-font-size-14);
+    min-height: var(--ds-dimension-target-size-min, 2.75rem);
+    padding: var(--ds-dimension-space-1) var(--ds-dimension-space-3);
+    border: none;
+    border-radius: var(--ds-dimension-radius-4);
+    background: transparent;
+    color: var(--ds-color-text-body);
+    cursor: pointer;
+  }
+
+  .theme-switch button[aria-pressed="true"] {
+    background: var(--ds-color-action-primary);
+    color: var(--ds-color-action-on-primary);
+  }
+
+  .theme-switch button:focus-visible {
+    outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-dimension-focus-ring-offset);
+  }
+
+  /* カラーパレット表 */
+  .swatch-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  .swatch-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--ds-font-size-14);
+  }
+
+  .swatch-table caption {
+    text-align: left;
+    font-weight: var(--ds-font-weight-bold);
+    margin-bottom: var(--ds-dimension-space-2);
+  }
+
+  .swatch-table th,
+  .swatch-table td {
+    border: 1px solid var(--ds-color-border-divider);
+    padding: var(--ds-dimension-space-1);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .swatch-table th {
+    background: var(--ds-color-background-secondary);
+    font-weight: var(--ds-font-weight-medium);
+  }
+
+  .swatch-table td:first-child {
+    text-align: left;
+    font-weight: var(--ds-font-weight-medium);
+    white-space: nowrap;
+  }
+
+  .swatch {
+    display: block;
+    width: 100%;
+    min-width: 2.5rem;
+    height: 2rem;
+    border-radius: var(--ds-dimension-radius-4);
+    border: 1px solid var(--ds-color-border-divider);
+  }
+
+  .swatch-empty {
+    height: 2rem;
+  }
+
+  /* セマンティックトークン一覧 */
+  .semantic-table td:nth-child(2) {
+    width: 6rem;
+  }
+
+  .semantic-table .swatch {
+    height: 1.5rem;
+  }
+
+  code {
+    font-size: 0.9em;
+    background: var(--ds-color-background-secondary);
+    padding: 0.05rem 0.3rem;
+    border-radius: var(--ds-dimension-radius-4);
+  }
+
+  /* コンポーネントマトリクス */
+  .component-section {
+    margin-top: var(--ds-dimension-space-8);
+  }
+
+  .variant-block {
+    margin-bottom: var(--ds-dimension-space-8);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-dimension-space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--ds-dimension-space-4);
+  }
+
+  .row .state-label {
+    width: 9rem;
+    flex-shrink: 0;
+    font-size: var(--ds-font-size-14);
+    color: var(--ds-color-text-secondary);
+  }
+
+  .field-demo {
+    max-width: 22rem;
+  }
+
+  .note {
+    font-size: var(--ds-font-size-14);
+    color: var(--ds-color-text-secondary);
+    background: var(--ds-color-background-secondary);
+    padding: var(--ds-dimension-space-2) var(--ds-dimension-space-4);
+    border-radius: var(--ds-dimension-radius-8);
+    margin: var(--ds-dimension-space-4) 0;
+  }
+</style>
+</head>
+<body>
+<header class="ds-simple-header">
+  <div class="ds-simple-header__inner">
+    <a class="ds-simple-header__brand" href="../index.html"><span class="ds-simple-header__mark" aria-hidden="true">D/S</span>Design System</a>
+    <div class="ds-simple-header__links"><a href="../demo/index.html">コンポーネントのデモ</a></div>
+  </div>
+</header>
+<div class="preview-page">
+
+  <header class="preview-header">
+    <div>
+      <h1>Design System コンポーネントプレビュー</h1>
+      <p class="lead">Button / Text Input / Checkbox の各バリアント・状態のショーケースです。</p>
+    </div>
+
+    <!-- テーマ切替(ライト/ダーク/自動)。data-theme 属性を html 要素に付け外しするだけの簡易実装 -->
+    <div class="theme-switch" role="group" aria-label="テーマ切替">
+      <button type="button" data-theme-choice="light" aria-pressed="false">ライト</button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false">ダーク</button>
+      <button type="button" data-theme-choice="auto" aria-pressed="true">自動</button>
+    </div>
+  </header>
+
+  <p class="note">
+    hover / active はマウス操作で実際にコンポーネントへカーソルを合わせて確認してください
+    (このページは静的HTMLのため、疑似クラスは実際の操作でのみ再現されます)。
+  </p>
+
+  <!-- ============================================================ -->
+  <!-- (a) カラーパレット -->
+  <!-- ============================================================ -->
+  <h2>カラーパレット</h2>
+
+  <h3>Primitive カラー</h3>
+  <div class="swatch-scroll" tabindex="0" role="region" aria-label="色見本の表(横にスクロールできます)">
+  <table class="swatch-table">
+    <caption>5色相 × 階調(値は現在のテーマに応じて自動追従はしません。primitiveはテーマ非依存です)</caption>
+    <thead>
+      <tr>
+        <th>色相</th>
+        <th>50</th><th>100</th><th>200</th><th>300</th><th>400</th><th>420</th>
+        <th>500</th><th>536</th><th>600</th><th>700</th><th>800</th><th>900</th>
+        <th>1000</th><th>1100</th><th>1200</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>blue</td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-50);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-200);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-300);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-400);"></span></td>
+        <td class="swatch-empty"></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-500);"></span></td>
+        <td class="swatch-empty"></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-600);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-700);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-800);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-900);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-1000);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-1100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-blue-1200);"></span></td>
+      </tr>
+      <tr>
+        <td>red</td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-50);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-200);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-300);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-400);"></span></td>
+        <td class="swatch-empty"></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-500);"></span></td>
+        <td class="swatch-empty"></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-600);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-700);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-800);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-900);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-1000);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-1100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-red-1200);"></span></td>
+      </tr>
+      <tr>
+        <td>yellow</td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-50);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-200);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-300);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-400);"></span></td>
+        <td class="swatch-empty"></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-500);"></span></td>
+        <td class="swatch-empty"></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-600);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-700);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-800);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-900);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-1000);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-1100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-yellow-1200);"></span></td>
+      </tr>
+      <tr>
+        <td>green</td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-50);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-200);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-300);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-400);"></span></td>
+        <td class="swatch-empty"></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-500);"></span></td>
+        <td class="swatch-empty"></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-600);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-700);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-800);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-900);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-1000);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-1100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-green-1200);"></span></td>
+      </tr>
+      <tr>
+        <td>solid-gray</td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-50);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-100);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-200);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-300);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-400);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-420);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-500);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-536);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-600);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-700);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-800);"></span></td>
+        <td><span class="swatch" style="background: var(--ds-color-primitive-solid-gray-900);"></span></td>
+        <td class="swatch-empty"></td>
+        <td class="swatch-empty"></td>
+        <td class="swatch-empty"></td>
+      </tr>
+      <tr>
+        <td>white / black</td>
+        <td colspan="2"><span class="swatch" style="background: var(--ds-color-primitive-white);"></span></td>
+        <td colspan="2"><span class="swatch" style="background: var(--ds-color-primitive-black);"></span></td>
+        <td colspan="11"></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Semantic カラー(現在のテーマの実値。テーマ切替に追従します)</h3>
+  <div class="swatch-scroll" tabindex="0" role="region" aria-label="色見本の表(横にスクロールできます)">
+  <table class="swatch-table semantic-table">
+    <thead>
+      <tr><th>色見本</th><th>変数名</th><th>説明</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="swatch" style="background: var(--ds-color-background-primary);"></span></td><td><code>--ds-color-background-primary</code></td><td>背景色 基本</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-background-secondary);"></span></td><td><code>--ds-color-background-secondary</code></td><td>背景色 セカンダリ</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-text-body);"></span></td><td><code>--ds-color-text-body</code></td><td>本文テキスト色</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-text-secondary);"></span></td><td><code>--ds-color-text-secondary</code></td><td>補足テキスト色</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-text-disabled);"></span></td><td><code>--ds-color-text-disabled</code></td><td>非活性テキスト色</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-text-link);"></span></td><td><code>--ds-color-text-link</code></td><td>リンクテキスト色</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-text-on-fill);"></span></td><td><code>--ds-color-text-on-fill</code></td><td>塗りつぶし背景上のテキスト色</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-action-primary);"></span></td><td><code>--ds-color-action-primary</code></td><td>プライマリアクションの背景色</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-action-primary-hover);"></span></td><td><code>--ds-color-action-primary-hover</code></td><td>プライマリアクション ホバー時</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-action-primary-active);"></span></td><td><code>--ds-color-action-primary-active</code></td><td>プライマリアクション 押下時</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-action-on-primary);"></span></td><td><code>--ds-color-action-on-primary</code></td><td>プライマリアクション上のテキスト・アイコン色</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-action-subtle-hover);"></span></td><td><code>--ds-color-action-subtle-hover</code></td><td>枠線・テキストのみのボタン等の控えめなホバー背景色(今回追加)</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-border-default);"></span></td><td><code>--ds-color-border-default</code></td><td>枠線 基本</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-border-focused);"></span></td><td><code>--ds-color-border-focused</code></td><td>枠線 フォーカス時</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-border-disabled);"></span></td><td><code>--ds-color-border-disabled</code></td><td>枠線 非活性</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-border-divider);"></span></td><td><code>--ds-color-border-divider</code></td><td>区切り線</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-status-error);"></span></td><td><code>--ds-color-status-error</code></td><td>エラー状態</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-status-error-hover);"></span></td><td><code>--ds-color-status-error-hover</code></td><td>エラー状態 ホバー時</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-status-success);"></span></td><td><code>--ds-color-status-success</code></td><td>成功状態</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-status-warning);"></span></td><td><code>--ds-color-status-warning</code></td><td>警告状態</td></tr>
+      <tr><td><span class="swatch" style="background: var(--ds-color-focus-ring);"></span></td><td><code>--ds-color-focus-ring</code></td><td>フォーカスリング色</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- (b) コンポーネントマトリクス -->
+  <!-- ============================================================ -->
+
+  <section class="component-section">
+    <h2>Button</h2>
+
+    <div class="variant-block">
+      <h3>solid-fill</h3>
+      <div class="row">
+        <span class="state-label">通常 / hover / active</span>
+        <button class="ds-button" data-variant="solid-fill" data-size="md">送信する</button>
+      </div>
+      <div class="row">
+        <span class="state-label">disabled</span>
+        <button class="ds-button" data-variant="solid-fill" data-size="md" disabled>送信する</button>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <h3>outline</h3>
+      <div class="row">
+        <span class="state-label">通常 / hover / active</span>
+        <button class="ds-button" data-variant="outline" data-size="md">キャンセル</button>
+      </div>
+      <div class="row">
+        <span class="state-label">disabled</span>
+        <button class="ds-button" data-variant="outline" data-size="md" disabled>キャンセル</button>
+      </div>
+    </div>
+
+    <div class="variant-block">
+      <h3>text</h3>
+      <div class="row">
+        <span class="state-label">通常 / hover / active</span>
+        <button class="ds-button" data-variant="text" data-size="md">詳細を見る</button>
+      </div>
+      <div class="row">
+        <span class="state-label">disabled</span>
+        <button class="ds-button" data-variant="text" data-size="md" disabled>詳細を見る</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="component-section">
+    <h2>Text Input</h2>
+
+    <div class="row">
+      <div class="field-demo">
+        <label class="ds-label" for="input-normal">氏名</label>
+        <input class="ds-text-input" data-size="md" id="input-normal" type="text" placeholder="山田 太郎" />
+        <p class="ds-helper-text">姓名の間に全角スペースを入れてください。</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field-demo">
+        <label class="ds-label" for="input-error">メールアドレス</label>
+        <input class="ds-text-input" data-size="md" id="input-error" type="email" value="invalid-mail" aria-invalid="true" aria-describedby="input-error-text" />
+        <p class="ds-error-text" id="input-error-text">メールアドレスの形式が正しくありません。</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field-demo">
+        <label class="ds-label" for="input-disabled">disabled</label>
+        <input class="ds-text-input" data-size="md" id="input-disabled" type="text" value="編集できません" disabled />
+      </div>
+    </div>
+  </section>
+
+  <section class="component-section">
+    <h2>Checkbox</h2>
+
+    <div class="row">
+      <label class="ds-checkbox-label">
+        <input type="checkbox" class="ds-checkbox" data-size="md" />
+        未選択(通常 / hover / focus)
+      </label>
+    </div>
+
+    <div class="row">
+      <label class="ds-checkbox-label">
+        <input type="checkbox" class="ds-checkbox" data-size="md" checked />
+        選択済み(通常 / hover / focus)
+      </label>
+    </div>
+
+    <div class="row">
+      <label class="ds-checkbox-label">
+        <input type="checkbox" class="ds-checkbox" data-size="md" disabled />
+        disabled(未選択)
+      </label>
+    </div>
+
+    <div class="row">
+      <label class="ds-checkbox-label">
+        <input type="checkbox" class="ds-checkbox" data-size="md" checked disabled />
+        disabled(選択済み)
+      </label>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // テーマ切替(数行のみ)。
+  // light / dark は data-theme 属性を明示指定して固定表示、
+  // auto は属性を除去して prefers-color-scheme に委ねる。
+  var buttons = document.querySelectorAll('[data-theme-choice]');
+  function applyTheme(choice) {
+    if (choice === 'auto') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', choice);
+    }
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-choice') === choice));
+    });
+  }
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-theme-choice'));
+    });
+  });
+</script>
+
+</body>
+</html>

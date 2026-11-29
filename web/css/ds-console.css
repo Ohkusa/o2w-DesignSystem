@@ -1,0 +1,238 @@
+/**
+ * ds-console.css — 運用画面のシェルと情報密度。
+ * 色は既存 semantic トークンを利用。Button / Input の標準48pxを維持し、
+ * 表は14px、本文16pxを基本にする。限定された表領域のみ横スクロール。
+ * JS無効でも一覧・ナビ・ログを読むことができる。
+ */
+.ds-console { margin: 0; font-size: 1rem; line-height: 1.6; color-scheme: light; }
+/* Measured heights follow wrapping and zoom; fallbacks also work without JS. */
+:root:has(.ds-console) { --console-header-height: 4.5rem; --console-menu-height: 0px; scroll-padding-top: calc(var(--console-header-height) + var(--console-menu-height) + 1rem); }
+/* ダークは画面だけ。印刷はライトのトークンに合わせる(tokens.dark.css も screen に限る)。 */
+@media screen { :root[data-theme="dark"] .ds-console { color-scheme: dark; } }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ds-console { color-scheme: dark; } }
+.ds-console [hidden] { display: none !important; }
+/* 文中のリンクの色。部品のリンク(a.ds-button など、色を自分で決めるもの)には当てない。
+ * :where() で除くので、ほかのリンクへの強さ(詳細度)は従来と同じ。 */
+.ds-console a:where(:not(.ds-button, .ds-console__icon-button, .ds-console__menu-item, .ds-console__tile, .ds-console__avatar)) { color: var(--ds-color-text-link); text-underline-offset: .2em; }
+.ds-console a:where(:not(.ds-button, .ds-console__icon-button, .ds-console__menu-item, .ds-console__tile, .ds-console__avatar)):hover { color: var(--ds-color-text-link-hover); }
+.ds-console :is(a, button, summary, [tabindex]):focus-visible { outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring); outline-offset: var(--ds-dimension-focus-ring-offset); }
+.ds-console :is(h1, h2, h3, p) { margin-block-start: 0; }
+.ds-console :is(section, main) { scroll-margin-top: 0; }
+.ds-console__muted { color: var(--ds-color-text-secondary); font-size: .875rem; }
+.ds-console__topbar { position: sticky; top: 0; z-index: 12; max-height: 40dvh; overflow-y: auto; min-height: 4.5rem; display: flex; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--ds-color-border-divider); background: var(--ds-color-background-primary); gap: 1rem; }
+.ds-console__brand { width: 16rem; display: inline-flex; align-items: center; gap: .625rem; padding: 1rem 1.5rem; flex: none; text-decoration: none; font-size: 1.375rem; font-weight: 750; letter-spacing: -.035em; }
+.ds-console__brand svg { width: 2rem; height: 2rem; flex: none; }
+.ds-console__brand-sub { color: var(--ds-color-text-body); font-weight: 450; font-size: 1rem; letter-spacing: -.02em; margin-left: .2rem; }
+/* 狭い画面でロゴの位置に置く、左メニューを開閉するボタン(三本線)。JavaScript が hidden を外したときだけ表示する。 */
+/* .ds-console__menu-button の見た目は ds-base.css の .ds-menu-button(共通) */
+.ds-console__workspace { display: flex; align-items: center; gap: .75rem; font-size: .875rem; }
+.ds-console__workspace-icon { width: 1.75rem; height: 1.75rem; display: inline-grid; place-items: center; background: var(--ds-color-background-secondary); border: 1px solid var(--ds-color-border-divider); border-radius: .25rem; font-size: .75rem; font-weight: 700; }
+.ds-console__top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-left: auto; padding-right: 1.5rem; font-size: .875rem; }
+.ds-console__link-list { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.ds-console__link-list a { display: inline-flex; align-items: center; min-height: var(--ds-dimension-target-size-min, 2.75rem); }
+.ds-console__top-actions > a, .ds-console__footer a, .ds-console__sidebar-foot a, .ds-console__guide-content > a { display: inline-flex; align-items: center; min-height: var(--ds-dimension-target-size-min, 2.75rem); }
+.ds-console__top-actions [aria-pressed="true"] { background: var(--ds-color-action-subtle-hover); color: var(--ds-color-text-link); }
+.ds-console__layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); min-height: calc(100dvh - 4.5rem); }
+.ds-console__sidebar { position: sticky; top: var(--console-header-height, 4.5rem); z-index: 11; align-self: start; height: calc(100dvh - var(--console-header-height, 4.5rem)); overflow-y: auto; overscroll-behavior-y: contain; scroll-padding-block: 1rem; border-right: 1px solid var(--ds-color-border-divider); padding: 1.5rem 1rem; display: flex; flex-direction: column; background: var(--ds-color-background-primary); }
+.ds-console__navigation summary { display: list-item; padding: .75rem 1rem; min-height: 3rem; cursor: pointer; font-weight: 650; font-size: .875rem; }
+.ds-console[data-console-ready="true"] .ds-console__navigation summary { display: none; }
+.ds-console__navigation nav { display: flex; flex-direction: column; gap: .25rem; }
+.ds-console__nav-label { margin: 1.625rem .75rem .5rem; color: var(--ds-color-text-secondary); font-size: .75rem; font-weight: 650; }
+.ds-console__nav-label:first-child { margin-top: .5rem; }
+.ds-console__navigation a { display: flex; align-items: center; gap: .75rem; min-height: 3rem; padding: .625rem .75rem; border-left: 3px solid transparent; border-radius: 0 .375rem .375rem 0; text-decoration: none; color: var(--ds-color-text-body); font-size: .875rem; }
+.ds-console__navigation a > span:first-child { font-size: 1.2rem; width: 1.25rem; text-align: center; }
+.ds-console__navigation a[aria-current] { background: var(--ds-color-action-subtle-hover); color: var(--ds-color-text-link); border-left-color: var(--ds-color-action-primary); font-weight: 700; }
+.ds-console__navigation a:hover { background: var(--ds-color-background-secondary); }
+.ds-console__nav-count { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ds-console__sidebar-foot { margin-top: auto; padding: 4rem .75rem 0; font-size: .75rem; color: var(--ds-color-text-secondary); }
+.ds-console__sidebar-foot p { margin-block: .75rem 1rem; }
+.ds-console__demo-label { letter-spacing: .12em; font-weight: 700; }
+.ds-console__main { padding: 1.5rem clamp(1rem, 3vw, 2.75rem) 0; min-width: 0; max-width: 100rem; width: 100%; }
+/* パンくずは Webサイトと共通の ds-breadcrumb(nav > ol、リンクは 44px)を使い、ここでは下の余白だけを決める */
+.ds-console__breadcrumb { margin-bottom: 1rem; }
+.ds-breadcrumb li > span:not([aria-current]) { color: var(--ds-color-text-secondary); }
+/* 旧マークアップ(<div class="ds-console__breadcrumb">)との互換 */
+div.ds-console__breadcrumb { display: flex; flex-wrap: wrap; gap: .625rem; font-size: .75rem; color: var(--ds-color-text-secondary); margin-bottom: 1.875rem; }
+div.ds-console__breadcrumb span { color: var(--ds-color-border-default); }
+.ds-console__page-heading { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+.ds-console__eyebrow { font-size: .6875rem; letter-spacing: .13em; font-weight: 700; color: var(--ds-color-text-secondary); margin-bottom: .5rem; }
+.ds-console h1 { font-size: 2rem; line-height: 1.3; letter-spacing: -.03em; margin-bottom: .625rem; font-weight: 700; }
+.ds-console__lead { margin-bottom: 0; color: var(--ds-color-text-secondary); font-size: var(--ds-font-size-16); }
+.ds-console__notice { display: flex; gap: .75rem; align-items: flex-start; padding: .75rem 1rem; border: 1px solid var(--ds-color-border-divider); background: var(--ds-color-background-secondary); border-radius: .375rem; color: var(--ds-color-text-secondary); font-size: .8125rem; }
+.ds-console__notice p { margin: 0; }
+.ds-console__notice-mark { width: 1.125rem; height: 1.125rem; border: 1px solid currentColor; border-radius: 50%; font: 700 .75rem/1rem serif; text-align: center; flex: none; margin-top: .1rem; }
+.ds-console__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.5rem 0 2rem; border-block: 1px solid var(--ds-color-border-divider); }
+.ds-console__stats > div { padding: 1.25rem 1.5rem; border-right: 1px solid var(--ds-color-border-divider); }
+.ds-console__stats > div:first-child { padding-left: 0; }
+.ds-console__stats > div:last-child { border-right: 0; }
+.ds-console__stats dt { font-size: .8125rem; display: flex; align-items: center; gap: .5rem; color: var(--ds-color-text-secondary); }
+.ds-console__stats dd { margin: .375rem 0 0; display: flex; gap: .75rem; align-items: baseline; flex-wrap: wrap; font-size: 2rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.ds-console__stat-note { font-size: .75rem; font-weight: 400; color: var(--ds-color-text-secondary); }
+.ds-console__dot { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ds-color-status-info); }
+.ds-console__dot[data-status="ready"] { background: var(--ds-color-status-success); }
+.ds-console__dot[data-status="warning"] { background: var(--ds-color-status-warning); }
+.ds-console__dot[data-status="error"] { background: var(--ds-color-status-error); }
+.ds-console__panel { min-width: 0; border: 1px solid var(--ds-color-border-divider); border-radius: .5rem; background: var(--ds-color-background-primary); margin-bottom: 1.5rem; }
+.ds-console__section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .625rem 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--ds-color-border-divider); }
+.ds-console__section-head h2 { font-size: 1rem; line-height: 1.5; margin: 0; font-weight: 700; }
+.ds-console__section-head .ds-console__muted { font-size: var(--ds-font-size-14); }
+.ds-console__section-head p { margin: .25rem 0 0; }
+.ds-console__filters { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(9rem, 12rem) auto; align-items: end; gap: 1rem; padding: 1.25rem 1.5rem .625rem; }
+/* 絞り込みのボタンの並び(「検索」と「条件を解除」)。<div class="ds-console__actions">…</div> を最後の欄に置く */
+.ds-console__filters > .ds-console__actions { margin-top: 0; }
+.ds-console__filters .ds-label { margin-bottom: .5rem; font-size: var(--ds-font-size-16); }
+.ds-console__results { padding: 0 1.5rem; margin: .5rem 0 1rem; font-size: var(--ds-font-size-14); color: var(--ds-color-text-secondary); }
+.ds-console__table { font-size: .875rem; }
+.ds-console__table caption { text-align: left; padding: .75rem 1.5rem; color: var(--ds-color-text-secondary); font-size: .875rem; }
+.ds-console .ds-table-scroll { position: relative; }
+.ds-console__table th, .ds-console__table td { vertical-align: middle; padding: .75rem 1rem; height: 3rem; }
+.ds-console__table thead th { border-bottom: 1px solid var(--ds-color-border-divider); font-size: .75rem; font-weight: 500; color: var(--ds-color-text-secondary); }
+.ds-console__table td:first-child, .ds-console__table th:first-child { padding-left: 1.5rem; }
+.ds-console__table td:last-child { padding-right: 1.5rem; }
+.ds-console__table tbody tr:last-child :is(td, th) { border-bottom: 0; }
+.ds-console__table tbody tr:hover { background: var(--ds-color-background-secondary); }
+.ds-console__table tbody th { font-weight: 550; }
+.ds-console__table code { font-family: var(--ds-font-family-mono, ui-monospace, Consolas, monospace); font-size: .75rem; white-space: nowrap; }
+.ds-console__service-name { display: block; white-space: nowrap; }
+/* 表のセルの二行目の補足(品番・識別子など)。付随的な情報なので 14px(local-design-system.md の下限)。長ければ折り返す。 */
+/* セルの1行目(名前)を太字にする。2行目は ds-console__cell-sub。<td><span class="ds-console__cell-main">…</span><span class="ds-console__cell-sub">…</span></td> */
+.ds-console__cell-main { display: block; font-weight: 700; overflow-wrap: anywhere; }
+.ds-console__cell-sub { display: block; margin-top: .125rem; font-size: var(--ds-font-size-14); line-height: 1.5; font-weight: 400; color: var(--ds-color-text-secondary); white-space: normal; overflow-wrap: anywhere; }
+/* 選んだ行は、コンソールの表の hover の背景より優先する */
+.ds-console__table tbody tr:is([aria-selected="true"], [aria-current="true"]):hover { background: var(--ds-color-action-subtle-hover); }
+.ds-console__status { display: inline-flex; gap: .375rem; align-items: center; border-radius: .25rem; padding: .125rem .4375rem; font-size: .75rem; white-space: nowrap; border: 1px solid transparent; background: var(--ds-color-status-info-bg); color: var(--ds-color-text-body); }
+.ds-console__status[data-status="ready"] { background: var(--ds-color-status-success-bg); }
+.ds-console__status[data-status="warning"] { background: var(--ds-color-status-warning-bg); }
+.ds-console__status[data-status="error"] { background: var(--ds-color-status-error-bg); }
+.ds-console__status[data-status="error"] > span { color: var(--ds-color-status-error); }
+.ds-console__status > span { font-size: .9375rem; font-weight: 700; }
+.ds-console__status[data-status="ready"] > span { color: var(--ds-color-status-success); }
+.ds-console__detail { min-height: 3rem; padding: .5rem; background: transparent; color: var(--ds-color-text-link); font-size: .8125rem; border: 0; border-radius: .25rem; cursor: pointer; white-space: nowrap; text-decoration: underline; text-underline-offset: .2em; }
+.ds-console__detail:hover { color: var(--ds-color-text-link-hover); }
+.ds-console__empty { padding: 2.5rem 1.5rem; text-align: center; border-top: 1px solid var(--ds-color-border-divider); }
+.ds-console__section-head + .ds-console__empty { border-top: 0; }
+.ds-console__empty h3 { font-size: 1rem; }
+.ds-console__empty p { font-size: .875rem; color: var(--ds-color-text-secondary); }
+.ds-console__lower-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; }
+.ds-console__timeline { list-style: none; margin: 0; padding: 1.5rem; }
+.ds-console__timeline li { display: flex; gap: .875rem; position: relative; padding-bottom: 1.5rem; }
+.ds-console__timeline li:last-child { padding-bottom: 0; }
+.ds-console__timeline li:not(:last-child)::after { content: ""; position: absolute; left: .9375rem; top: 2.25rem; bottom: .25rem; width: 1px; background: var(--ds-color-border-divider); }
+.ds-console__timeline-icon { flex: none; width: 2rem; height: 2rem; display: grid; place-items: center; background: var(--ds-color-status-info-bg); border-radius: 50%; font-size: .875rem; }
+.ds-console__timeline-icon[data-status="ready"] { background: var(--ds-color-status-success-bg); }
+.ds-console__timeline-icon[data-status="warning"] { background: var(--ds-color-status-warning-bg); }
+.ds-console__timeline h3 { font-size: .875rem; font-weight: 600; margin: .125rem 0 .375rem; }
+.ds-console__timeline p { font-size: .8125rem; color: var(--ds-color-text-secondary); margin-bottom: .375rem; }
+.ds-console__timeline time { color: var(--ds-color-text-secondary); font-size: .6875rem; }
+.ds-console__guide-content { padding: 1.5rem; font-size: .875rem; }
+.ds-console__guide-content > p { color: var(--ds-color-text-secondary); }
+.ds-console__guide-content dl { margin: 1.25rem 0; }
+.ds-console__guide-content dl > div { margin: .75rem 0; }
+.ds-console__guide-content dt { font-size: .8125rem; font-weight: 650; margin-bottom: .125rem; }
+.ds-console__guide-content dd { margin: 0 0 0 1.25rem; color: var(--ds-color-text-secondary); font-size: .8125rem; }
+.ds-console__guide-note { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--ds-color-border-divider); font-size: .75rem; }
+.ds-console__snapshot-label { font-size: .75rem; border: 1px solid var(--ds-color-border-divider); border-radius: .25rem; padding: .25rem .5rem; color: var(--ds-color-text-secondary); }
+.ds-console__log-table { min-width: 45rem; }
+.ds-console__log-level { font-size: .6875rem; background: var(--ds-color-background-secondary); padding: .2rem .375rem; border-radius: .1875rem; }
+.ds-console__log-level[data-status="warning"] { background: var(--ds-color-status-warning-bg); }
+.ds-console__footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .5rem 0 1.5rem; color: var(--ds-color-text-secondary); font-size: .75rem; }
+.ds-console__dialog { max-width: 35rem; max-height: calc(100dvh - 2rem); overflow-y: auto; }
+/* JSON やログの詳細など、幅の要る中身のダイアログ。狭い画面では画面の幅に合わせる */
+.ds-console__dialog[data-width="wide"] { max-width: min(62rem, calc(100% - 2rem)); }
+.ds-console__dialog .ds-dialog__title { overflow-wrap: anywhere; }
+.ds-console__detail-list { margin: .5rem 0; font-size: .875rem; }
+.ds-console__detail-list > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--ds-color-border-divider); }
+.ds-console__detail-list dt { color: var(--ds-color-text-secondary); }
+.ds-console__detail-list dd { margin: 0; overflow-wrap: anywhere; }
+.ds-console__detail-list code { font-size: .75rem; }
+.ds-console__detail-message { padding: 1rem; font-size: .875rem; background: var(--ds-color-background-secondary); border-radius: .375rem; }
+@media (max-width: 75rem) {
+  .ds-console__layout { grid-template-columns: 13.5rem minmax(0, 1fr); }
+  .ds-console__brand { width: 13.5rem; }
+  .ds-console__filters { grid-template-columns: minmax(10rem, 1fr) 10rem; }
+  .ds-console__filters > :is(button, .ds-console__actions) { grid-column: 1 / -1; justify-self: end; }
+  .ds-console__stats > div { padding-inline: 1rem; }
+  .ds-console__stats dd { gap: .375rem; }
+  .ds-console__stat-note { width: 100%; }
+  .ds-console__lower-grid { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 55rem) {
+  :root:has(.ds-console) { --console-header-height: 7.5rem; --console-menu-height: 3rem; }
+  .ds-console__topbar { gap: .5rem; padding: .5rem 1rem; }
+  .ds-console__brand { width: auto; padding: .375rem 0; }
+  .ds-console__workspace { margin-left: auto; }
+  .ds-console__workspace .ds-console__muted { display: block; }
+  .ds-console__top-actions { width: 100%; padding: 0; justify-content: space-between; gap: .5rem; }
+  .ds-console__layout { display: block; }
+  .ds-console__sidebar { height: auto; max-height: calc(100dvh - var(--console-header-height, 7.5rem) - 3rem); padding: 0; border-right: 0; border-bottom: 1px solid var(--ds-color-border-divider); scroll-padding-top: calc(var(--console-menu-height, 3rem) + .5rem); }
+  .ds-console__navigation summary { position: sticky; top: 0; z-index: 1; background: var(--ds-color-background-primary); }
+  .ds-console[data-console-ready="true"] .ds-console__navigation summary { display: list-item; }
+  .ds-console__navigation nav { padding: 0 .75rem 1rem; }
+  /* スマホのメニューは項目を 16px・区切り線付きにして押し分けやすくする */
+  .ds-console__navigation summary { font-size: 1rem; }
+  .ds-console__navigation a { font-size: 1rem; }
+  /* 開いたメニューはページと違う背景(灰色)の面にし、下端を太い線で区切る。
+     項目の区切りと現在のページ・ホバー・フォーカスはページの背景色で示す(ダークでも灰色の面と区別できる)。 */
+  .ds-console__sidebar:has(> .ds-console__navigation[open]) { background: var(--ds-color-background-secondary); border-bottom: 2px solid var(--ds-color-border-default); }
+  .ds-console__navigation[open] > summary { background: var(--ds-color-background-secondary); }
+  .ds-console__navigation nav > a + a, .ds-console__navigation nav > details { border-top: 1px solid var(--ds-color-background-primary); }
+  .ds-console__navigation nav { padding-top: .5rem; }
+  .ds-console__navigation a:hover, .ds-console__navigation a[aria-current], .ds-console__navigation a:focus-visible { background: var(--ds-color-background-primary); }
+  .ds-console__navigation a:focus-visible { outline-offset: var(--ds-focus-ring-offset-inset); }
+  /* 三本線ボタンがあるときは、ロゴの図形とメニュー見出しの行をボタンに置き換え、閉じたメニューの区切り線も消す */
+  .ds-console__menu-button { margin-left: -.625rem; }
+  .ds-console__topbar:has(> .ds-console__menu-button:not([hidden])) .ds-console__brand svg { display: none; }
+  .ds-console:has(.ds-console__menu-button:not([hidden])) .ds-console__navigation > summary { display: none; }
+  .ds-console:has(.ds-console__menu-button:not([hidden])) .ds-console__sidebar:has(> .ds-console__navigation:not([open])) { border-bottom: 0; }
+  .ds-console__sidebar-foot { display: none; }
+  .ds-console__main { padding: 1.5rem 1rem 0; }
+  .ds-console__page-heading { align-items: flex-start; flex-direction: column; }
+  div.ds-console__breadcrumb { margin-bottom: 1.5rem; }
+  .ds-console__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-console__stats > div { padding: 1rem; }
+  .ds-console__stats > div:first-child { padding-left: 1rem; }
+  .ds-console__stats > div:nth-child(2) { border-right: 0; }
+  .ds-console__stats > div:nth-child(-n+2) { border-bottom: 1px solid var(--ds-color-border-divider); }
+  .ds-console__section-head { padding: 1rem; }
+  .ds-console__filters { padding: 1rem; grid-template-columns: minmax(0, 1fr); }
+  .ds-console__filters > :is(button, .ds-console__actions) { justify-self: start; }
+  .ds-console__results { padding-inline: 1rem; }
+  .ds-console__timeline, .ds-console__guide-content { padding: 1rem; }
+}
+@media (max-width: 25rem) {
+  .ds-console__workspace { display: none; }
+  .ds-console__top-actions { flex-wrap: wrap; }
+  .ds-console__dialog .ds-dialog__body { padding: 1rem; }
+  .ds-console__dialog .ds-dialog__actions { flex-direction: column-reverse; }
+  .ds-console__detail-list > div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-console *, .ds-console *::before, .ds-console *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ページの色: <body class="ds-console" data-accent="1"〜"10">(Webサイトの ds-site と同じ番号・同じ色)。
+ * 左メニューの現在のページをその色で塗り(文字は accent.on-accent、4.5:1 以上をテスト済み)、
+ * 本文の列の上端にその色の帯を置いて、スクロールしても上部バーの下に留める。色だけに頼らず、太字と aria-current でも示す。 */
+.ds-console[data-accent] .ds-console__navigation a[aria-current] { background: var(--ds-accent); color: var(--ds-color-accent-on-accent); border-left-color: var(--ds-color-accent-on-accent); }
+.ds-console[data-accent] .ds-console__main::before { position: sticky; top: calc(var(--console-header-height, 4.5rem) + var(--console-menu-height, 0px)); z-index: 10; margin: -1.5rem calc(-1 * clamp(1rem, 3vw, 2.75rem)) 1.5rem; }
+@media (max-width: 55rem) {
+  .ds-console[data-accent] .ds-console__main::before { margin-inline: -1rem; }
+}
+@media (forced-colors: active) {
+  .ds-console[data-accent] .ds-console__navigation a[aria-current] { border-left-color: Highlight; }
+}
+
+/* 印刷: 上部バー・左メニュー・色の帯・スキップリンクを隠し、本文だけを紙の幅で並べる(発注書などの印刷)。
+ * 画面だけで使う操作は data-print="hide" を付けると印刷しない。印刷のときだけ出すもの(発注書の宛先など)には data-print="only" を付ける。
+ * 配色はトークンのまま。ダーク表示のまま印刷すると背景が消えて文字が薄くなるため、印刷する画面はライト表示で印刷する(docs/usage-web.md)。 */
+@media screen {
+  .ds-console [data-print="only"] { display: none !important; }
+}
+@media print {
+  .ds-console :is(.ds-console__topbar, .ds-console__sidebar, .ds-console__menu-button, .ds-console__skip, .ds-skip-link, .ds-console__footer, [data-print="hide"]) { display: none !important; }
+  .ds-console[data-accent] .ds-console__main::before { display: none; }
+  .ds-console__layout { display: block; min-height: 0; }
+  .ds-console__main { max-width: none; padding: 0; }
+  .ds-console .ds-table-scroll { overflow: visible; }
+  .ds-console__panel { break-inside: avoid-page; }
+  .ds-console__table thead { display: table-header-group; }
+  .ds-console__table tr { break-inside: avoid; }
+}

@@ -1,0 +1,190 @@
+/** Public website composition. Load after the shared component styles.
+ * Semantic colors remain shared with the console; only layout and reading density differ.
+ * Navigation stays visible until ds-site.js adds data-site-ready.
+ */
+.ds-site { margin: 0; line-height: 1.75; overflow-wrap: anywhere; }
+/* ページの色: <body class="ds-site" data-accent="1"〜"10">。セクションごとに色を決め、
+ * メニューの現在のページと、画面上端に固定する帯に使う。色だけに頼らず、文字・太字・aria-current でも示す。 */
+/* 帯は本文(main)の先頭、見出しのすぐ上に置き、スクロールしても本文の列の上端に留める。
+ * 上端に留まるヘッダーがある画面では、その下(JS が測る --ds-site-header-height)に留める。
+ * JavaScript が動かない環境では留めず、見出しの上に置くだけにする。 */
+.ds-site[data-accent][data-site-ready] .ds-site__main::before { position: sticky; top: var(--ds-site-header-height, 0px); z-index: 15; }
+html:has(> .ds-site[data-accent]) { scroll-padding-block-start: calc(var(--ds-site-header-height) + var(--ds-dimension-accent-band) + 1rem); }
+/* Keep fragment targets and keyboard scrolling below the pinned header.
+ * JS measures wrapped/navigation-expanded headers; CSS supplies a no-JS fallback. */
+html:has(> .ds-site) {
+  --ds-site-header-height: 75vh;
+  --ds-site-header-height: 75dvh;
+  scroll-padding-block-start: calc(var(--ds-site-header-height) + 1rem);
+}
+.ds-site :where([id], a, button, input, select, textarea, summary) { scroll-margin-block: 1rem; }
+.ds-site [hidden] { display: none !important; }
+.ds-site :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-dimension-focus-ring-offset);
+}
+.ds-site :where(img, svg) { max-width: 100%; }
+.ds-site :where(h1, h2, h3) { text-wrap: balance; }
+.ds-site__wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.ds-site__utility { border-bottom: 1px solid var(--ds-color-border-divider); background: var(--ds-color-background-secondary); font-size: .75rem; }
+.ds-site__utility .ds-site__wrap { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; min-height: 2.5rem; padding-block: .25rem; }
+.ds-site__utility p { margin: 0 auto 0 0; color: var(--ds-color-text-secondary); }
+.ds-site__utility a { display: inline-flex; align-items: center; min-height: var(--ds-dimension-target-size-min, 2.75rem); color: var(--ds-color-text-secondary); text-underline-offset: .2em; }
+.ds-site__theme { min-height: 2.75rem; padding: .25rem .75rem; border: 1px solid var(--ds-color-border-default); border-radius: .375rem; color: var(--ds-color-text-body); background: var(--ds-color-background-primary); font: inherit; cursor: pointer; }
+.ds-site__theme[aria-pressed="true"] { border-color: var(--ds-color-action-primary); color: var(--ds-color-text-link); font-weight: 700; }
+.ds-site__header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  max-height: 75vh;
+  max-height: 75dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-padding-block: .5rem;
+  border-bottom: 1px solid var(--ds-color-border-divider);
+  background: var(--ds-color-background-primary);
+}
+.ds-site__header-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; padding-block: 1.25rem; }
+.ds-site__brand { display: inline-flex; align-items: center; min-height: var(--ds-dimension-target-size-min, 2.75rem); gap: .75rem; color: var(--ds-color-text-body); text-decoration: none; line-height: 1.4; margin-right: auto; font-size: 1.125rem; font-weight: 700; }
+.ds-site__brand svg { width: 2.25rem; height: 2.25rem; flex: none; color: var(--ds-color-action-primary); }
+.ds-site__brand small { display: block; font-size: .625rem; letter-spacing: .14em; font-weight: 500; }
+.ds-site__nav { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .875rem; }
+.ds-site__nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ds-color-text-body); text-decoration: none; border-bottom: 2px solid transparent; }
+.ds-site__nav a:hover { color: var(--ds-color-text-link); border-color: var(--ds-color-border-default); }
+.ds-site__nav a[aria-current="page"], .ds-site__nav a[aria-current="true"] { color: var(--ds-color-text-link); border-color: currentColor; font-weight: 700; }
+.ds-site__toggle { display: none; } /* 見た目は ds-base.css の .ds-menu-button(共通) */
+.ds-site__main { min-width: 0; }
+.ds-site .ds-page-header, .ds-site .ds-page-panel { --page-max-width: 72rem; padding-inline: max(1.5rem, calc((100% - 72rem) / 2)); }
+.ds-site .ds-page-header { padding-block: 4rem; }
+.ds-site .ds-page-header__title { border: 0; padding: 0; letter-spacing: -.035em; font-size: clamp(2rem, 2vw + 1rem, 3rem); }
+.ds-site .ds-page-header__lead { margin-top: 1.25rem; max-width: 45rem; }
+.ds-site .ds-page-panel { padding-block: 3rem 1rem; }
+.ds-site .ds-page-panel[data-width="narrow"] { padding-inline: max(1.5rem, calc((100% - 45rem) / 2)); }
+.ds-site__main:has(.ds-page-panel[data-width="narrow"]) .ds-page-header { padding-inline: max(1.5rem, calc((100% - 45rem) / 2)); }
+.ds-site .ds-page-panel .ds-prose { max-width: 45rem; }
+.ds-site .ds-page-panel > nav[aria-label="このページの目次"] { padding: 1.5rem; background: var(--ds-color-background-secondary); }
+.ds-site .ds-page-panel > nav[aria-label="このページの目次"] ul { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-left: 1.25rem; }
+.ds-site .ds-section { margin-block: 4.5rem; }
+.ds-site .ds-section:first-child { margin-top: 0; }
+.ds-site .ds-section__title { font-size: clamp(1.5rem, 1vw + 1rem, 2rem); letter-spacing: -.025em; }
+.ds-site .ds-card { box-shadow: none; border-radius: .25rem; }
+.ds-site .ds-site-footer { margin-top: 4rem; }
+.ds-site .ds-site-footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .75rem; }
+.ds-site__eyebrow { margin: 0 0 1.5rem; color: var(--ds-color-text-link); font-size: .75rem; font-weight: 700; letter-spacing: .16em; }
+.ds-site__hero { padding-block: clamp(3rem, 6vw, 6rem); border-bottom: 1px solid var(--ds-color-border-divider); }
+.ds-site__hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; align-items: center; }
+.ds-site__hero h1 { margin: 0; font-size: clamp(2.25rem, 3.6vw, 3.75rem); letter-spacing: -.055em; line-height: 1.45; }
+.ds-site__hero h1 span { display: block; }
+.ds-site__hero-lead { margin-block: 1.75rem 2rem; max-width: 35rem; color: var(--ds-color-text-secondary); }
+.ds-site__actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; }
+.ds-site__visual { margin: 0; aspect-ratio: 1 / 1; background: var(--ds-color-background-secondary); color: var(--ds-color-action-primary); display: grid; place-items: center; position: relative; border: 1px solid var(--ds-color-border-divider); overflow: hidden; }
+.ds-site__visual svg { width: 87%; height: auto; }
+.ds-site__visual-label { position: absolute; inset-inline: 1.25rem; bottom: .75rem; display: flex; justify-content: space-between; color: var(--ds-color-text-secondary); font-size: .625rem; letter-spacing: .12em; }
+.ds-site__section { padding-block: 4.5rem; border-bottom: 1px solid var(--ds-color-border-divider); }
+.ds-site__section-title { display: flex; align-items: baseline; gap: 1rem; justify-content: space-between; flex-wrap: wrap; margin-bottom: 2.25rem; }
+.ds-site__section-title h2 { margin: 0; font-size: 2rem; letter-spacing: -.04em; }
+.ds-site__section-title p { margin: 0 0 .5rem; color: var(--ds-color-text-secondary); font-size: .75rem; letter-spacing: .12em; }
+.ds-site__fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2rem; }
+.ds-site__field { border-top: 2px solid var(--ds-color-action-primary); padding-top: 1.25rem; }
+.ds-site__field-number { font-size: .75rem; color: var(--ds-color-text-secondary); letter-spacing: .12em; }
+.ds-site__field h3 { margin: 1.25rem 0 .75rem; font-size: 1.5rem; }
+.ds-site__field p { color: var(--ds-color-text-secondary); margin-bottom: 1.25rem; }
+.ds-site__news { padding: 0; margin: 0; list-style: none; }
+.ds-site__news li { display: grid; grid-template-columns: 8rem 6rem 1fr; gap: 1rem; padding-block: 1.5rem; border-top: 1px solid var(--ds-color-border-divider); align-items: baseline; }
+.ds-site__news time { color: var(--ds-color-text-secondary); font-variant-numeric: tabular-nums; font-size: .875rem; }
+.ds-site__news a { color: var(--ds-color-text-link); text-underline-offset: .25em; }
+.ds-site__news .ds-badge { justify-self: start; }
+.ds-site__feature { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; align-items: start; }
+.ds-site__feature h2 { margin-top: 0; font-size: 2rem; line-height: 1.5; }
+.ds-site__feature p { color: var(--ds-color-text-secondary); }
+.ds-site__publication { margin: 0; padding-block: 1.5rem; border-top: 1px solid var(--ds-color-border-divider); }
+.ds-site__publication h3 { margin: .5rem 0; font-size: 1.125rem; }
+.ds-site__publication p { margin: .5rem 0 0; font-size: .875rem; }
+.ds-site__cta { background: var(--ds-color-background-secondary); padding: 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; align-items: center; }
+.ds-site__cta h2 { font-size: 1.75rem; margin: 0 0 .75rem; }
+.ds-site__cta p { margin: 0; max-width: 40rem; color: var(--ds-color-text-secondary); }
+.ds-site__filter { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.ds-site__filter label { font-weight: 700; }
+.ds-site__filter select { min-height: 3rem; padding: .5rem 2rem .5rem 1rem; border: 1px solid var(--ds-color-border-default); border-radius: .5rem; background: var(--ds-color-background-primary); }
+.ds-site__result { color: var(--ds-color-text-secondary); font-size: .875rem; }
+.ds-site__notice { padding: 1rem 1.25rem; border-left: 3px solid var(--ds-color-action-primary); background: var(--ds-color-background-secondary); }
+.ds-site__readonly-title { font-weight: 700; color: var(--ds-color-text-body); }
+.ds-site .ds-media-item { grid-template-columns: 1fr; }
+.ds-site .ds-media-item__thumb, .ds-site .ds-media-item__arrow { display: none; }
+.ds-site .ds-media-item__body { grid-column: 1 / -1; }
+.ds-site .ds-definition-list + .ds-definition-list { margin-top: 2.5rem; }
+.ds-site .ds-article__footer nav:empty { display: none; }
+@media (max-width: 63.99rem) {
+  .ds-site__hero-grid { gap: 2rem; }
+}
+@media (max-width: 47.99rem) {
+  html:has(> .ds-site) { --ds-site-header-height: 75vh; --ds-site-header-height: 75dvh; }
+  .ds-site__wrap { width: calc(100% - 2rem); }
+  .ds-site__utility p { width: 100%; }
+  .ds-site__header-inner { padding-block: .5rem; row-gap: .5rem; }
+  /* スマホのメニュー: ヘッダーの下へ押し広げて開き、1行1項目・画面幅いっぱい・48px の行にする。
+     現在のページは帯・左の線・太字で示す。開閉ボタンは印と文字で状態を示す。 */
+  /* 開閉ボタンはロゴの位置(左端)の三本線にし、ロゴの図形は隠す。名前(メニュー/閉じる)は読み上げ用に残す。
+     ヘッダーの HTML ではボタンをロゴより前に置く(古い順序の HTML でも order で左に出る)。 */
+  .ds-site[data-site-ready] .ds-site__header-inner { column-gap: .5rem; }
+  .ds-site[data-site-ready] .ds-site__toggle { display: inline-grid; order: -1; margin-left: -.6875rem; }
+  .ds-site[data-site-ready] .ds-site__brand svg { display: none; }
+  .ds-site__nav { flex-direction: column; align-items: stretch; gap: 0; margin-inline: -1rem; width: calc(100% + 2rem); font-size: 1rem; }
+  .ds-site[data-site-ready] .ds-site__nav[data-open="false"] { display: none; }
+  /* 開いたメニューはページと違う背景(灰色)の面にし、下端を太い線で区切って、開いていることと範囲を示す。
+     項目の区切りと現在のページ・ホバー・フォーカスはページの背景色で示す(ダークでも灰色の面と区別できる)。 */
+  .ds-site__nav { background: var(--ds-color-background-secondary); border-top: 1px solid var(--ds-color-border-divider); border-bottom: 2px solid var(--ds-color-border-default); margin-bottom: -.5rem; }
+  .ds-site__nav a { min-height: 3rem; padding: .75rem 1rem; border-top: 1px solid var(--ds-color-background-primary); border-bottom: 0; border-left: 4px solid transparent; }
+  .ds-site__nav a:first-child { border-top: 0; }
+  .ds-site__nav a:hover { border-left-color: var(--ds-color-border-default); background: var(--ds-color-background-primary); }
+  .ds-site__nav a[aria-current="page"], .ds-site__nav a[aria-current="true"] { border-left-color: var(--ds-accent); background: var(--ds-color-background-primary); }
+  .ds-site__nav a:focus-visible { outline-offset: var(--ds-focus-ring-offset-inset); background: var(--ds-color-background-primary); }
+  .ds-site__hero-grid, .ds-site__fields, .ds-site__feature { grid-template-columns: minmax(0,1fr); }
+  .ds-site__visual { max-width: 25rem; width: 100%; margin-inline: auto; }
+  .ds-site__hero h1 { font-size: clamp(2rem, 7.5vw, 3rem); }
+  .ds-site__section { padding-block: 3rem; }
+  .ds-site__section-title h2, .ds-site__feature h2 { font-size: 1.625rem; }
+  .ds-site__news li { grid-template-columns: auto 1fr; gap: .5rem 1rem; }
+  .ds-site__news li > :last-child { grid-column: 1 / -1; }
+  .ds-site__cta { padding: 1.5rem; }
+  .ds-site .ds-page-header, .ds-site .ds-page-panel, .ds-site .ds-page-panel[data-width="narrow"] { padding-inline: 1rem; }
+  .ds-site__main:has(.ds-page-panel[data-width="narrow"]) .ds-page-header { padding-inline: 1rem; }
+  .ds-site .ds-page-header { padding-block: 2.5rem; }
+  .ds-site .ds-page-panel { padding-block: 2rem 0; }
+  .ds-site .ds-section { margin-block: 3rem; }
+  .ds-site .ds-button { height: auto; min-height: 3rem; padding-block: .75rem; white-space: normal; text-align: center; }
+}
+/* メニューは左の縦メニューだけ(横一列のメニューは廃止した。data-nav="side" は付けても付けなくても同じ)。
+ * 48rem 以上(縦長のタブレットを含む): ヘッダーを画面の高さの左列にし、項目を 1 行ずつ縦に並べる
+ *   (押せる高さ 48px 以上・16px・左寄せ)。左列は 48〜63.99rem で 13rem、64rem 以上で 16rem。
+ *   色は灰色の面と、ページの背景色で示す現在のページ・ホバー(開いたスマホのメニューと同じ組み合わせ)。
+ * 48rem 未満は三本線のメニュー(上の @media (max-width: 47.99rem))。 */
+@media (min-width: 48rem) {
+  html:has(> .ds-site) { scroll-padding-block-start: 1rem; }
+  html:has(> .ds-site[data-accent]) { scroll-padding-block-start: calc(var(--ds-dimension-accent-band) + 1rem); }
+  .ds-site { --site-nav-width: 16rem; }
+  .ds-site[data-accent][data-site-ready] .ds-site__main::before { top: 0; }
+  .ds-site { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: var(--site-nav-width, 16rem) minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+  .ds-site > :not(.ds-site__header) { grid-column: 2; min-width: 0; }
+  /* 行を明示し、注記帯(ds-site__utility)がない場合も本文が伸びてフッターが下に来るようにする。 */
+  .ds-site > .ds-site__utility { grid-row: 1; }
+  .ds-site > .ds-site__main { grid-row: 2; }
+  .ds-site > .ds-site-footer { grid-row: 3; }
+  .ds-site > .ds-site__header { grid-column: 1; grid-row: 1 / -1; align-self: start; height: 100vh; height: 100dvh; max-height: none; overflow-y: auto; overscroll-behavior-y: contain; border-bottom: 0; border-right: 0; background: var(--ds-color-sidebar-background); color: var(--ds-color-sidebar-text); }
+  .ds-site .ds-site__header-inner { width: 100%; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 1rem; padding-block: 1.5rem; }
+  /* 左の縦メニューは暗い帯(sidebar.* のトークン)にし、現在のページをそのページの色(accent)で塗る。 */
+  .ds-site .ds-site__brand { margin: 0; padding-inline: 1.25rem; color: var(--ds-color-sidebar-text-hover); }
+  .ds-site .ds-site__brand svg { color: currentColor; }
+  .ds-site .ds-site__nav { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; width: 100%; font-size: 1rem; border-top: 1px solid var(--ds-color-sidebar-border); }
+  .ds-site .ds-site__nav a { min-height: 3rem; padding: .75rem 1.25rem; color: var(--ds-color-sidebar-text); border-top: 1px solid var(--ds-color-sidebar-border); border-bottom: 0; border-left: 4px solid transparent; }
+  .ds-site .ds-site__nav a:first-child { border-top: 0; }
+  .ds-site .ds-site__nav a:hover { color: var(--ds-color-sidebar-text-hover); border-left-color: var(--ds-color-sidebar-text); background: var(--ds-color-sidebar-hover-background); }
+  .ds-site .ds-site__nav a:is([aria-current="page"], [aria-current="true"]) { color: var(--ds-color-accent-on-accent); border-left-color: var(--ds-color-accent-on-accent); background: var(--ds-accent); font-weight: 700; }
+  .ds-site .ds-site__nav a:focus-visible { outline-offset: var(--ds-focus-ring-offset-inset); }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .ds-site { --site-nav-width: 13rem; }
+  .ds-site .ds-site__brand { padding-inline: 1rem; }
+  .ds-site .ds-site__nav a { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ds-site *, .ds-site *::before, .ds-site *::after { transition: none !important; scroll-behavior: auto !important; } }

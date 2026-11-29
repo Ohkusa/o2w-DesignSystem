@@ -1,0 +1,48 @@
+<!-- @include console-head title="サービス" -->
+<body class="ds-console" data-accent="2">
+  <!-- @include console-topbar -->
+
+  <!-- @include console-sidebar current="index.html" -->
+
+    <main class="ds-console__main" id="main" tabindex="-1">
+      <nav class="ds-breadcrumb ds-console__breadcrumb" aria-label="現在位置"><ol><li><a href="overview.html">ホームラボ</a></li><li><span>アプリケーション</span></li><li><span aria-current="page">サービス</span></li></ol></nav>
+      <div class="ds-console__page-heading">
+        <div><p class="ds-console__eyebrow">APPLICATIONS / RUN</p><h1 id="page-title">サービス</h1><p class="ds-console__lead">アプリケーションの稼働状況とデプロイを管理します。</p></div>
+          <button class="ds-button ds-console__js" data-variant="solid-fill" type="button" id="create-service" hidden><span aria-hidden="true">＋</span>サービスを作成</button>
+      </div>
+        <div class="ds-console__notice"><span class="ds-console__notice-mark" aria-hidden="true">i</span><p><strong>デザイン見本</strong> — 表示内容はすべてサンプルです。操作はこのページ内だけに反映され、ページを移ると元に戻ります。</p></div>
+      <section class="ds-console__panel" id="services" aria-labelledby="services-title">
+        <div class="ds-console__section-head"><h2 id="services-title">サービス一覧</h2><span class="ds-console__muted">サンプル時刻 10:42 UTC</span></div>
+        <form class="ds-console__filters ds-console__js" id="filter-form" role="search" aria-label="サービスの絞り込み" hidden>
+          <div class="ds-console__search-field"><label class="ds-label" for="service-search">サービスを検索</label><input class="ds-text-input" id="service-search" type="search" placeholder="サービス名・リビジョンで検索" autocomplete="off"></div>
+          <div><label class="ds-label" for="status-filter">状態</label><select class="ds-text-input" id="status-filter"><option value="all">すべての状態</option><option value="ready">稼働中</option><option value="deploying">デプロイ中</option><option value="warning">要確認</option></select></div>
+          <button class="ds-button" type="reset" data-variant="text">条件をリセット</button>
+        </form>
+        <p class="ds-console__results" id="result-count" role="status" aria-live="polite" aria-atomic="true">6 件のサービスを表示</p>
+        <div class="ds-table-scroll" tabindex="0" role="region" aria-label="サービス一覧。横にスクロールできます">
+          <table class="ds-table ds-console__table">
+            <caption class="ds-console__sr-only">ホームラボのサービスと現在の状態（サンプル）</caption>
+            <thead><tr><th scope="col">サービス名</th><th scope="col">状態</th><th scope="col">最新リビジョン</th><th scope="col">トラフィック</th><th scope="col">更新時刻（UTC）</th><th scope="col"><span class="ds-console__sr-only">操作</span></th></tr></thead>
+            <tbody id="service-rows">
+              <tr data-name="web-frontend" data-status="ready" data-revision="web-frontend-00012"><th scope="row"><span class="ds-console__service-name">web-frontend</span><span class="ds-console__cell-sub">Webアプリケーション</span></th><td><span class="ds-console__status" data-status="ready"><span aria-hidden="true">✓</span>稼働中</span></td><td><code>web-frontend-00012</code></td><td>100%<span class="ds-console__cell-sub">最新リビジョン</span></td><td><time datetime="2026-10-27T10:38:00Z">10:38</time></td><td><button class="ds-console__detail ds-console__js" type="button" data-detail="web-frontend" hidden aria-label="web-frontend の詳細">詳細 <span aria-hidden="true">↗</span></button></td></tr>
+              <tr data-name="api-gateway" data-status="ready" data-revision="api-gateway-00008"><th scope="row"><span class="ds-console__service-name">api-gateway</span><span class="ds-console__cell-sub">APIサービス</span></th><td><span class="ds-console__status" data-status="ready"><span aria-hidden="true">✓</span>稼働中</span></td><td><code>api-gateway-00008</code></td><td>100%<span class="ds-console__cell-sub">最新リビジョン</span></td><td><time datetime="2026-10-27T10:25:00Z">10:25</time></td><td><button class="ds-console__detail ds-console__js" type="button" data-detail="api-gateway" hidden aria-label="api-gateway の詳細">詳細 <span aria-hidden="true">↗</span></button></td></tr>
+              <tr data-name="image-worker" data-status="deploying" data-revision="image-worker-00005"><th scope="row"><span class="ds-console__service-name">image-worker</span><span class="ds-console__cell-sub">画像処理</span></th><td><span class="ds-console__status" data-status="deploying"><span aria-hidden="true">◷</span>デプロイ中</span></td><td><code>image-worker-00005</code></td><td>0%<span class="ds-console__cell-sub">旧リビジョンが応答</span></td><td><time datetime="2026-10-27T10:41:00Z">10:41</time></td><td><button class="ds-console__detail ds-console__js" type="button" data-detail="image-worker" hidden aria-label="image-worker の詳細">詳細 <span aria-hidden="true">↗</span></button></td></tr>
+              <tr data-name="notification-api" data-status="warning" data-revision="notification-api-00003"><th scope="row"><span class="ds-console__service-name">notification-api</span><span class="ds-console__cell-sub">通知配信</span></th><td><span class="ds-console__status" data-status="warning"><span aria-hidden="true">△</span>要確認</span></td><td><code>notification-api-00003</code></td><td>100%<span class="ds-console__cell-sub">最新リビジョン</span></td><td><time datetime="2026-10-27T10:36:00Z">10:36</time></td><td><button class="ds-console__detail ds-console__js" type="button" data-detail="notification-api" hidden aria-label="notification-api の詳細">詳細 <span aria-hidden="true">↗</span></button></td></tr>
+              <tr data-name="docs-site" data-status="ready" data-revision="docs-site-00006"><th scope="row"><span class="ds-console__service-name">docs-site</span><span class="ds-console__cell-sub">ドキュメント</span></th><td><span class="ds-console__status" data-status="ready"><span aria-hidden="true">✓</span>稼働中</span></td><td><code>docs-site-00006</code></td><td>100%<span class="ds-console__cell-sub">最新リビジョン</span></td><td><time datetime="2026-10-27T09:52:00Z">09:52</time></td><td><button class="ds-console__detail ds-console__js" type="button" data-detail="docs-site" hidden aria-label="docs-site の詳細">詳細 <span aria-hidden="true">↗</span></button></td></tr>
+              <tr data-name="scheduled-jobs" data-status="ready" data-revision="scheduled-jobs-00002"><th scope="row"><span class="ds-console__service-name">scheduled-jobs</span><span class="ds-console__cell-sub">定期処理</span></th><td><span class="ds-console__status" data-status="ready"><span aria-hidden="true">✓</span>稼働中</span></td><td><code>scheduled-jobs-00002</code></td><td>100%<span class="ds-console__cell-sub">最新リビジョン</span></td><td><time datetime="2026-10-27T08:10:00Z">08:10</time></td><td><button class="ds-console__detail ds-console__js" type="button" data-detail="scheduled-jobs" hidden aria-label="scheduled-jobs の詳細">詳細 <span aria-hidden="true">↗</span></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ds-console__empty" id="empty-results" hidden><h3>条件に一致するサービスはありません</h3><p>別の名前で検索するか、状態を「すべての状態」に戻してください。</p><button class="ds-button" data-variant="outline" id="empty-reset" type="button">条件をリセット</button></div>
+      </section>
+  <!-- @include console-footer -->
+
+  <dialog class="ds-dialog ds-console__dialog" id="service-detail" aria-labelledby="detail-title">
+    <div class="ds-dialog__body"><p class="ds-console__eyebrow">SERVICE DETAILS / SAMPLE</p><h2 class="ds-dialog__title" id="detail-title">サービスの詳細</h2><p id="detail-description"></p><dl class="ds-console__detail-list"><div><dt>状態</dt><dd id="detail-state"></dd></div><div><dt>最新リビジョン</dt><dd><code id="detail-revision"></code></dd></div><div><dt>トラフィック</dt><dd id="detail-traffic"></dd></div><div><dt>更新時刻</dt><dd id="detail-time"></dd></div></dl><div class="ds-console__detail-message" id="detail-message"></div><div class="ds-dialog__actions"><button class="ds-button" data-variant="outline" type="button" id="detail-close">閉じる</button><button class="ds-button" data-variant="solid-fill" type="button" id="detail-logs">関連ログへ</button></div></div>
+  </dialog>
+
+  <dialog class="ds-dialog ds-console__dialog" id="create-dialog" aria-labelledby="create-title">
+    <form class="ds-dialog__body" id="create-form"><p class="ds-console__eyebrow">LOCAL DEMO</p><h2 class="ds-dialog__title" id="create-title">サンプルサービスを作成</h2><p>このページの一覧にサンプルを追加します。実際のデプロイは行いません。</p><div><label class="ds-label" for="new-name">サービス名（必須）</label><input class="ds-text-input" id="new-name" name="name" required maxlength="40" pattern="[a-z][a-z0-9]*(-[a-z0-9]+)*" aria-describedby="name-help name-error" autocomplete="off"><p class="ds-helper-text" id="name-help">小文字の英字で始め、英数字・区切りのハイフンを使います（最大40文字）。例: sample-api</p><p class="ds-error-text" id="name-error" hidden></p></div><div><label class="ds-label" for="new-description">用途（任意）</label><input class="ds-text-input" id="new-description" name="description" maxlength="60" placeholder="例: 検証用のAPI"></div><p>追加したサービスの状態は「デプロイ中」の見本になります。再読み込みで元に戻ります。</p><div class="ds-dialog__actions"><button class="ds-button" data-variant="outline" type="button" id="create-cancel">キャンセル</button><button class="ds-button" data-variant="solid-fill" type="submit">サンプルを追加</button></div></form>
+  </dialog>
+</body>
+</html>

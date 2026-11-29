@@ -1,0 +1,60 @@
+/* Pattern directory. Layout values are local; all colors use semantic tokens. The header is ds-simple-header.css. */
+.patterns { margin: 0; line-height: 1.7; }
+.patterns a:not(.ds-button) { color: var(--ds-color-text-link); text-underline-offset: .22em; }
+.patterns :focus-visible { outline: 2px solid var(--ds-color-focus-ring); outline-offset: 3px; }
+.patterns main, .patterns-footer { width: min(100% - 4rem, 76rem); margin-inline: auto; }
+.patterns-intro { padding-block: 5rem 3.5rem; }
+.patterns-eyebrow { color: var(--ds-color-text-secondary); font-size: .75rem; font-weight: 700; letter-spacing: .12em; margin: 0 0 1rem; }
+.patterns h1 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); line-height: 1.35; letter-spacing: -.04em; margin: 0 0 1.5rem; }
+.patterns-lead { margin: 0; font-size: 1.125rem; color: var(--ds-color-text-secondary); }
+.patterns-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+.patterns-example { min-width: 0; border: 1px solid var(--ds-color-border-divider); border-radius: .5rem; overflow: hidden; }
+.patterns-preview { height: 20rem; padding: 1.5rem; background: var(--ds-color-background-secondary); border-bottom: 1px solid var(--ds-color-border-divider); overflow: hidden; }
+.patterns-mini-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; background: var(--ds-color-background-primary); padding: .75rem; border-bottom: 1px solid var(--ds-color-border-divider); font-size: .65rem; }
+.patterns-mini-header b { font-size: .8rem; white-space: nowrap; }
+.patterns-mini-site { padding: 1.5rem; background: var(--ds-color-background-primary); }
+.patterns-mini-site small { display: block; font-size: .55rem; letter-spacing: .08em; color: var(--ds-color-text-secondary); }
+.patterns-mini-site strong { display: block; font-size: 1.65rem; line-height: 1.5; margin-block: .6rem; }
+.patterns-mini-action { display: inline-block; padding: .3rem .6rem; font-size: .6rem; background: var(--ds-color-action-primary); color: var(--ds-color-action-on-primary); }
+.patterns-mini-console { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); min-height: 15rem; background: var(--ds-color-background-primary); }
+.patterns-mini-nav { font-size: .65rem; padding: .75rem; line-height: 3; border-right: 1px solid var(--ds-color-border-divider); }
+.patterns-mini-nav b { color: var(--ds-color-action-primary); }
+.patterns-mini-work { padding: 1rem; min-width: 0; }
+.patterns-mini-work > strong { font-size: 1.15rem; }
+.patterns-mini-metrics { display: flex; justify-content: space-between; gap: .4rem; margin-block: .75rem; font-size: .6rem; }
+.patterns-mini-metrics b { font-size: 1.1rem; }
+.patterns-mini-row { display: flex; justify-content: space-between; gap: .5rem; font-size: .6rem; padding-block: .7rem; border-top: 1px solid var(--ds-color-border-divider); }
+.patterns-example-body { padding: 2rem; }
+.patterns h2 { margin: 0; font-size: 1.6rem; line-height: 1.5; }
+.patterns-example-body > p:not(.patterns-eyebrow) { margin-block: .75rem 1.5rem; color: var(--ds-color-text-secondary); }
+.patterns-skeletons { padding-block: 4rem 0; }
+.patterns-skeletons > p:not(.patterns-eyebrow) { max-width: 48rem; color: var(--ds-color-text-secondary); }
+.patterns-skeletons ol { padding-left: 1.5rem; }
+.patterns-skeletons li { padding-block: .35rem; }
+.patterns-skeletons li a { display: inline-flex; align-items: center; min-height: var(--ds-dimension-target-size-min, 2.75rem); margin-left: .5rem; }
+.patterns-principles { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; padding-block: 4rem; margin-top: 2rem; }
+.patterns-principles dl { margin: 0; }
+.patterns-principles dl > div { padding-block: 1rem; border-top: 1px solid var(--ds-color-border-divider); }
+.patterns-principles dt { font-weight: 700; }
+.patterns-principles dd { margin: .35rem 0 0; color: var(--ds-color-text-secondary); }
+.patterns-note { padding: 1rem 1.5rem; background: var(--ds-color-background-secondary); font-size: .875rem; color: var(--ds-color-text-secondary); }
+.patterns-footer { margin-top: 3rem; padding-block: 2rem; border-top: 1px solid var(--ds-color-border-divider); display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; font-size: .875rem; }
+.patterns-footer nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.patterns-footer a { padding-block: .75rem; }
+@media (max-width: 52rem) {
+  .patterns-examples, .patterns-principles { grid-template-columns: 1fr; }
+  .patterns main, .patterns-footer { width: calc(100% - 2rem); }
+  .patterns-intro { padding-block: 3rem 2rem; }
+  .patterns-preview { padding: 1rem; }
+  .patterns-example-body { padding: 1.5rem; }
+  .patterns-principles { gap: 1.5rem; padding-block: 2.5rem; }
+}
+@media (max-width: 24rem) {
+  .patterns-mini-header > span { display: none; }
+  .patterns-mini-console { grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .patterns-mini-nav, .patterns-mini-work { padding: .5rem; }
+  .patterns-mini-row { font-size: .5rem; }
+}
+
+/* 見本への補助リンク。スマホでも押しやすいよう 44px の高さを取る */
+.patterns-example-body p > a:only-child { display: inline-flex; align-items: center; min-height: var(--ds-dimension-target-size-min, 2.75rem); }

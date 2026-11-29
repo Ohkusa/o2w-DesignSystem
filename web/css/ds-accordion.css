@@ -1,0 +1,85 @@
+/**
+ * ds-accordion.css
+ * -----------------------------------------------------------------------
+ * Accordion(開閉式コンテンツ)コンポーネント。
+ * ネイティブの <details>/<summary> をベースとするため、JavaScript が一切なくても
+ * 開閉・キーボード操作(Enter/Space)・スクリーンリーダー対応が成立する。
+ *
+ * 使用方法:
+ *   <details class="ds-accordion">
+ *     <summary class="ds-accordion__summary">見出し文</summary>
+ *     <div class="ds-accordion__content">本文</div>
+ *   </details>
+ *
+ * 排他制御(1つ開くと他が閉じる)の例: 複数の <details> に同じ name 属性を
+ * 指定すると、ラジオボタンのようにグループ内で1つだけが開いた状態になる
+ * (ネイティブHTMLの仕様。JS不要)。
+ *   <details class="ds-accordion" name="faq-group">…</details>
+ *   <details class="ds-accordion" name="faq-group">…</details>
+ *
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-accordion {
+  border: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+  border-radius: var(--ds-dimension-control-radius);
+  overflow: hidden;
+}
+
+.ds-accordion + .ds-accordion {
+  margin-block-start: var(--ds-dimension-space-2);
+}
+
+.ds-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-dimension-space-3);
+  padding: var(--ds-dimension-space-4);
+  background: var(--ds-color-background-primary);
+  color: var(--ds-color-text-body);
+  font-weight: var(--ds-font-weight-bold);
+  cursor: pointer;
+  list-style: none; /* Firefox等の既定マーカーを消す */
+}
+
+/* Safari/Chrome系の既定マーカー(▶)を消す */
+.ds-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (hover: hover) {
+  .ds-accordion__summary:hover {
+    background: var(--ds-color-background-secondary);
+  }
+}
+
+.ds-accordion__summary:focus-visible {
+  outline: var(--ds-dimension-focus-ring-width) solid var(--ds-color-focus-ring);
+  outline-offset: calc(-1 * var(--ds-dimension-focus-ring-width) - var(--ds-dimension-focus-ring-offset));
+}
+
+/* 自前描画の矢印(下向き)。開いている状態(details[open])で上向きに回転する */
+.ds-accordion__summary::after {
+  content: "";
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-inline-end: var(--ds-dimension-border-width-2) solid var(--ds-color-text-secondary);
+  border-block-end: var(--ds-dimension-border-width-2) solid var(--ds-color-text-secondary);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.ds-accordion[open] > .ds-accordion__summary::after {
+  transform: rotate(-135deg);
+}
+
+.ds-accordion__content {
+  padding: 0 var(--ds-dimension-space-4) var(--ds-dimension-space-4);
+  color: var(--ds-color-text-body);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-font-line-height-normal);
+  border-block-start: var(--ds-dimension-border-width-1) solid var(--ds-color-border-divider);
+  padding-block-start: var(--ds-dimension-space-4);
+}

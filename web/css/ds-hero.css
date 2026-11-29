@@ -1,0 +1,50 @@
+/**
+ * ds-hero.css
+ * -----------------------------------------------------------------------
+ * トップページ冒頭のタグライン領域(ヒーロー)。
+ * 中央寄せ・上下パディング大きめのシンプルな構成のみを提供する。
+ * 達成基準2.2.2(一時停止・停止・非表示)/2.3.1(3回のせん光)への配慮として、
+ * 背景に動く演出・自動アニメーションは一切付けない(静的な背景色のみ)。
+ * semantic トークンのみを参照し、primitive トークン(--ds-color-primitive-*)は参照しない。
+ */
+
+.ds-hero {
+  padding-block: var(--ds-dimension-space-16); /* 4rem */
+  text-align: center;
+  background: var(--ds-color-background-primary);
+}
+
+@media (min-width: 48rem) {
+  .ds-hero {
+    padding-block: 6rem;
+  }
+}
+
+.ds-hero__inner {
+  max-width: 45rem;
+  margin-inline: auto;
+}
+
+.ds-hero__title {
+  margin: 0 0 var(--ds-dimension-space-4);
+  color: var(--ds-color-text-body);
+  /* 2rem(32px)〜3rem(48px)の間でビューポート幅に応じて可変させる */
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-font-line-height-tight);
+}
+
+.ds-hero__lead {
+  margin: 0 0 var(--ds-dimension-space-8);
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-18);
+  line-height: var(--ds-font-line-height-relaxed);
+}
+
+.ds-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-dimension-space-4);
+}

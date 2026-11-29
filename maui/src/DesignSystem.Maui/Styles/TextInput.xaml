@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  TextInput.xaml
+  DsTextField(カスタムコントロール)内部で使う Entry スタイルと、
+  ラベル / 補足テキスト / エラーテキストのスタイル。
+
+  MAUI 固有事項:
+  - Entry には Padding プロパティが無い。左右 16px の内側余白は
+    ラップする Border 側の Padding("16,0")で確保する(DsTextField.xaml 参照)。
+  - Entry はプラットフォーム側で背景/下線を描画するため BackgroundColor は
+    Transparent にする。Android の下線残りは MAUI 既知の制約(報告参照)。
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- 入力欄本体(Border 内に配置される Entry) -->
+  <Style x:Key="Ds.TextInput" TargetType="Entry">
+    <Setter Property="FontFamily" Value="{StaticResource DsFontFamilySans}" />
+    <Setter Property="FontSize" Value="{StaticResource DsFontSize16}" />
+    <Setter Property="BackgroundColor" Value="Transparent" />
+    <Setter Property="VerticalOptions" Value="Center" />
+    <Setter Property="TextColor"
+            Value="{AppThemeBinding Light={StaticResource DsColorTextBodyLight}, Dark={StaticResource DsColorTextBodyDark}}" />
+    <Setter Property="PlaceholderColor"
+            Value="{AppThemeBinding Light={StaticResource DsColorTextSecondaryLight}, Dark={StaticResource DsColorTextSecondaryDark}}" />
+  </Style>
+
+  <!-- ラベル: 14px / medium(500) / 下マージン 4px。
+       MAUI の FontAttributes は None/Bold/Italic のみで medium(500)を表現できない。
+       NotoSansJP-Medium を別名登録して FontFamily で指定する運用を推奨(未登録時は
+       regular にフォールバック)。ここでは過剰太字を避けるため Bold は指定しない。 -->
+  <Style x:Key="Ds.Label" TargetType="Label">
+    <Setter Property="FontFamily" Value="{StaticResource DsFontFamilySans}" />
+    <Setter Property="FontSize" Value="{StaticResource DsTypographyLabelSize}" />
+    <Setter Property="Margin" Value="0,0,0,4" />
+    <Setter Property="TextColor"
+            Value="{AppThemeBinding Light={StaticResource DsColorTextBodyLight}, Dark={StaticResource DsColorTextBodyDark}}" />
+  </Style>
+
+  <!-- 補足テキスト: 12px / regular / 上マージン 4px -->
+  <Style x:Key="Ds.HelperText" TargetType="Label">
+    <Setter Property="FontFamily" Value="{StaticResource DsFontFamilySans}" />
+    <Setter Property="FontSize" Value="{StaticResource DsTypographyHelperSize}" />
+    <Setter Property="Margin" Value="0,4,0,0" />
+    <Setter Property="TextColor"
+            Value="{AppThemeBinding Light={StaticResource DsColorTextSecondaryLight}, Dark={StaticResource DsColorTextSecondaryDark}}" />
+  </Style>
+
+  <!-- エラーテキスト: 補足と同一タイポグラフィ、色のみ error -->
+  <Style x:Key="Ds.ErrorText" TargetType="Label">
+    <Setter Property="FontFamily" Value="{StaticResource DsFontFamilySans}" />
+    <Setter Property="FontSize" Value="{StaticResource DsTypographyHelperSize}" />
+    <Setter Property="Margin" Value="0,4,0,0" />
+    <Setter Property="TextColor"
+            Value="{AppThemeBinding Light={StaticResource DsColorStatusErrorLight}, Dark={StaticResource DsColorStatusErrorDark}}" />
+  </Style>
+
+</ResourceDictionary>
